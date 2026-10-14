@@ -242,9 +242,9 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
 </BaseLayout>
 
 <style>
-  h1 { font-size: clamp(40px, 5.4vw, 76px); }
-  h2 { font-size: clamp(30px, 3.6vw, 52px); }
-  .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+
+  .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
   .on-dark .eyebrow { color: #9dbcfb; }
   .on-dark .eyebrow::before { background: var(--accent); }
   .on-dark .lead { color: #a8b0b8; }
@@ -261,7 +261,7 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
   .hero h1 { margin: 22px 0 20px; }
   .hero-sub { font-size: 18px; max-width: 52ch; }
-  .hero-line { margin-top: 18px; font-family: var(--serif); font-style: italic; font-size: 21px; }
+  .hero-line { margin-top: 18px; font-family: var(--serif); font-size: 21px; }
   .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .hero .cta-row .btn { flex: 1 1 0; min-width: 0; }
   .micro { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 14px; }
@@ -299,9 +299,9 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .cf-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
   .cf-row span { font-family: var(--disp); font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; color: #fff; letter-spacing: -0.02em; }
   .cf-row i { font-style: normal; font-family: var(--disp); font-size: 24px; font-weight: 600; color: #9dbcfb; line-height: 1; }
-  .cf-row em { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 32px); color: #fff; }
+  .cf-row em { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 32px); color: #fff; }
   .cost-close { margin-top: 40px; font-family: var(--disp); font-size: clamp(20px, 2.4vw, 30px); max-width: 24ch; line-height: 1.25; color: #fff; }
-  .cost-close em { font-family: var(--serif); color: #9dbcfb; font-style: italic; }
+  .cost-close em { font-family: var(--serif); color: #9dbcfb; }
   /* better way */
   .bridge { background: var(--surface-blue); padding: 24px 0; }
   .bridge-inner { padding: clamp(8px, 2vw, 24px) 0; }
@@ -406,14 +406,14 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .case h3 { font-family: var(--disp); font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
   .case p { color: var(--muted); font-size: 15px; }
   .case a { margin-top: auto; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
-  .note { font-size: 12.5px; color: var(--muted); font-style: italic; }
+  .note { font-size: 12.5px; color: var(--muted); }
   /* why */
   .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 64px; margin-top: 56px; counter-reset: why; }
   .why { border-top: 2px solid var(--fg); padding: 24px 0 0; counter-increment: why; }
   .why h3::before { content: '0' counter(why); display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
   .why h3 { font-family: var(--disp); font-size: 23px; margin-bottom: 8px; }
   .why p { color: var(--muted); max-width: 44ch; }
-  .anti { margin-top: 30px; font-family: var(--serif); font-style: italic; font-size: 22px; text-align: center; }
+  .anti { margin-top: 30px; font-family: var(--serif); font-size: 22px; text-align: center; }
   /* diagnosis */
   .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
   .facts { margin-top: 30px; border-top: 1px solid var(--border); }

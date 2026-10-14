@@ -14,9 +14,14 @@
   --r-md: 12px;
   --r-lg: 16px;
   --shadow-soft: 0 12px 30px rgba(16, 38, 84, 0.08);
-  --sans: 'Inter', system-ui, sans-serif;
-  --disp: 'Space Grotesk', sans-serif;
-  --serif: 'Newsreader', Georgia, serif;
-  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --disp: var(--sans);
+  --serif: var(--sans);
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --max: 1240px;
+  --nw-text-display: clamp(2.75rem, 5vw, 4.25rem);
+  --nw-text-h2: clamp(2rem, 3.4vw, 2.875rem);
+  --nw-text-h3: clamp(1.375rem, 2vw, 1.625rem);
+  --nw-text-lead: 1.1875rem;
+  --nw-text-label: 0.75rem;
 }

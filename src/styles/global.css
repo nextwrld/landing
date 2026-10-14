@@ -5,6 +5,27 @@
   padding: 0;
   box-sizing: border-box;
 }
+h1 {
+  font-size: var(--nw-text-display);
+  line-height: 1.02;
+}
+h2 {
+  font-size: var(--nw-text-h2);
+}
+h3 {
+  font-size: var(--nw-text-h3);
+}
+h3,
+h4 {
+  font-stretch: 106%;
+}
+p {
+  text-wrap: pretty;
+}
+table,
+.nw-num {
+  font-variant-numeric: tabular-nums;
+}
 html {
   scroll-behavior: smooth;
 }
@@ -29,8 +50,8 @@ a {
 }
 .eyebrow {
   font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.16em;
+  font-size: var(--nw-text-label);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
   display: flex;
@@ -43,16 +64,24 @@ a {
   height: 1px;
   background: var(--accent);
 }
+em,
+i,
+cite,
+blockquote,
+.closing {
+  font-style: normal;
+}
 h1,
 h2 {
+  font-stretch: 113%;
   font-family: var(--disp);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
   font-weight: 600;
   text-wrap: balance;
 }
 .lead {
-  font-size: clamp(16px, 1.5vw, 19px);
+  font-size: var(--nw-text-lead);
   color: var(--muted);
   max-width: 62ch;
 }

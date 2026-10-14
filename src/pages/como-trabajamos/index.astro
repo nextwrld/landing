@@ -178,8 +178,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  h1 { font-size: clamp(36px, 5vw, 64px); margin: 22px 0 20px; }
-  h2 { font-size: clamp(28px, 3.4vw, 46px); margin: 18px 0; }
+  h1 { margin: 22px 0 20px; }
+  h2 { margin: 18px 0; }
   section { padding: 96px 0; scroll-margin-top: 80px; }
   .hero { padding: 84px 0 88px; }
   .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
@@ -216,13 +216,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .fx blockquote { font-family: var(--disp); font-weight: 600; font-size: 18px; }
   .fx i { font-style: normal; color: var(--accent); font-weight: 700; font-size: 20px; }
   .fx p { font-size: 15.5px; color: var(--muted); }
-  .flex-close { margin-top: 28px; font-family: var(--serif); font-style: italic; font-size: 22px; text-align: center; }
+  .flex-close { margin-top: 28px; font-family: var(--serif); font-size: 22px; text-align: center; }
   .prin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 64px; margin-top: 56px; counter-reset: prin; }
   .prin { border-top: 2px solid var(--fg); padding: 24px 0 0; counter-increment: prin; }
   .prin h3::before { content: '0' counter(prin); display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
   .prin h3 { font-family: var(--disp); font-size: 23px; margin-bottom: 8px; letter-spacing: -0.02em; }
   .prin p { color: var(--muted); max-width: 44ch; }
-  .collab-close { margin-top: 32px; font-family: var(--serif); font-style: italic; font-size: 22px; max-width: 40ch; }
+  .collab-close { margin-top: 32px; font-family: var(--serif); font-size: 22px; max-width: 40ch; }
   .aion { background: var(--navy); color: #fff; border-radius: 22px; padding: clamp(30px, 4.5vw, 64px); margin-top: 48px; }
   .aion .eyebrow { color: #9dbcfb; }
   .aion .eyebrow::before { background: #9dbcfb; }
