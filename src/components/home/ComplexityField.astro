@@ -1,0 +1,58 @@
+---
+// Scene 02 visual: each growth step (clients, people, tools, volume) adds nodes and links. Purely decorative.
+// Seeded so the server render is stable between builds.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const between = (a: number, b: number) => a + rand() * (b - a);
+
+type Node = { x: number; y: number; step: number; kind: 'record' | 'person' | 'tool' | 'dot' };
+const nodes: Node[] = [];
+const links: { a: Node; b: Node; step: number }[] = [];
+const place = (step: number, kind: Node['kind'], count: number, linksEach: number) => {
+  const existing = nodes.slice();
+  for (let i = 0; i < count; i++) {
+    const n: Node = { x: between(40, 360), y: between(40, 360), step, kind };
+    nodes.push(n);
+    for (let j = 0; j < linksEach && existing.length; j++) {
+      links.push({ a: n, b: existing[Math.floor(rand() * existing.length)]!, step });
+    }
+  }
+};
+place(1, 'record', 7, 0);
+place(2, 'person', 5, 2);
+place(3, 'tool', 4, 3);
+place(4, 'dot', 16, 2);
+const errors = nodes.filter((n) => n.kind === 'dot').slice(0, 3);
+---
+
+<div class="cx" data-complexity aria-hidden="true">
+  <svg viewBox="0 0 400 400">
+    {links.map((l) => (
+      <line x1={l.a.x.toFixed(1)} y1={l.a.y.toFixed(1)} x2={l.b.x.toFixed(1)} y2={l.b.y.toFixed(1)} data-step={l.step} pathLength="1" class:list={['cx-l', { dashed: l.step === 3 }]} />
+    ))}
+    {nodes.map((n) =>
+      n.kind === 'record' ? <rect x={(n.x - 17).toFixed(1)} y={(n.y - 10).toFixed(1)} width="34" height="20" rx="4" class="cx-n cx-record" data-step={n.step} />
+      : n.kind === 'person' ? <circle cx={n.x.toFixed(1)} cy={n.y.toFixed(1)} r="8" class="cx-n cx-person" data-step={n.step} />
+      : n.kind === 'tool' ? <rect x={(n.x - 16).toFixed(1)} y={(n.y - 16).toFixed(1)} width="32" height="32" rx="7" class="cx-n cx-tool" data-step={n.step} />
+      : <circle cx={n.x.toFixed(1)} cy={n.y.toFixed(1)} r="3" class="cx-n cx-dot" data-step={n.step} />
+    )}
+    {errors.map((n) => (
+      <g class="cx-n cx-err" data-step="4" transform={`translate(${(n.x + 9).toFixed(1)} ${(n.y - 9).toFixed(1)})`}><circle r="7" /><path d="M0 -3.2V0.8M0 3V3.1" /></g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .cx { position: relative; width: 100%; aspect-ratio: 1; max-width: 480px; margin-inline: auto; }
+  .cx svg { width: 100%; height: 100%; overflow: visible; }
+  .cx-l { stroke: rgba(157, 188, 251, 0.38); stroke-width: 1; }
+  .cx-l.dashed { stroke-dasharray: 4 4; }
+  .cx-l[data-step='4'] { stroke: rgba(255, 255, 255, 0.16); }
+  .cx-record { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; }
+  .cx-person { fill: #9dbcfb; }
+  .cx-tool { fill: rgba(39, 88, 217, 0.35); stroke: var(--accent); stroke-width: 1.2; }
+  .cx-dot { fill: rgba(255, 255, 255, 0.55); }
+  .cx-err circle { fill: #102654; stroke: #9dbcfb; stroke-width: 1.2; }
+  .cx-err path { stroke: #9dbcfb; stroke-width: 1.6; stroke-linecap: round; }
+  .cx-n { transform-box: fill-box; transform-origin: center; }
+</style>

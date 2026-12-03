@@ -1,0 +1,85 @@
+---
+// Scene 04 visual: one window that changes state per service. Labels reuse each service's existing list.
+interface Props {
+  locale: 'es' | 'en';
+}
+const { locale } = Astro.props;
+const t = locale === 'es'
+  ? { app: ['plataformas internas', 'portales', 'backoffices'], modules: ['operaciones', 'clientes', 'inventario', 'reportes'], flow: ['sincronización', 'workflows', 'integraciones'] }
+  : { app: ['internal platforms', 'portals', 'backoffices'], modules: ['operations', 'clients', 'inventory', 'reports'], flow: ['syncing', 'workflows', 'integrations'] };
+---
+
+<div class="ss" data-services-stage data-state="0" aria-hidden="true">
+  <div class="ss-bar"><span><i></i><i></i><i></i></span><b>NEXT WRLD</b></div>
+  <div class="ss-body">
+    <div class="ss-layer ss-app" data-layer="0">
+      <nav>{t.app.map((l, i) => <span class:list={{ on: i === 0 }}>{l}</span>)}</nav>
+      <div class="ss-form">
+        <span class="lbl"></span><span class="field"></span>
+        <span class="lbl"></span><span class="field"></span>
+        <div class="split"><span class="field"></span><span class="field"></span></div>
+        <span class="btn"></span>
+      </div>
+    </div>
+
+    <div class="ss-layer ss-modules" data-layer="1">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 L22 24 M50 50 L78 24 M50 50 L22 76 M50 50 L78 76" /></svg>
+      <div class="hub">◆</div>
+      {t.modules.map((l, i) => (
+        <div class={`mod mod-${i}`}><small>{l}</small><div class="bars">{[38, 62, 46, 80].map((h, j) => <i style={`height:${(h + i * 9 + j * 5) % 90 + 10}%`}></i>)}</div></div>
+      ))}
+    </div>
+
+    <div class="ss-layer ss-flow" data-layer="2">
+      <div class="node trig"><span>⚡</span>{t.flow[0]}</div>
+      <div class="pipe"></div>
+      <div class="node"><span>⟳</span>{t.flow[1]}</div>
+      <div class="pipe"></div>
+      <div class="node out"><span>⇄</span>{t.flow[2]}</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ss { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: 0 44px 90px -30px rgba(16, 38, 84, 0.3), 0 2px 6px rgba(16, 38, 84, 0.06); overflow: hidden; }
+  .ss-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-gray); font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
+  .ss-bar span { display: flex; gap: 6px; }
+  .ss-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d3dae2; }
+  .ss-body { position: relative; height: 380px; }
+  .ss-layer { position: absolute; inset: 0; padding: 26px; opacity: 0; transform: translateY(18px) scale(0.98); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ss[data-state='0'] [data-layer='0'], .ss[data-state='1'] [data-layer='1'], .ss[data-state='2'] [data-layer='2'] { opacity: 1; transform: none; }
+  /* custom software: an application */
+  .ss-app { display: grid; grid-template-columns: 150px 1fr; gap: 22px; }
+  .ss-app nav { display: grid; align-content: start; gap: 6px; border-right: 1px solid var(--border); padding-right: 16px; }
+  .ss-app nav span { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 8px 10px; border-radius: var(--r-sm); }
+  .ss-app nav span.on { background: var(--accent-soft); color: var(--accent); }
+  .ss-form { display: grid; gap: 8px; align-content: start; }
+  .ss-form .lbl { height: 8px; width: 30%; border-radius: 4px; background: var(--border); margin-top: 8px; }
+  .ss-form .field { height: 34px; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--surface-gray); }
+  .ss-form .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .ss-form .btn { height: 36px; width: 46%; border-radius: var(--r-sm); background: var(--accent); margin-top: 14px; }
+  /* management systems: connected modules */
+  .ss-modules svg { position: absolute; inset: 26px; width: calc(100% - 52px); height: calc(100% - 52px); }
+  .ss-modules path { fill: none; stroke: #c2d1eb; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; animation: ss-flow 2.4s linear infinite; }
+  .hub { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: grid; place-items: center; border-radius: 14px; background: var(--accent); color: #fff; font-size: 16px; }
+  .mod { position: absolute; width: 36%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px; }
+  .mod small { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--muted); }
+  .mod .bars { display: flex; align-items: flex-end; gap: 4px; height: 38px; margin-top: 8px; }
+  .mod .bars i { flex: 1; background: var(--accent-soft); border-radius: 2px; }
+  .mod .bars i:last-child { background: var(--accent); }
+  .mod-0 { left: 26px; top: 26px; } .mod-1 { right: 26px; top: 26px; } .mod-2 { left: 26px; bottom: 26px; } .mod-3 { right: 26px; bottom: 26px; }
+  /* automation: trigger → workflow → integration */
+  .ss-flow { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .node { display: flex; align-items: center; gap: 12px; width: 62%; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); font-family: var(--mono); font-size: 12px; color: var(--fg); }
+  .node span { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .node.trig { border-color: var(--accent); }
+  .node.out span { background: var(--accent); color: #fff; }
+  .pipe { width: 2px; height: 44px; background: repeating-linear-gradient(to bottom, var(--accent) 0 6px, transparent 6px 12px); background-size: 2px 12px; animation: ss-pipe 0.9s linear infinite; }
+  @keyframes ss-flow { to { stroke-dashoffset: -16; } }
+  @keyframes ss-pipe { to { background-position: 0 12px; } }
+  @media (max-width: 960px) {
+    .ss-body { height: 320px; }
+    .ss-app { grid-template-columns: 1fr; }
+    .ss-app nav { grid-auto-flow: column; border-right: 0; padding-right: 0; }
+  }
+</style>

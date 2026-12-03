@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { calendarUrl, whatsappUrl } from '../../i18n/contact';
-import AionProductUI from '../../components/cases/AionProductUI.astro';
+import HeroFragments from '../../components/home/HeroFragments.astro';
+import ComplexityField from '../../components/home/ComplexityField.astro';
+import ServicesStage from '../../components/home/ServicesStage.astro';
+import AionShowcase from '../../components/home/AionShowcase.astro';
+import '../../styles/home-scenes.css';
 ---
 
 <BaseLayout
@@ -11,6 +15,7 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   title="Custom software for companies | Next Wrld"
   description="We design custom software for companies that need fewer manual processes, connected tools, and more operational control."
 >
+  <script is:inline slot="head">(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('nw-motion');setTimeout(function(){if(!d.classList.contains('nw-ready'))d.classList.remove('nw-motion')},4000)})(document.documentElement)</script>
   <!-- HERO -->
   <section class="hero" data-od-id="hero">
     <div class="wrap hero-grid">
@@ -24,26 +29,7 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
         </div>
         <p class="micro">Free diagnostic · 30–45 minutes</p>
       </div>
-      <div class="sys" data-reveal data-od-id="hero-system" aria-label="From scattered tools to connected operations">
-        <div class="sys-head"><span>SCATTERED TOOLS</span><span class="dotlive"><span class="pulse"></span>LIVE</span></div>
-        <div class="frag">
-          <div class="chip"><i><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6h12M2 9.5h12M7 2.5v11"/></svg></i><div>Excel<small>Critical spreadsheets</small></div></div>
-          <div class="chip"><i><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 0 0-5.5 5.5c0 1.2.4 2.4 1.1 3.3l-.7 2.2 2.3-.7A5.5 5.5 0 1 0 8 2.5z"/></svg></i><div>Chats<small>Orders and decisions</small></div></div>
-          <div class="chip"><i><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="7" r="1.6"/><path d="M3.8 10.8c.4-1.1 1.2-1.7 2.2-1.7s1.8.6 2.2 1.7M10 6.3h2.5M10 8.8h2.5"/></svg></i><div>CRM<small>Customer data</small></div></div>
-          <div class="chip"><i><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.8 8 9l5.5-4.2"/></svg></i><div>Email<small>Manual follow-up</small></div></div>
-          <div class="chip wide"><i><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5" r="2.2"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></i><div>People<small>People dependency</small></div></div>
-        </div>
-        <svg class="links" viewBox="0 0 400 64" aria-hidden="true">
-          <path id="lp" d="M60,4 C60,44 200,44 200,52 M200,4 C200,40 200,44 200,52 M340,4 C340,44 200,44 200,52" fill="none" stroke="#2758D9" stroke-width="1.6" stroke-dasharray="300" stroke-dashoffset="300">
-            <animate attributeName="stroke-dashoffset" from="300" to="0" dur="2.2s" fill="freeze" begin="0.4s"/>
-          </path>
-          <circle cx="200" cy="54" r="4" fill="#111318"/>
-        </svg>
-        <div class="core"><div><span>NEXT WRLD · SYSTEM</span><b>Your operation, centralized</b></div><div style="font-family:var(--mono);font-size:11px;background:#DCE6FF;color:#2758D9;padding:8px 12px;border-radius:8px">CONNECTED ✓</div></div>
-        <div class="out">
-          <div>Processes<span>defined</span></div><div>Data<span>available</span></div><div>Team<span>coordinated</span></div>
-        </div>
-      </div>
+      <HeroFragments locale="en" />
     </div>
   </section>
 
@@ -69,6 +55,8 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   <!-- COST -->
   <section class="dark on-dark" data-od-id="costo">
     <div class="wrap">
+      <div class="hs-cost">
+        <div>
       <div data-reveal><h2 style="margin:0 0 18px;max-width:20ch">It costs more every time to keep everything running.</h2></div>
       <div class="cost-flow" data-reveal>
         <div class="cf-row"><span>More clients</span><i>→</i><em>more administration.</em></div>
@@ -77,6 +65,9 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
         <div class="cf-row"><span>More volume</span><i>→</i><em>more room for error.</em></div>
       </div>
       <p class="cost-close" data-reveal>Growth starts increasing complexity <em>faster than the ability to manage it.</em></p>
+        </div>
+        <div class="hs-cost-field"><ComplexityField /></div>
+      </div>
     </div>
   </section>
 
@@ -96,10 +87,13 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
     <div class="wrap">
       <div data-reveal><h2 style="margin:0 0 18px">Technology designed around how your company works.</h2>
       <p class="lead" style="max-width:70ch">Sometimes you need to improve a process. Other times, connect the tools you already use. And other times, build a complete system. The solution depends on the problem.</p></div>
+      <div class="hs-services">
+        <div class="hs-stage"><ServicesStage locale="en" /></div>
       <div class="cap-grid" data-reveal>
         <div class="cap" id="software-a-medida"><svg class="dg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="30" width="28" height="9" rx="2"/><rect x="10" y="19" width="28" height="9" rx="2"/><rect x="10" y="8" width="28" height="9" rx="2"/></svg><h3>Custom software</h3><p>We build software when existing tools no longer fit how your company works.</p><ul><li>internal platforms</li><li>portals</li><li>backoffices</li></ul><a href="/en/services/#software-a-medida">Explore custom software →</a></div>
         <div class="cap" id="sistemas-de-gestion"><svg class="dg" viewBox="0 0 48 48" fill="none" stroke-width="2" aria-hidden="true"><g stroke="#C2D1EB"><path d="M24 18V8M24 40v-10M18 24H8M40 24H30"/></g><rect x="18" y="18" width="12" height="12" rx="2" stroke="currentColor"/><circle cx="24" cy="6" r="2.5" stroke="currentColor"/><circle cx="24" cy="42" r="2.5" stroke="currentColor"/><circle cx="6" cy="24" r="2.5" stroke="currentColor"/><circle cx="42" cy="24" r="2.5" stroke="currentColor"/></svg><h3>Management systems</h3><p>We centralize processes, information and reports so you can manage processes and information from a single place.</p><ul><li>operations</li><li>clients</li><li>inventory</li><li>reports</li></ul><a href="/en/services/#sistemas-de-gestion">Explore management systems →</a></div>
         <div class="cap" id="automatizacion-e-integraciones"><svg class="dg" viewBox="0 0 48 48" fill="none" stroke-width="2" aria-hidden="true"><circle cx="9" cy="24" r="4" stroke="#C2D1EB"/><circle cx="39" cy="24" r="4" stroke="currentColor"/><path d="M15 24h18m0 0-4-4m4 4-4 4" stroke="currentColor"/></svg><h3>Automation and integrations</h3><p>We connect the tools you already use and automate the repetitive tasks your team does today.</p><ul><li>syncing</li><li>workflows</li><li>integrations</li></ul><a href="/en/services/#automatizacion-e-integraciones">Explore automation →</a></div>
+      </div>
       </div>
       <div class="ai-strip" data-reveal><span style="font-size:20px">✦</span><p><b>We use AI only when it can improve a concrete task:</b> analyzing information, classifying data, finding answers or assisting your team.</p></div>
     </div>
@@ -142,7 +136,7 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
         <p class="ownline">The case follows how we moved from fragmented processes to a shared model, a front-desk experience and a technical base ready to evolve.</p>
         <div class="cta-row"><a class="btn btn-a" href="/en/case-studies/aion-wellness/" data-od-id="aion-primary">Explore the AION case</a><a class="btn btn-s" href="https://www.aionwellness.pro/" target="_blank" rel="noopener">Visit the product ↗</a></div>
       </div>
-      <div class="aion-product" data-reveal data-od-id="aion-ui"><AionProductUI locale="en" view="dashboard" compact /></div>
+      <div class="aion-product" data-reveal data-od-id="aion-ui"><AionShowcase locale="en" /></div>
     </div>
   </section>
 
@@ -258,23 +252,6 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .hero .cta-row .btn { flex: 1 1 0; min-width: 0; }
   .micro { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 14px; }
-  /* hero visual */
-  .sys { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--shadow-soft); transform: scale(1.02); }
-  .sys-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 14px; }
-  .dotlive { display: inline-flex; align-items: center; gap: 7px; }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #2758d9; }
-  .frag { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 6px; }
-  .frag .wide { grid-column: 1 / -1; }
-  .chip { border: 1px dashed #c2d1eb; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; background: #f7f8fa; }
-  .chip i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-size: 15px; background: var(--bg); border: 1px solid var(--border); flex: none; }
-  .chip small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
-  .links { height: 64px; display: block; width: 100%; }
-  .core { border: 1px solid var(--border); border-left: 3px solid var(--accent); background: #fff; color: var(--fg); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .core b { font-family: var(--disp); font-size: 15px; }
-  .core span { font-family: var(--mono); font-size: 11px; opacity: 0.7; display: block; letter-spacing: 0.1em; }
-  .out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-  .out div { background: #f7f8fa; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px; font-size: 12px; font-weight: 600; text-align: center; }
-  .out div span { display: block; font-family: var(--mono); font-weight: 400; color: #2758d9; font-size: 11px; margin-top: 2px; }
   /* problem */
   .prob-head { max-width: 900px; }
   .prob-head h2 { margin: 0 0 18px; }
@@ -443,7 +420,6 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
     .aion { padding-bottom: 110px; }
     .prow { grid-template-columns: 1fr; row-gap: 6px; }
     .prow .tag { display: none; }
-    .out { grid-template-columns: 1fr; }
     .cf-row { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
     .cf-row i { transform: rotate(90deg); justify-self: start; }
     .ba { grid-template-columns: 1fr; }
@@ -476,6 +452,8 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
     .diag-cta .btn { width: 100%; }
   }
 </style>
+
+<script src="../../scripts/home-scroll.ts"></script>
 
 <script>
   // process tabs (desktop) + stacked steps (mobile)

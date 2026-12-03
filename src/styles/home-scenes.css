@@ -1,0 +1,59 @@
+/* Homepage scene layout + motion pre-states. Shared by / and /en/.
+   .nw-motion is set in <head> when motion is allowed; .nw-ready once the scroll script has taken over. */
+
+/* Avoid a flash of the hero before its intro timeline sets the start state. */
+.nw-motion:not(.nw-ready) [data-hero-stage] .hf-stage > * { opacity: 0; }
+
+/* Scene 02 — complexity: copy left, accumulating field right. */
+.dark[data-od-id='costo'] .hs-cost-field { margin-top: 48px; max-width: 420px; }
+@media (min-width: 961px) {
+  .dark[data-od-id='costo'] .hs-cost { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 64px; align-items: center; }
+  .dark[data-od-id='costo'] .hs-cost-field { margin: 0; max-width: none; }
+  .dark[data-od-id='costo'] .cost-flow { margin-top: 40px; }
+  .dark[data-od-id='costo'] .cf-row { padding: 22px 0; }
+  .dark[data-od-id='costo'] .cost-close { margin-top: 32px; }
+}
+@media (min-width: 1101px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .nw-motion [data-od-id='costo'] { min-height: 100vh; display: flex; align-items: center; padding: 96px 0 40px; }
+  .nw-motion [data-od-id='costo'] .hs-cost { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 56px; }
+  .nw-motion [data-od-id='costo'] .cf-row { grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.3fr); gap: 20px; padding: 18px 0; }
+  .nw-motion [data-od-id='costo'] .cost-flow { margin-top: 28px; }
+  .nw-motion [data-od-id='costo'] .cost-close { margin-top: 24px; max-width: 30ch; }
+  .nw-motion [data-od-id='costo'] [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .nw-motion [data-od-id='costo'] > .wrap { width: 100%; }
+  .nw-motion .bridge { min-height: 100vh; display: flex; align-items: center; }
+  .nw-motion .bridge > .wrap { width: 100%; }
+  .nw-motion [data-od-id='aion'] { min-height: 100vh; display: flex; align-items: center; padding: 96px 0 56px; }
+  .nw-motion [data-od-id='aion'] > .wrap { width: 100%; }
+}
+
+/* Scene 03 — wires drawn between the before/after lists. */
+.bridge .ba { position: relative; }
+.bridge .hs-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+.bridge .hs-wires .w { fill: none; stroke: #c2d1eb; stroke-width: 1.4; }
+.bridge .hs-wires .f { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 0.03 0.09; opacity: 0; animation: hs-flow 3.2s linear infinite; }
+.bridge .ba-col, .bridge .ba-mid { position: relative; z-index: 1; }
+.bridge .ba-col li { will-change: transform; }
+@keyframes hs-flow { to { stroke-dashoffset: -0.48; } }
+@media (max-width: 960px) {
+  .bridge .hs-wires { display: none; }
+}
+
+/* Scene 04 — sticky stage beside the services, which become a reading column. */
+#capacidades .hs-stage { display: none; }
+@media (min-width: 961px) {
+  #capacidades .hs-services { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 72px; align-items: start; margin-top: 60px; }
+  #capacidades .hs-stage { display: block; position: sticky; top: calc(50vh - 210px); }
+  #capacidades .hs-services .cap-grid { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
+  #capacidades .hs-services .cap { min-height: 52vh; justify-content: center; padding: 40px 0; border-top: 1px solid var(--border); }
+  #capacidades .hs-services .cap:first-child { border-top: 0; padding-top: 0; }
+  #capacidades .hs-services .cap ul { flex: 0 0 auto; }
+}
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .nw-motion #capacidades .cap { opacity: 0.35; transition: opacity 0.5s ease; }
+  .nw-motion #capacidades .cap.is-active { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bridge .hs-wires .f { animation: none; }
+}
