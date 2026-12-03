@@ -23,8 +23,6 @@
   .nw-motion [data-od-id='costo'] > .wrap { width: 100%; }
   .nw-motion .bridge { min-height: 100vh; display: flex; align-items: center; }
   .nw-motion .bridge > .wrap { width: 100%; }
-  .nw-motion [data-od-id='aion'] { min-height: 100vh; display: flex; align-items: center; padding: 96px 0 56px; }
-  .nw-motion [data-od-id='aion'] > .wrap { width: 100%; }
 }
 
 /* Scene 03 — wires drawn between the before/after lists. */

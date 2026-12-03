@@ -172,31 +172,6 @@ function services(): void {
   });
 }
 
-/* Scene 05 — AION views stack in depth: each new screen slides in, the previous one recedes. */
-function aion(): void {
-  const sec = $('[data-od-id="aion"]');
-  if (!sec) return;
-  const layers = $$('.as-layer', sec);
-  if (layers.length < 2) return;
-  gsap.set(layers.slice(1), { visibility: 'visible' });
-  const tl = gsap.timeline({
-    defaults: { ease: 'power2.inOut' },
-    scrollTrigger: { trigger: sec, start: 'top top', end: '+=200%', pin: true, scrub: 0.6 }
-  });
-  layers.slice(1).forEach((layer, i) => {
-    const at = i * 1.2;
-    tl.fromTo(layer, { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, at);
-    layers.slice(0, i + 1).forEach((prev, j) => {
-      const depth = i + 1 - j;
-      tl.to(prev, { y: -28 * depth, scale: 1 - 0.05 * depth, opacity: depth > 1 ? 0 : 0.25, duration: 1 }, at);
-      // Each view keeps its own "illustrative data" caption; only the front one should read.
-      const cap = $('figcaption', prev);
-      if (cap && depth === 1) tl.to(cap, { opacity: 0, duration: 0.4 }, at);
-    });
-  });
-  tl.to({}, { duration: 0.4 });
-}
-
 // Release the CSS pre-hide first so tweens read real end values (same task, no paint in between).
 document.documentElement.classList.add('nw-ready');
 const mm = gsap.matchMedia();
@@ -205,7 +180,6 @@ mm.add(FULL, () => {
   complexity(true);
   const undo = transformation(true);
   services();
-  aion();
   return undo;
 });
 mm.add(TABLET, () => {
