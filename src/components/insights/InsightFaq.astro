@@ -1,0 +1,42 @@
+---
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  faqs: { q: string; a: string }[];
+  locale: Locale;
+}
+
+// Visible FAQ and FAQPage JSON-LD come from the same array so they cannot drift apart.
+const { faqs, locale } = Astro.props;
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+---
+
+<section class="faq" data-od-id="faq">
+  <div class="wrap-narrow" data-reveal>
+    <h2>{locale === 'es' ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+    <dl>
+      {faqs.map((f) => (
+        <div class="item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqPage)} />
+</section>
+
+<style>
+  .faq { padding: 0 0 72px; }
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  h2 { font-size: clamp(26px, 3vw, 36px); margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  dl { margin: 24px 0 0; border-top: 1px solid var(--border); }
+  .item { padding: 22px 0; border-bottom: 1px solid var(--border); }
+  dt { font-family: var(--disp); font-weight: 600; font-size: 19px; letter-spacing: -0.01em; }
+  dd { margin: 10px 0 0; font-size: 16.5px; line-height: 1.7; color: var(--fg); max-width: 68ch; }
+  @media (max-width: 720px) { .wrap-narrow { padding: 0 20px; } }
+</style>

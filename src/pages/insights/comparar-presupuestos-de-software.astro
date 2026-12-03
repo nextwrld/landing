@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿Conviene elegir el presupuesto más bajo?', a: 'Solo si incluye lo mismo que los demás. Un monto bajo puede reflejar un alcance más chico, supuestos optimistas o tareas que quedaron afuera y aparecen después.' },
+  { q: '¿Qué hago si un presupuesto no detalla el alcance?', a: 'Pide que lo detalle antes de compararlo. Sin una lista de lo que incluye y lo que excluye, no hay forma de saber qué estás pagando.' },
+  { q: '¿Cómo comparo un precio cerrado con una estimación por horas?', a: 'Llévalos a las mismas dos preguntas: cuánto costaría el alcance que necesitas y quién asume el costo si el trabajo crece. Con eso la comparación deja de ser entre formatos distintos.' },
+  { q: '¿Qué debería decir un presupuesto sobre la propiedad del código?', a: 'A nombre de quién quedan el código, los repositorios, los accesos y la documentación al terminar. Si no lo dice, pregúntalo y déjalo por escrito antes de firmar.' },
+  { q: '¿Sirve hacer un Discovery antes de pedir presupuestos?', a: 'Sí, cuando el alcance todavía no está claro. Un Discovery deja un documento de alcance más preciso, y eso permite presupuestar sobre una base más concreta.' }
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/comparar-presupuestos-de-software/"
+  alternatePaths={{ es: '/insights/comparar-presupuestos-de-software/', en: '/en/insights/comparing-software-quotes/' }}
+  title="Cómo comparar presupuestos de software | Next Wrld"
+  description="Cómo comparar presupuestos de software de distintas empresas: alcance, supuestos, exclusiones, propiedad del código, mantenimiento, equipo y riesgos."
+>
+  <ArticleJsonLd slot="head" headline="¿Cómo comparar presupuestos de distintas empresas de software?" description="Cómo comparar presupuestos de software de distintas empresas: alcance, supuestos, exclusiones, propiedad del código, mantenimiento, equipo y riesgos." path="/insights/comparar-presupuestos-de-software/" datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>¿Cómo comparar presupuestos de distintas empresas de software?</h1>
+      <p class="lead">Comparando lo que incluye cada uno, no solo el número final. Antes de mirar el precio, pon las propuestas una al lado de la otra y revisa alcance, supuestos, exclusiones, propiedad del código, mantenimiento, equipo y riesgos. Dos montos muy distintos muchas veces describen proyectos distintos.</p>
+      <div class="meta"><span>7 min de lectura</span><span>Software · Contratación</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Pediste propuestas a varias empresas para el mismo proyecto. Llegan con formatos distintos, extensiones distintas y montos que no se parecen entre sí. La tentación es ordenarlas por precio y empezar por la más barata.</p>
+        <p>El problema es que cada empresa entendió el pedido a su manera. Una pensó en un sistema completo con integraciones. Otra presupuestó una primera versión acotada. Otra dejó afuera la migración de datos porque nadie la mencionó.</p>
+        <p class="strong">Antes de comparar precios, hay que confirmar que se está comparando el mismo proyecto.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Por qué dos presupuestos casi nunca hablan de lo mismo</h2>
+        <p>Un pedido de presupuesto suele ser una descripción breve: lo que la empresa necesita, algunos ejemplos y quizás una planilla actual. Con eso, cada proveedor completa los huecos con su propia interpretación.</p>
+        <p>Esa interpretación no es mala fe. Es inevitable. Cuando falta información, alguien tiene que decidir si un informe tiene filtros, si hay permisos por rol o si el sistema tiene que funcionar en el celular. Cada decisión cambia el esfuerzo, y por lo tanto el precio.</p>
+        <p>Por eso la diferencia entre dos montos no dice, por sí sola, cuál es caro y cuál es barato. Primero hay que entender qué decidió cada uno.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Empezar por el alcance</h2>
+        <p>El primer paso es armar una lista propia de lo que necesitas y marcar, propuesta por propuesta, qué cubre cada una. Las pantallas o módulos principales. Los tipos de usuario. Los procesos que el sistema tiene que resolver de punta a punta. Los informes que dirección espera ver.</p>
+        <p>Una propuesta que solo dice "desarrollo de sistema de gestión de pedidos" no permite esa comparación. Una que enumera la carga de pedidos, los estados, las notificaciones al depósito y el informe semanal sí.</p>
+        <p>Si una propuesta no detalla el alcance, pide que lo haga. Es una pregunta razonable y la respuesta también te dice mucho sobre cómo trabaja esa empresa.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Los supuestos y lo que queda afuera</h2>
+        <p>Toda propuesta parte de supuestos, aunque no los escriba. Que la empresa va a entregar los datos ordenados. Que la herramienta con la que hay que integrarse tiene una API disponible. Que alguien del equipo va a estar disponible para responder dudas cada semana.</p>
+        <p>Cuando un supuesto no se cumple, el costo cambia. Por eso conviene que estén escritos y que los compares. Una propuesta más baja puede estar asumiendo condiciones más favorables que otra.</p>
+        <p>Lo mismo pasa con las exclusiones. Algunas tareas suelen quedar fuera si nadie las pide de forma explícita:</p>
+        <ul class="checklist">
+          <li>Migración de datos desde planillas o sistemas anteriores.</li>
+          <li>Integraciones con otras herramientas que ya usa la empresa.</li>
+          <li>Infraestructura, hosting y licencias de servicios externos.</li>
+          <li>Capacitación del equipo y acompañamiento en el arranque.</li>
+          <li>Documentación técnica y de uso.</li>
+        </ul>
+        <p>Ninguna de estas tareas es opcional en la práctica. Si una propuesta no las incluye, alguien las va a tener que hacer y pagar después.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Quién es dueño de lo que se construye</h2>
+        <p>Es uno de los puntos que menos se revisa y de los que más importa a mediano plazo. Conviene que cada propuesta indique a nombre de quién quedan el código, los repositorios, los dominios, las cuentas de servidores y la documentación al terminar el proyecto.</p>
+        <p>También importa si el sistema se construye sobre una plataforma propia del proveedor que solo él puede mantener. No está necesariamente mal, pero cambia tu margen para trabajar con otro equipo en el futuro. Es una condición que tiene que estar clara al comparar.</p>
+        <p class="strong">Lo que no está escrito sobre la propiedad suele discutirse justo cuando más se necesita.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué pasa después del lanzamiento</h2>
+        <p>Un sistema en uso necesita atención. Aparecen errores que no se vieron en las pruebas, cambian reglas del negocio, una herramienta externa actualiza su integración. Las propuestas suelen tratar esta etapa de formas muy distintas.</p>
+        <p>Algunas incluyen un período de corrección de errores después de la entrega. Otras ofrecen un esquema de soporte mensual. Otras no mencionan nada. Revisa qué se cubre, durante cuánto tiempo, en qué plazos se responde y cómo se cotizan las mejoras.</p>
+        <p>Comparar solo el costo de construcción, sin mirar el de mantener el sistema funcionando, deja afuera una parte importante de la decisión.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>El equipo y la forma de trabajo</h2>
+        <p>Detrás de cada número hay personas y un método. Pregunta quién va a trabajar en el proyecto, quién será tu interlocutor y cada cuánto vas a ver avances funcionando.</p>
+        <p>Una propuesta que prevé entregas cada pocas semanas te permite corregir el rumbo temprano. Una que muestra el resultado recién al final concentra todo el riesgo en ese momento. Las dos pueden costar lo mismo y darte experiencias muy diferentes.</p>
+        <p>También vale preguntar cuánto tiempo de tu equipo va a requerir el proyecto. Ese tiempo no figura en el presupuesto, pero es un costo real.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo trata cada propuesta el riesgo</h2>
+        <p>Un buen presupuesto no solo dice qué se va a hacer. También reconoce lo que puede salir distinto de lo planeado: una integración incierta, un proceso que todavía se está definiendo, un volumen de datos que nadie midió.</p>
+        <p>Que una propuesta mencione riesgos no es una mala señal. Al contrario: muestra que alguien pensó el proyecto con cuidado. La pregunta útil es qué propone hacer con cada riesgo y quién asume el costo si se concreta.</p>
+        <p>Cuando la incertidumbre es alta, algunas empresas proponen empezar con una etapa de Discovery antes de presupuestar la construcción completa. Es una forma de convertir supuestos en información y llegar a un precio más preciso.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cuando el precio sigue siendo lo que decide</h2>
+        <p>Después de este trabajo, la comparación cambia. Algunas propuestas que parecían muy distintas resultan cubrir lo mismo. Otras que parecían baratas suman, con las exclusiones, un costo parecido al resto.</p>
+        <p>Recién en ese punto el precio pasa a ser una buena variable de decisión. Si dos propuestas cubren el mismo alcance, con supuestos parecidos, la misma claridad sobre la propiedad y un plan razonable para después del lanzamiento, ahí sí tiene sentido elegir por costo, por confianza en el equipo o por ambas cosas.</p>
+        <p>La propuesta que conviene no es la más barata ni la más cara. Es la que describe con más claridad qué vas a recibir y qué pasa cuando algo cambia.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Tienes propuestas difíciles de comparar?</h2>
+      <p>Podemos ayudarte a ordenar qué necesitas resolver y qué debería incluir un presupuesto para tu proyecto.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Conversar sobre mi proyecto →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

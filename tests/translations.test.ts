@@ -36,8 +36,8 @@ describe('i18n page parity', () => {
   const enInsightFile = (key: (typeof insightKeys)[number]) =>
     join(root, 'src/pages', insightPath(key, 'en').replace(/^\//, '').replace(/\/$/, '') + '.astro');
 
-  it('covers all 16 insight keys with ES and EN astro pages', () => {
-    assert.equal(insightKeys.length, 16);
+  it('covers all 26 insight keys with ES and EN astro pages', () => {
+    assert.equal(insightKeys.length, 26);
     for (const key of insightKeys) {
       const es = join(root, `src/pages/insights/${key}.astro`);
       const en = enInsightFile(key);

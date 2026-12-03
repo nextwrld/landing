@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿Qué se entrega al final de un Discovery?', a: 'Un alcance definido para la primera versión, los procesos y reglas relevados, las integraciones necesarias, los riesgos identificados y una base concreta para presupuestar la construcción.' },
+  { q: '¿Estoy obligado a construir con la misma empresa que hizo el Discovery?', a: 'No debería. Lo que se entrega en el Discovery tiene que servirte para decidir con libertad, incluso si eliges otro camino o decides no construir.' },
+  { q: '¿Cuánto dura un Discovery?', a: 'Depende de la cantidad de procesos, áreas y sistemas involucrados. Lo importante es que tenga un objetivo y una duración acotados desde el inicio, no que se extienda indefinidamente.' },
+  { q: '¿Qué tiene que aportar mi equipo durante el Discovery?', a: 'Tiempo de las personas que hacen el trabajo todos los días, acceso a las planillas y herramientas actuales, y alguien con autoridad para tomar decisiones de alcance.' },
+  { q: '¿Un Discovery puede concluir que no hace falta software a medida?', a: 'Sí, y es un resultado valioso. A veces lo que aparece es que alcanza con integrar herramientas existentes, automatizar una tarea o ajustar el proceso.' },
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/etapa-de-discovery/"
+  alternatePaths={{ es: '/insights/etapa-de-discovery/', en: '/en/insights/what-is-a-discovery-phase/' }}
+  title="Etapa de Discovery: qué es y cuándo pagarla | Next Wrld"
+  description="Una etapa de Discovery define qué construir antes de presupuestarlo. Cuándo conviene pagarla, qué incluye y cuándo puedes avanzar directo a construir."
+>
+  <ArticleJsonLd slot="head" headline="¿Qué es una etapa de Discovery y cuándo conviene pagarla antes de construir?" description="Una etapa de Discovery define qué construir antes de presupuestarlo. Cuándo conviene pagarla, qué incluye y cuándo puedes avanzar directo a construir." path="/insights/etapa-de-discovery/" datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>¿Qué es una etapa de Discovery y cuándo conviene pagarla antes de construir?</h1>
+      <p class="lead">Un Discovery es una etapa corta y acotada en la que se relevan los procesos, las reglas y los sistemas involucrados para definir qué construir antes de presupuestar la construcción completa. Conviene pagarla cuando hay demasiadas incógnitas para estimar con seriedad; si el problema ya está claro y acotado, puedes avanzar directo a construir.</p>
+      <div class="meta"><span>7 min de lectura</span><span>Producto · Planificación</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Muchas conversaciones sobre software empiezan con un pedido amplio. Queremos un sistema para gestionar pedidos. Necesitamos ordenar la cobranza. Hay que conectar ventas con el depósito.</p>
+        <p>Detrás de cada frase hay decenas de preguntas que todavía nadie respondió. Qué pasa cuando un cliente cambia un pedido ya confirmado. Quién aprueba un descuento fuera de lista. Qué sistema tiene el dato correcto del stock cuando dos fuentes no coinciden.</p>
+        <p>Presupuestar sin esas respuestas obliga a adivinar. Y cuando se adivina, el precio se infla para cubrir el riesgo o se queda corto y la diferencia aparece después, en medio del proyecto.</p>
+        <p class="strong">El Discovery existe para no tener que adivinar.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué se hace durante un Discovery</h2>
+        <p>Es trabajo de entendimiento, no de construcción. Se conversa con las personas que hacen la tarea todos los días, no solo con quien pidió el sistema. Se revisan las planillas, los formularios y los mensajes que hoy sostienen el proceso.</p>
+        <p>Se identifican las reglas de negocio, incluso las que nunca se escribieron. Se listan los sistemas con los que habrá que integrarse y se verifica si realmente permiten hacerlo. Se separa lo que es indispensable para la primera versión de lo que puede esperar.</p>
+        <p>Según el caso, también se prueban las partes más inciertas. Si una integración con un sistema externo es dudosa, se confirma antes de comprometer un plan que depende de ella.</p>
+        <p>El resultado es una definición concreta: qué problema se resuelve primero, cómo va a funcionar, con qué se conecta y qué riesgos quedan abiertos.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cuándo conviene pagarlo</h2>
+        <p>No todos los proyectos lo necesitan. Tiene sentido cuando la incertidumbre es tan grande que cualquier presupuesto sería una apuesta.</p>
+        <p>Pasa cuando el proceso involucra a varias áreas con intereses distintos. Ventas quiere cargar rápido, administración quiere controlar antes de facturar y dirección quiere ver todo en un tablero. Alguien tiene que ordenar esas necesidades antes de diseñar una pantalla.</p>
+        <p>También cuando las reglas viven en la cabeza de pocas personas. Si la lógica de precios solo la entiende quien la armó hace años, hay que sacarla a la luz antes de convertirla en software.</p>
+        <p>Y cuando hay integraciones con sistemas viejos o de terceros cuyo comportamiento nadie conoce del todo. Una integración que parece simple puede ser el punto donde se va la mitad del esfuerzo.</p>
+        <p class="strong">Cuanto más caro sea equivocarse, más sentido tiene entender primero.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cuándo no hace falta</h2>
+        <p>Si el problema es puntual y está bien delimitado, un Discovery formal suele sobrar. Automatizar el envío de un reporte, conectar dos herramientas con una integración conocida o agregar un formulario para ordenar la carga de datos no requieren semanas de relevamiento.</p>
+        <p>Tampoco hace falta cuando tu empresa ya hizo ese trabajo. Si tienes el proceso documentado, las reglas claras y las personas clave disponibles para responder dudas, la definición puede resolverse en las primeras conversaciones.</p>
+        <p>En estos casos, una charla de diagnóstico alcanza para entender el alcance y presupuestar con razonable precisión. Pagar un Discovery ahí sería sumar una etapa que no reduce ningún riesgo real.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Un ejemplo de la operación diaria</h2>
+        <p>Pensemos en una distribuidora que quiere un sistema para gestionar pedidos. Hoy los toma por teléfono y WhatsApp, los carga en una planilla y avisa al depósito por chat.</p>
+        <p>A primera vista parece un sistema de pedidos estándar. Durante el relevamiento aparecen los detalles: hay clientes con listas de precios propias, pedidos que se dividen en varias entregas, productos que se reservan sin confirmar y un sistema contable que solo acepta importaciones en un formato específico.</p>
+        <p>Ninguna de esas cosas es rara. Pero cada una cambia el tamaño del proyecto. Sin conocerlas, cualquier presupuesto se habría quedado corto o habría incluido un margen enorme para cubrir lo desconocido.</p>
+        <p>Con el Discovery hecho, la empresa puede decidir con información: empezar por la carga de pedidos y la integración contable, y dejar las entregas parciales para una segunda etapa.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué deberías recibir al terminar</h2>
+        <p>Un Discovery útil termina con entregables que puedas usar, aunque decidas no seguir con la misma empresa. Como mínimo:</p>
+        <ul class="checklist">
+          <li>El proceso actual descrito, con sus reglas y excepciones.</li>
+          <li>El alcance de la primera versión y lo que queda para después.</li>
+          <li>Las integraciones necesarias y lo que se confirmó de cada una.</li>
+          <li>Los riesgos identificados y cómo se propone tratarlos.</li>
+          <li>Una base concreta para presupuestar y planificar la construcción.</li>
+        </ul>
+        <p>Si al terminar solo tienes una presentación genérica y un número, el Discovery no cumplió su función.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>El Discovery también puede decir que no construyas</h2>
+        <p>Uno de los resultados más valiosos de esta etapa es descubrir que no hace falta software a medida. A veces el problema se resuelve configurando mejor una herramienta que la empresa ya paga, integrando dos sistemas o ajustando el proceso antes de digitalizarlo.</p>
+        <p>Llegar a esa conclusión antes de construir es mucho más barato que llegar después. Por eso conviene desconfiar de un Discovery que siempre termina recomendando el proyecto más grande posible.</p>
+        <p class="strong">Un buen Discovery reduce decisiones a ciegas, no vende un proyecto.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Por qué se paga por separado</h2>
+        <p>Una duda razonable es por qué pagar por entender, si al final lo que se necesita es el sistema. La respuesta está en el tipo de trabajo.</p>
+        <p>Un relevamiento serio lleva horas de entrevistas, revisión de planillas, análisis de integraciones y pruebas técnicas. Si ese esfuerzo se incluye gratis en una propuesta comercial, suele hacerse a medias: lo justo para presentar un número, no para entender el problema.</p>
+        <p>Separarlo tiene otra ventaja. El Discovery tiene un costo acotado y conocido, y te deja con información propia antes de comprometer el presupuesto grande. Si el resultado no te convence, la pérdida es pequeña. Si te convence, la construcción arranca sobre una base firme.</p>
+        <p>Además, el presupuesto que sale de un Discovery suele ser más estable. Hay menos sorpresas a mitad de camino porque las sorpresas se buscaron antes.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué hace que un Discovery salga bien</h2>
+        <p>La calidad del resultado depende mucho de tu empresa, no solo del equipo externo. Las personas que conocen el proceso tienen que estar disponibles para conversar, mostrar cómo trabajan y responder dudas.</p>
+        <p>Ayuda mucho llevar ejemplos reales. Un pedido que salió mal, una factura con un caso raro, la planilla tal como se usa hoy, con sus colores y sus notas al margen. Esos detalles dicen más que cualquier descripción general.</p>
+        <p>También hace falta alguien con autoridad para decidir. Durante el relevamiento aparecen preguntas de alcance: si un caso poco frecuente entra en la primera versión, qué área tiene prioridad cuando dos necesidades chocan. Si nadie puede responderlas, el Discovery se estira sin cerrar.</p>
+        <p>Por último, conviene definir desde el inicio qué pregunta tiene que responder. Un Discovery con objetivo claro termina en una decisión. Uno sin objetivo termina en un documento largo que nadie usa.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo lo planteamos nosotros</h2>
+        <p>Cuando el proyecto requiere una definición más profunda, podemos realizar una etapa de Discovery antes de presupuestar la construcción completa. Cuando el problema ya está claro, no la imponemos: pasamos directo a definir y presupuestar.</p>
+        <p>La decisión sale de la primera conversación. Si después de entender tu operación vemos que hay demasiadas incógnitas, te lo decimos y explicamos qué habría que resolver. Si alcanza con un diagnóstico, seguimos por ese camino.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿No sabes si tu proyecto necesita un Discovery?</h2>
+      <p>Podemos revisar tu caso y decirte si conviene definirlo en profundidad o si ya se puede presupuestar la construcción.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Analizar mi proyecto →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

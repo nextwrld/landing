@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'Can I get a price without a first meeting?', a: 'Only a very rough one. Without knowing the process, the integrations and the business rules, any number is a guess that usually gets corrected upward later.' },
+  { q: 'Why do two companies quote such different amounts for the same project?', a: 'Because they are rarely quoting the same thing. Each one reads the scope differently, assumes different integrations and leaves out different parts, such as data migration or post-launch support.' },
+  { q: 'Is it worth paying for a Discovery stage before getting a quote?', a: 'It is when uncertainty is high: rules nobody wrote down, poorly documented existing systems or several teams with different needs. That stage turns assumptions into definitions, so the build can be quoted with a smaller margin of error.' },
+  { q: 'Can I start with a small budget and grow later?', a: 'Yes, and it is often the most sensible path. Solving the most painful process first lets you measure the impact before investing in the rest.' },
+  { q: 'Does the price cover what happens after launch?', a: 'It depends on the agreement. Improvements, support and ongoing evolution are usually defined separately, so ask about them before comparing proposals.' }
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/cost-of-custom-software/"
+  alternatePaths={{ es: '/insights/costo-software-a-medida/', en: '/en/insights/cost-of-custom-software/' }}
+  title="How much does a custom system cost? | Next Wrld"
+  description="The cost of a custom system depends on scope, complexity, integrations and uncertainty. How it is estimated, and how to lower it without losing value."
+>
+  <ArticleJsonLd
+    slot="head"
+    headline="How much does it cost to build a custom system for a company?"
+    description="The cost of a custom system depends on scope, complexity, integrations and uncertainty. How it is estimated, and how to lower it without losing value."
+    path="/en/insights/cost-of-custom-software/"
+    datePublished="2026-12-03"
+    locale="en"
+  />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>How much does it cost to build a custom system for a company?</h1>
+      <p class="lead">There is no list price: the cost depends on scope, how complex the rules are, how many integrations are involved and how much is still uncertain. A single automation costs a fraction of a full system, and the most reliable way to know where you stand is to define the problem well before asking for a number.</p>
+      <div class="meta"><span>8 min read</span><span>Software · Decisions</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>It is the first question almost every company asks, and fairly so. Before spending time in meetings, you want to know whether the project fits the budget.</p>
+        <p>The trouble is that "a custom system" can mean very different things. It can be a form that organizes order entry and notifies the warehouse. It can be a platform that runs sales, stock, collections and reporting across several branches. Both are custom software. They do not cost the same.</p>
+        <p class="strong">The word "system" does not set the price. What it has to do does.</p>
+        <p>So rather than looking for a figure, it helps more to understand what pushes cost up or down. With that, you can read a quote with judgment and spot when a proposal falls short or goes too far.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Scope: how many processes the system covers</h2>
+        <p>The first factor is the most obvious and the most underestimated. Every process that goes into the system adds screens, rules, permissions, tests and special cases.</p>
+        <p>Thinking about "a management system" invites you to picture everything at once: orders, invoicing, stock, customers, reports. Not all of it carries the same weight. Often one process holds most of the problem, and the rest works reasonably well with what you already have.</p>
+        <p>A common case: a distributor that wants "a new system" finds, on closer look, that the real pain is order taking and coordination with the warehouse. Invoicing already works in their accounting software. Separating those two things changes the scope, and the cost with it.</p>
+        <p>Deciding what is in and what is out has more influence on the budget than any other choice. It is also the one most often put off.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Complexity: the rules you do not see on screen</h2>
+        <p>Two systems with the same number of screens can cost very different amounts. The difference is in the business rules behind them.</p>
+        <p>Recording an order is simple. Recording an order that applies discounts by customer type, checks the credit limit, reserves stock in the right warehouse and needs approval above a certain amount is something else. Each condition has to be designed, built and tested against real cases.</p>
+        <p>The same goes for appointments at a clinic or a repair shop. Booking a free slot is easy. Handling staff with different schedules, services that take more than one block, cancellations with penalties and automatic reminders adds complexity at every step.</p>
+        <p class="strong">Complexity usually lives in the exceptions, not the normal case.</p>
+        <p>That is why it pays to list the exceptions when you describe your process. They generate the most work and are the first thing forgotten in an early conversation.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Integrations: the system does not live alone</h2>
+        <p>Almost no internal system works in isolation. It needs to read or write data in the accounting system, the online store, the payment platform, email or a tool the team already relies on.</p>
+        <p>Each integration has its own cost, and they are not all equal. Connecting to a modern tool with a documented API can be straightforward. Connecting to an old system with no documentation, or one that only exports files, takes more work and more testing.</p>
+        <p>Direction matters too. Reading stock from another system is simpler than keeping it in sync both ways, where you have to decide what happens when both sides change at the same time.</p>
+        <p>If your operation depends on several tools, the list of integrations is one of the most useful things you can bring to a first meeting.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Uncertainty: what nobody knows yet</h2>
+        <p>The fourth factor is the least visible. In some projects the process is clear, the rules are written down and everyone knows what data exists. In others, nobody has the full picture.</p>
+        <p>When the process lives in a few people's heads, when each team tells a different version, or when nobody knows the state of the current data, any estimate carries a wide margin. That margin gets paid one way or another: as a higher quote to cover the risk, or as changes and extras during development.</p>
+        <p>That is what a Discovery stage is for. Before quoting the full build, a bounded amount of time goes into mapping the process, sorting out the rules, reviewing the data and deciding what to build first. The outcome is a concrete scope and a quote with fewer assumptions.</p>
+        <p class="strong">Uncertainty does not go away when you ignore it. It shows up later, at a higher price.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What tends to be missing from the first number</h2>
+        <p>When you compare quotes, check what each one includes. Some parts of a project never show up in a demo, but they still cost something.</p>
+        <ul class="checklist">
+          <li>Migrating data from spreadsheets or older systems.</li>
+          <li>Role-based permissions and a record of who changed what.</li>
+          <li>Training the team and support during the first weeks.</li>
+          <li>The infrastructure the system runs on and its monthly cost.</li>
+          <li>Support and improvements after launch.</li>
+        </ul>
+        <p>None of these are extras. A system with no data loaded or without clear permissions cannot be used in real operations. If one proposal looks much cheaper than another, first check whether it covers the same ground.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How to lower the cost without lowering the value</h2>
+        <p>Cutting the budget does not mean cutting quality. It means building fewer things, and the right ones.</p>
+        <p>The most effective move is to start with a single process. Pick the one that eats the most hours or causes the most errors, solve it well and measure the result. With that first version in use, the company decides what comes next based on real data.</p>
+        <p>It also helps to ask whether everything has to be new software. Sometimes part of the problem is solved by connecting two tools you already use or automating a repetitive task, and custom development is kept for what no standard tool handles well.</p>
+        <p>And simplify before you digitize. If a rule exists only because "it has always been done that way," building it costs money and adds nothing. Reviewing the process before building usually trims scope that nobody misses.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How to weigh the cost against what you already pay</h2>
+        <p>The price of a system only makes sense next to another number: what it costs to keep operating the way you do today.</p>
+        <p>That cost never shows up on an invoice, but it is real. Hours of manual data entry, collections that slip because nobody sees what is overdue, orders delivered wrong, stock counts that do not match, and decisions made late because building a report takes a whole afternoon.</p>
+        <p>Estimating it, even roughly, changes the conversation. Sometimes it shows the process is still manageable and waiting is fine. Other times it makes clear the company is already paying, month after month, something close to the price of a solution.</p>
+        <p class="strong">The useful question is not what the system costs. It is what not having it costs.</p>
+        <p>With a bounded scope, the rules in view, the integrations listed and the uncertainty reduced, the quote stops being a surprise. It becomes a decision you can actually evaluate.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Want to know where your project stands?</h2>
+      <p>We review your process, the tools you already use and what needs solving first, so the estimate rests on something solid.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Analyze my operation →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'Should I pick the lowest quote?', a: 'Only if it includes the same as the others. A low number can reflect a smaller scope, optimistic assumptions or tasks that were left out and show up later.' },
+  { q: 'What if a quote does not spell out the scope?', a: 'Ask for it before comparing. Without a list of what is included and what is not, there is no way to know what you are paying for.' },
+  { q: 'How do I compare a fixed price with an hourly estimate?', a: 'Bring both to the same two questions: what the scope you need would cost, and who pays if the work grows. That turns it into a comparison of projects instead of formats.' },
+  { q: 'What should a quote say about code ownership?', a: 'Who ends up owning the code, repositories, access credentials and documentation once the project is done. If it does not say, ask and get it in writing before signing.' },
+  { q: 'Does a Discovery stage help before asking for quotes?', a: 'Yes, when the scope is still unclear. Discovery produces a more precise scope document, which gives any quote a more concrete basis.' }
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/comparing-software-quotes/"
+  alternatePaths={{ es: '/insights/comparar-presupuestos-de-software/', en: '/en/insights/comparing-software-quotes/' }}
+  title="How to compare software development quotes | Next Wrld"
+  description="How to compare quotes from different software companies: scope, assumptions, exclusions, code ownership, maintenance, team and how each one handles risk."
+>
+  <ArticleJsonLd slot="head" headline="How do you compare quotes from different software companies?" description="How to compare quotes from different software companies: scope, assumptions, exclusions, code ownership, maintenance, team and how each one handles risk." path="/en/insights/comparing-software-quotes/" datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>How do you compare quotes from different software companies?</h1>
+      <p class="lead">By comparing what each one includes, not just the final number. Before looking at price, put the proposals side by side and check scope, assumptions, exclusions, code ownership, maintenance, team and risks. Two very different amounts often describe two different projects.</p>
+      <div class="meta"><span>7 min read</span><span>Software · Contracting</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>You asked several companies to quote the same project. The proposals arrive in different formats, at different lengths and with amounts that look nothing alike. The natural move is to sort them by price and start with the cheapest.</p>
+        <p>The catch is that each company read your request in its own way. One pictured a full system with integrations. Another quoted a narrow first version. Another left out data migration because nobody mentioned it.</p>
+        <p class="strong">Before comparing prices, make sure you are comparing the same project.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Why two quotes rarely describe the same thing</h2>
+        <p>A request for a quote is usually a short description: what the company needs, a few examples and maybe the spreadsheet it uses today. From there, each vendor fills the gaps with its own reading.</p>
+        <p>That is not bad faith. It is unavoidable. When information is missing, someone has to decide whether a report has filters, whether there are role-based permissions or whether the system must work on a phone. Each of those calls changes the effort, and so the price.</p>
+        <p>So the gap between two amounts does not tell you, on its own, which one is expensive and which one is cheap. First you need to understand what each vendor decided.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Start with scope</h2>
+        <p>The first step is to write your own list of what you need and mark, proposal by proposal, what each one covers. The main screens or modules. The types of users. The processes the system must handle from start to finish. The reports management expects to see.</p>
+        <p>A proposal that only says "development of an order management system" does not allow that comparison. One that lists order entry, statuses, warehouse notifications and the weekly report does.</p>
+        <p>If a proposal does not spell out the scope, ask for it. It is a reasonable request, and the answer also tells you a lot about how that company works.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Assumptions and what is left out</h2>
+        <p>Every proposal rests on assumptions, written or not. That your company will hand over clean data. That the tool you need to integrate with has an available API. That someone on your team will be around to answer questions every week.</p>
+        <p>When an assumption does not hold, the cost changes. That is why they should be written down and compared. A lower quote may simply be assuming better conditions than another.</p>
+        <p>The same goes for exclusions. Some tasks tend to be left out unless someone asks for them explicitly:</p>
+        <ul class="checklist">
+          <li>Data migration from spreadsheets or previous systems.</li>
+          <li>Integrations with tools the company already uses.</li>
+          <li>Infrastructure, hosting and third-party service licenses.</li>
+          <li>Team training and support during the first weeks of use.</li>
+          <li>Technical and user documentation.</li>
+        </ul>
+        <p>None of these is optional in practice. If a proposal leaves them out, someone will have to do them and pay for them later.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Who owns what gets built</h2>
+        <p>This is one of the least reviewed points and one of the most important over time. Each proposal should state who ends up owning the code, the repositories, the domains, the server accounts and the documentation when the project is done.</p>
+        <p>It also matters whether the system is built on a vendor's own platform that only they can maintain. That is not necessarily wrong, but it narrows your options for working with another team later. It needs to be clear when you compare.</p>
+        <p class="strong">Whatever is not written down about ownership tends to come up exactly when you need it most.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What happens after launch</h2>
+        <p>A system in use needs attention. Bugs that testing missed show up, business rules change, an external tool updates its integration. Proposals handle this stage in very different ways.</p>
+        <p>Some include a bug-fixing period after delivery. Others offer a monthly support arrangement. Others say nothing. Check what is covered, for how long, how quickly issues get a response and how improvements are priced.</p>
+        <p>Comparing only the cost of building, without the cost of keeping the system running, leaves out a big part of the decision.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The team and the way of working</h2>
+        <p>Behind every number there are people and a method. Ask who will work on the project, who your main contact will be and how often you will see working progress.</p>
+        <p>A proposal with deliveries every few weeks lets you correct course early. One that shows the result only at the end puts all the risk in that moment. Both can cost the same and feel very different to live through.</p>
+        <p>It is also worth asking how much of your own team's time the project will need. That time is not in the quote, but it is a real cost.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How each proposal handles risk</h2>
+        <p>A good quote does not only say what will be done. It also names what could turn out differently: an uncertain integration, a process still being defined, a data volume nobody has measured.</p>
+        <p>A proposal that mentions risks is not a warning sign. It shows that someone thought the project through. The useful question is what it proposes to do about each risk and who covers the cost if it happens.</p>
+        <p>When uncertainty is high, some companies suggest starting with a Discovery stage before quoting the full build. It turns assumptions into information and leads to a more accurate price.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>When price becomes the deciding factor</h2>
+        <p>After this work, the comparison looks different. Some proposals that seemed far apart turn out to cover the same thing. Others that looked cheap end up, once exclusions are added, close to the rest.</p>
+        <p>Only then does price become a good basis for the decision. If two proposals cover the same scope, with similar assumptions, the same clarity on ownership and a reasonable plan for after launch, it makes sense to choose on cost, on trust in the team, or on both.</p>
+        <p>The right proposal is neither the cheapest nor the most expensive. It is the one that says most clearly what you will get and what happens when something changes.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Have proposals that are hard to compare?</h2>
+      <p>We can help you sort out what you need to solve and what a quote for your project should include.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Talk about my project →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

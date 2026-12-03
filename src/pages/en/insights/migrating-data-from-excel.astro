@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'Do all spreadsheets need to be cleaned before migrating?', a: 'Not all of them. Clean what the new system needs to operate, such as active customers, products and open balances. Older history can stay available in its original format.' },
+  { q: 'How long should Excel and the new system run side by side?', a: 'Just long enough to confirm the system gives the same results on real cases. If the overlap drags on with no end date, the team ends up entering everything twice and the differences between the two become hard to explain.' },
+  { q: 'What happens to the formulas and rules that live in the spreadsheet today?', a: 'They are reviewed one by one and turned into explicit rules in the system. It is a good moment to ask whether each rule still makes sense or is left over from a situation that no longer exists.' },
+  { q: 'Can everything be migrated over a weekend?', a: 'Sometimes, when the data is small and tidy. In most cases it is safer to migrate in parts and save the final switch for a quiet period, with the data already tested.' },
+  { q: 'Who on the team needs to be involved in the migration?', a: 'The people who maintain the spreadsheets today. They know what each color means, which rows are test data and which customer was entered twice under different names.' }
+];
+
+const title = 'How do you migrate data from Excel to a new system without stopping operations?';
+const description = 'Moving from Excel to a new system without stopping work: review the spreadsheets, clean what matters, test with real data and plan the switch.';
+const canonicalPath = '/en/insights/migrating-data-from-excel/';
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/migrating-data-from-excel/"
+  alternatePaths={{ es: '/insights/migrar-datos-de-excel/', en: '/en/insights/migrating-data-from-excel/' }}
+  title="Migrating Excel data without stopping operations | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={title} description={description} path={canonicalPath} datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{title}</h1>
+      <p class="lead">You migrate in stages while the business keeps running: first you understand what each spreadsheet holds, then you clean only what the system needs, test with real data and finish with a planned switchover. Excel is retired once the system has shown it produces the same results, not before.</p>
+      <div class="meta"><span>8 min read</span><span>Processes · Data</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>The biggest fear before changing tools is rarely the new system itself. It is the moment of change. What happens if on Monday the orders are missing, customer balances do not match or the warehouse does not know what to ship.</p>
+        <p>That fear is reasonable. A spreadsheet that has carried a process for years holds information nobody ever wrote down. Moving it carelessly can leave the company blind right when it needs its data most.</p>
+        <p class="strong">Migrating is not copy and paste. It is translating a way of working.</p>
+        <p>The good news is that doing it well does not require stopping anything. It requires order.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>First, understand what the spreadsheets really contain</h2>
+        <p>Before moving a single record, walk through the spreadsheets with the people who use them. Looking at the columns is not enough. You need to ask what each thing means.</p>
+        <p>A red cell might mean a customer is behind on payments, or an order needs checking, or simply that someone wanted it to stand out one day. A notes column might hold payment arrangements, alternate delivery addresses and personal reminders, all mixed together.</p>
+        <p>Old tabs show up too. The 2022 one nobody deleted, the copy someone made to test a formula, the version used to close the month. You have to decide which one is the valid source for each piece of data.</p>
+        <p>This review usually uncovers more business rules than the company thought it had. Each of them needs a place in the new system.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Separate what gets migrated from what gets archived</h2>
+        <p>Not everything has to move into the new system. Accepting that makes the work much simpler.</p>
+        <p>What the team needs to operate from day one does move: active customers, the product catalog, current stock, open orders, outstanding balances. Without those, nobody can work.</p>
+        <p>Full history is a separate conversation. Orders from five years ago can live in a read-only archive, available if someone needs them, without going through the whole cleanup process. Sometimes it makes sense to migrate a recent period for context and archive the rest.</p>
+        <p class="strong">Migrating less, but well, usually beats migrating everything halfway.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Clean where it matters</h2>
+        <p>Data from a spreadsheet used for years is never perfect. Duplicate customers with slightly different names. Products sharing a code with different descriptions. Dates written three different ways. Phone numbers in the tax ID column.</p>
+        <p>A system is less forgiving than Excel. If a customer appears twice, their orders and debt get split across two records and nobody sees the real balance. That is why cleanup is not cosmetic.</p>
+        <p>Part of the work can be automated: standardizing date formats, flagging likely duplicates, marking empty fields. The rest needs human judgment. Only someone in collections knows whether "South Distribution" and "South Dist. LLC" are the same customer.</p>
+        <p>Cleanup focuses on the data being migrated. What gets archived can stay as it is.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Turn formulas into explicit rules</h2>
+        <p>Spreadsheets do not only store data. They store logic. One formula calculates the discounted price based on customer type. Another adds up reserved stock. Another flags late orders automatically.</p>
+        <p>Each of those formulas is a business rule the system has to respect. If one gets lost in the migration, the numbers stop matching and the team loses trust in the new tool on day one.</p>
+        <p>So they are reviewed one at a time, written out in plain language and checked with the people who rely on them. Surprises tend to come up: a formula covering a case that no longer exists, or an exception someone added by hand and nobody remembers why.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Test with real data before the switch</h2>
+        <p>No test with made-up data replaces the real thing. The most important step before leaving Excel is loading a copy of current information into the new system and comparing.</p>
+        <p>Do customer balances match the spreadsheet? Is available stock the same? Are the pending orders the same, and in the same status? Every difference has an explanation: a record migrated wrong, a rule translated differently, or an error that already existed in the spreadsheet and nobody had noticed.</p>
+        <p>This step can be repeated several times. Each round improves the migration process, not just the data. When the comparison no longer shows unexplained differences, the system is ready.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>A short overlap with clear rules</h2>
+        <p>For a while, Excel and the new system can run side by side. It helps the team get used to the new tool and confirms results in daily operations.</p>
+        <p>The risk is that the overlap never ends. If the team enters orders in both places, work doubles. If they use one or the other depending on the day, neither ends up complete.</p>
+        <p>Decide from the start which one is the source of truth at each stage. For example, the new system for new orders and the spreadsheet for lookups only. And set a date to stop updating the spreadsheet.</p>
+        <p>Another way to reduce risk is to migrate one process at a time. Order intake first. Then collections. Then stock. Each part settles before the next one moves.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The final switchover</h2>
+        <p>The moment of the definitive change is planned like any other important operation. Pick a quiet period: a weekend, a month-end close, a day without large shipments.</p>
+        <p>Before the switch, the spreadsheet is frozen so nobody edits it. The last data load runs, the quick comparison of key numbers is repeated and everything is confirmed to match. Only then does the team start working exclusively in the system.</p>
+        <p>It also helps to have a plan in case something goes wrong. Who makes the call, what gets checked first and how to roll back if needed. Having it ready is often enough to never use it.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What the team needs during the change</h2>
+        <p>The technical migration is only half of it. The other half is making sure people know what to do on day one.</p>
+        <p>Whoever entered orders on a spreadsheet row now uses a form. Whoever searched for customers with Ctrl+F now uses a search box with filters. These are small changes, but they raise questions in the first weeks.</p>
+        <p>Staying close during those weeks makes the difference. Answering quickly, adjusting what is unclear and listening for tasks that got slower than before. You can tell a migration went well when, after a while, nobody misses the spreadsheet.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Does your operation run on spreadsheets that need to move?</h2>
+      <p>We can go through your spreadsheets with you and build a migration plan that keeps daily work running.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Analyze my operation →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

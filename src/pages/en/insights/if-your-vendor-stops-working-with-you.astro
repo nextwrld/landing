@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const canonicalPath = '/en/insights/if-your-vendor-stops-working-with-you/';
+const headline = 'What happens to my system if the company that built it stops working with me?';
+const description = 'If you hold the code, the accounts in your name and the documentation, another team can take over. What to agree at the start to avoid vendor lock-in.';
+const faqs = [
+  { q: 'How do I know whether I really have access to my system’s code?', a: 'Ask for access with your own user to the repository where the code lives and check that you can see the change history. Receiving a zip file every few months is not real access.' },
+  { q: 'Whose name should the server and the domain be in?', a: 'The safest setup is for infrastructure, domain and paid service accounts to be in your company’s name, with the vendor working under permissions you grant.' },
+  { q: 'What documentation should the vendor hand over?', a: 'At a minimum: how to install and deploy the system, which external services it uses, where the data lives and how backups are made. That is enough for another team to find its way without starting from zero.' },
+  { q: 'Is a system built on uncommon technology a risk?', a: 'It can be. The more standard the technology, the easier it is to find another team that knows it and can take over.' },
+  { q: 'Who owns the software I commissioned?', a: 'In custom software projects, the product built for your company falls under the ownership terms agreed at the start of the project. That is why they should be put in writing before work begins.' },
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/if-your-vendor-stops-working-with-you/"
+  alternatePaths={{ es: '/insights/si-el-proveedor-deja-de-trabajar/', en: '/en/insights/if-your-vendor-stops-working-with-you/' }}
+  title="If your software vendor stops working with you | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={headline} description={description} path={canonicalPath} datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{headline}</h1>
+      <p class="lead">The system keeps running and another team can pick it up, as long as your company has access to the code, infrastructure accounts in its own name, the credentials and some basic documentation. If any of those pieces stayed only with the vendor, the switch becomes slow and expensive. What decides the outcome is agreed at the start, not when the relationship ends.</p>
+      <div class="meta"><span>7 min read</span><span>Software · Continuity</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Vendor relationships end for plenty of reasons. Priorities shift, the people who knew the project leave, response times slip, or the company simply decides to work with someone else. None of that is unusual.</p>
+        <p>The real concern is different. The order system, the stock control or the booking calendar are still used every day. If nobody can touch them tomorrow, the operation is exposed to the first bug or the first change it needs.</p>
+        <p class="strong">The system doesn’t shut down when the vendor leaves. It freezes.</p>
+        <p>As long as nothing changes, everything looks fine. The trouble starts the day something has to be fixed, a field added or a certificate renewed, and nobody inside the company knows where anything is.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What your company needs to hold</h2>
+        <p>Continuity depends on a handful of concrete pieces. You don’t need to know how to code to check them.</p>
+        <p>The source code, in a repository your company can open with its own login. Not a copy emailed six months ago, but the place where the current code lives along with its change history.</p>
+        <p>The infrastructure accounts: the server or cloud where the system runs, the database, the domain, the email service that sends notifications. If they are in the vendor’s name, your company depends on their goodwill for every move.</p>
+        <p>The credentials for the external services the system relies on: payment gateway, e-invoicing, messaging. Each usually has its own account, and you should know which one it is and who controls it.</p>
+        <p>And enough documentation for someone else to install, deploy and understand the system without guessing.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What to agree before the work starts</h2>
+        <p>At the start of a project the relationship is good and everyone wants to move forward. That is the best moment to write down how it would end, precisely because nobody needs it yet.</p>
+        <p>In custom software projects, the product built for your company falls under the ownership terms agreed at the start of the project. Those terms should state clearly who owns the code and which parts, if any, are vendor components used under license.</p>
+        <p>It also pays to agree where the repository will live, whose name the accounts are opened in, what documentation is delivered and how often, and what a transition would look like if the relationship ends.</p>
+        <p class="strong">A good vendor has no problem talking about the exit.</p>
+        <p>If the topic makes them uncomfortable or gets dodged, take note. Continuity of the system protects your company, and a serious team sees it as part of the job.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What dependency looks like day to day</h2>
+        <p>Dependency rarely shows while everything works. It surfaces in small moments.</p>
+        <p>At the front desk, the booking system stops sending reminders. Nobody can tell whether the problem is the system or the messaging service, and the only person who can check works at the vendor.</p>
+        <p>In the warehouse, the team needs to add a new shelving location. It sounds like a settings change, but it is actually written into the code, so it waits until the vendor has a free slot.</p>
+        <p>In collections, the e-invoicing certificate expires. The warning went to a vendor inbox and nobody at the company found out until invoices started failing.</p>
+        <p>None of these is serious when the relationship runs smoothly. All of them get harder once the vendor stops answering.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>If the relationship has ended or is about to</h2>
+        <p>When the exit is already underway, the most useful thing is to organize the handover before the outgoing team disconnects completely.</p>
+        <p>First, get access to everything: repository, servers, database, domain, external services. Rotate the passwords that need rotating and remove access that should no longer exist, taking care not to cut something the system needs to run.</p>
+        <p>Next, take a full backup of the database and the code and store it somewhere your company controls.</p>
+        <p>Finally, set up a transition period, even a short one, where the previous team explains how a new version is deployed, which jobs run overnight and which parts of the system are fragile. One well-prepared handover meeting saves weeks of digging.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What lets another team carry on</h2>
+        <p>A new team can take over a system it didn’t build. What changes is how long it takes them to understand it.</p>
+        <p>Standard technology helps a lot. A common language and database make it easy to find someone to maintain it. An unusual tool or a very closed build narrows the options.</p>
+        <p>Reasonably organized code and automated tests help too. Tests let the new team change something and know whether they broke anything else, without checking every screen by hand.</p>
+        <p>The first thing a team inheriting a system usually does is a review: read the code, run the system in a test environment and list the risks. With that, you can decide whether to keep it as is, improve it piece by piece or, in specific cases, replace it.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>A check you can run today</h2>
+        <p>You don’t have to wait for something to break to know where your company stands. These questions can be answered in one conversation with your current vendor:</p>
+        <ul class="checklist">
+          <li>Do we have our own login to the code repository?</li>
+          <li>Are the server, database and domain in the company’s name?</li>
+          <li>Do we know which external services the system uses and who manages each account?</li>
+          <li>Is there documentation for installing and deploying a new version?</li>
+          <li>Are there database backups, and do we know where they are?</li>
+          <li>Are the code ownership terms in writing?</li>
+        </ul>
+        <p>An “I don’t know” doesn’t mean there is a problem. It means there is something to clear up while the relationship is active and clearing it up is easy.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Continuity is not distrust</h2>
+        <p>Asking for code access or keeping accounts in your own name can feel like distrusting the vendor. It isn’t. It is the same logic as holding a spare key to the shop or your own bank login.</p>
+        <p>A company that holds these pieces is free to choose who it works with. And a vendor that works this way competes on the quality of its work, not on how hard it is to replace.</p>
+        <p class="strong">The system is part of the operation. So is its continuity.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Do you have a system that depends on a single vendor?</h2>
+      <p>We can review with your team what the company already holds, what is missing and how to organize a handover if needed.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Analyze my operation →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const canonicalPath = '/en/insights/getting-the-team-to-use-a-new-system/';
+const headline = 'How do you get your team to actually use a new system?';
+const description = 'A team uses a new system when it saves them work from day one and truly replaces the old spreadsheet. How to design it, launch it and make it stick.';
+const faqs = [
+  { q: 'Should the system go live for the whole company at once?', a: 'Almost never. Starting with one area or one process lets you fix problems with a few people and reach everyone else with a system that already works.' },
+  { q: 'What if someone keeps using the old spreadsheet?', a: 'First ask what the spreadsheet does for them that the system doesn’t. The answer often reveals something missing. If the system already covers it, set a date after which the spreadsheet is read-only.' },
+  { q: 'How much training is needed?', a: 'Less than people expect if the system follows the way the team works. A short session per role and a go-to person for questions usually do more than a long course.' },
+  { q: 'Who should be involved in designing the system?', a: 'The people who do the work every day, not only those who supervise it. They know the odd cases and workarounds the system has to handle.' },
+  { q: 'How can I tell whether the system is really being used?', a: 'Check whether data is entered as things happen rather than at the end of the day, whether parallel spreadsheets are still circulating and whether internal questions get answered by looking at the system.' },
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/getting-the-team-to-use-a-new-system/"
+  alternatePaths={{ es: '/insights/adopcion-de-un-sistema-nuevo/', en: '/en/insights/getting-the-team-to-use-a-new-system/' }}
+  title="How to get your team to use a new system | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={headline} description={description} path={canonicalPath} datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{headline}</h1>
+      <p class="lead">A team uses a new system when it saves them work from the first day, when it reflects how they really work and when it stops living alongside the old spreadsheet. Training helps, but it can’t make up for a system that adds steps. That is why adoption is decided before launch: in how the system is designed, with whom, and where you start.</p>
+      <div class="meta"><span>7 min read</span><span>Product · Operations</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>It happens a lot. The company invests in a system, there’s a launch presentation, logins are handed out. A few weeks later, half the team enters data at the end of the day because they have to, and the real work still runs through Excel and the WhatsApp group.</p>
+        <p>Nobody says it out loud, but the system has become paperwork. People fill it in to comply, not because it helps.</p>
+        <p class="strong">People don’t reject systems. They reject extra work.</p>
+        <p>If using the system takes longer than the old way, the team will go back to what they know. Not out of resistance to change, but because there are orders to ship and customers waiting.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The system has to save work for the person using it</h2>
+        <p>Many internal systems are designed around what management needs: reports, control, traceability. All of that is valid. But the person entering the data is someone else, and if for them the system only adds fields and screens, the data will arrive late and incomplete.</p>
+        <p>The useful question is what each role gains by using it. For sales, not having to ask on chat whether something is in stock. For the warehouse, getting the order already prepared instead of decoding it from a message. For collections, seeing on one screen which customer owes what and what was said to them last time.</p>
+        <p>When each person finds something that solves a problem of their own, usage stops depending on someone checking up on them.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Design it with the people who do the work</h2>
+        <p>Whoever supervises a process knows the outcome. Whoever runs it knows the details: the customer who always orders with a special condition, the product entered under a different code, the appointment that gets rescheduled three times.</p>
+        <p>If those cases don’t show up in the design, they show up later as exceptions the system can’t handle. And every unresolved exception pushes someone back to the spreadsheet.</p>
+        <p>Bringing two or three people from the operations team in from the start changes the result a lot. Not to design screens, but to show how they work, try early versions and say what gets in their way. Later, they are also the ones who explain the system to their colleagues in language everyone understands.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Start with one process, not the whole company</h2>
+        <p>Launching a system for every area on the same day puts every problem in the same moment. There are bugs, questions and tweaks everywhere, and the team concludes that the system doesn’t work.</p>
+        <p>Starting with a narrow process gives you room. For example, only order entry for one sales channel, or only goods receiving in the warehouse. Problems get fixed with a few people, screens get adjusted and missing pieces get added.</p>
+        <p>By the time the system reaches the rest of the team, someone already uses it every day and can say it helps. That convinces people more than any presentation.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Retire the old spreadsheet</h2>
+        <p>This is where many projects get stuck. The system is ready, but the spreadsheet stays open “just in case.” So data gets entered in both places, or entered in one and checked in the other, and nobody knows which one is right.</p>
+        <p class="strong">Two sources of truth means none.</p>
+        <p>Set a specific date after which the spreadsheet is kept only for historical lookup, with no new entries. Before that date, the data that is still current gets migrated into the system. After it, every question is answered by looking at the system.</p>
+        <p>If something turns up on that date that only the spreadsheet handles, it isn’t a reason to postpone everything. It is a concrete fix to make in the system.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Train by task, not by screen</h2>
+        <p>Training that walks through the menu option by option is forgotten quickly. What sticks is what people practice with real cases.</p>
+        <p>It works better to organize it by task: how do I enter a new order, how do I record a partial payment, how do I reschedule an appointment, what do I do if the customer isn’t in the list. Each role sees only what it uses.</p>
+        <p>It also helps to have a go-to person in each area for the first few weeks, someone people can ask without feeling they’re bothering them. Many questions take two minutes to solve when there’s someone to ask, and turn into workarounds outside the system when there isn’t.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The first weeks set the habit</h2>
+        <p>After launch, details nobody anticipated come up. A field that is always left empty, a step that gets repeated, a list missing a filter. That is normal.</p>
+        <p>What matters is how fast you respond. If the team reports something and it gets fixed within days, they learn that the system improves as they use it. If change requests sit for months, they learn it is easier to work around it.</p>
+        <p>During that period, a few simple signals are worth watching:</p>
+        <ul class="checklist">
+          <li>Data is entered as things happen, not all at once at the end of the day.</li>
+          <li>Internal questions get answered by looking at the system, not by asking on chat.</li>
+          <li>Parallel spreadsheets with the same information stop circulating.</li>
+          <li>The team suggests improvements instead of asking to go back.</li>
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <h2>When adoption doesn’t happen</h2>
+        <p>If, after a reasonable time, the team still isn’t using the system, adding more controls rarely fixes it. It is worth asking again what is going wrong.</p>
+        <p>Sometimes the system doesn’t cover a frequent case. Sometimes it is slow at peak moments, like receiving first thing in the morning or closing the till. Sometimes the process changed and the system didn’t keep up. Each cause has a different fix, and none of them shows up in a usage report.</p>
+        <p>Spending a morning next to someone who uses the system and watching how they work usually reveals in an hour what no survey will.</p>
+        <p class="strong">A system gets adopted when it makes everyday work easier.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Is there a system your team never fully adopted?</h2>
+      <p>We can help you understand what is holding usage back and what to adjust so the system supports the real work.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Analyze my operation →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified?: string;
+  locale: Locale;
+}
+
+const { headline, description, path, datePublished, dateModified = datePublished, locale } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://nextwrld.com';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description,
+  datePublished,
+  dateModified,
+  inLanguage: locale,
+  mainEntityOfPage: `${site}${path}`,
+  image: `${site}/${locale === 'en' ? 'og-en.png' : 'og.png'}`,
+  author: { '@id': `${site}/#organization` },
+  publisher: { '@id': `${site}/#organization` }
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(article)} />

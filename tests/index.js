@@ -3,3 +3,4 @@
 import './routes.test.ts';
 import './translations.test.ts';
 import './seo.test.ts';
+import './sitemap.test.ts';

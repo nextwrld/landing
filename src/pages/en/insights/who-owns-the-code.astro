@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'What happens if the contract says nothing about code ownership?', a: 'You end up in a grey area that depends on the rules in your country and on how the relationship is interpreted. That is why it should be written down before work starts and reviewed with a lawyer.' },
+  { q: 'Should I have access to the repository from day one?', a: 'Yes, ideally. If the code lives in an account your company controls, you see real progress and you do not depend on a final handover to have it.' },
+  { q: 'Do third-party libraries and services become my company’s property too?', a: 'No. Open source libraries and external services are used under their own licenses. What you need is a list of which ones are used and on what terms.' },
+  { q: 'Can I switch vendors and keep working on the same code?', a: 'Yes, as long as you have the code, the credentials and enough documentation for another team to understand it. That is exactly what a good ownership agreement should secure.' },
+  { q: 'Can the development company reuse parts of the code in other projects?', a: 'It depends on what you agree. It is common for the vendor to keep its own generic tooling while the work specific to your business belongs to your company; what matters is that it is in writing.' },
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/who-owns-the-code/"
+  alternatePaths={{ es: '/insights/propiedad-del-codigo/', en: '/en/insights/who-owns-the-code/' }}
+  title="Who owns the code of custom software? | Next Wrld"
+  description="Who owns custom software depends on the contract. What to agree on ownership, repository access, third-party licenses, credentials and documentation."
+>
+  <ArticleJsonLd slot="head" headline="Who owns the code when a company commissions custom software?" description="Who owns custom software depends on the contract. What to agree on ownership, repository access, third-party licenses, credentials and documentation." path="/en/insights/who-owns-the-code/" datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>Who owns the code when a company commissions custom software?</h1>
+      <p class="lead">Whoever the contract says owns it. The reasonable outcome is that software built for your company belongs to your company, but paying for it does not make that automatic: it has to be agreed in writing before work starts, together with repository access, credentials and documentation.</p>
+      <div class="meta"><span>7 min read</span><span>Software · Contracts</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>The question usually comes up late. The relationship with the vendor cools off, another team needs to get involved, or someone in management asks what would happen if the system had to move somewhere else tomorrow.</p>
+        <p>That is when many companies realise they are not sure what they bought. The system runs, people use it every day, and the invoices were paid. But nobody knows where the code is, who has the server passwords, or whether it could be handed to someone else.</p>
+        <p class="strong">Paying for the work is not the same as being in control of it.</p>
+        <p>This article is not legal advice, and the rules vary by country. What we can do is explain what is worth agreeing up front so the answer does not depend on anyone’s goodwill.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The agreement decides the answer</h2>
+        <p>Plenty of people assume that if they commissioned a system and paid for it, it is theirs. Sometimes that is true. Sometimes the contract says something else, or says nothing at all.</p>
+        <p>Some vendors hand over the code with full rights. Others grant a license to use it and keep ownership. And in some projects the topic never came up, so each side has its own idea of what was agreed.</p>
+        <p>None of these situations is wrong in itself. The problem is not knowing which one you are in. A usage license can be fine for an off-the-shelf tool, but it falls short when the system holds the rules of how your company works.</p>
+        <p>Our position is simple: on custom software projects, the product built for your company is covered by the ownership terms agreed at the start of the project. The key part is the timing. It gets agreed at the beginning, not when a dispute shows up.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What "the code" actually includes</h2>
+        <p>When people talk about owning software, they usually picture the source files. A working system is a lot more than that.</p>
+        <p>There is the database with your operational data. There is the configuration of the server or cloud service it runs on. There are third-party accounts it uses to send email, process payments or store files. There are domains, certificates and access keys.</p>
+        <p>There is also knowledge: why something was built a certain way, which integrations depend on what, how a new version gets deployed without breaking the current one.</p>
+        <p class="strong">Code without the rest is a loose part.</p>
+        <p>A useful agreement covers every one of those layers. A clause saying the code is yours does not help much if you cannot run it without asking the people who wrote it.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The repository: where the code lives and who can see it</h2>
+        <p>The repository is where the code and its change history are stored. It can sit in an account your company owns or in an account the vendor owns.</p>
+        <p>That sounds like a technical detail, but it has practical consequences. If the repository is in your account, you see real progress, you always have an up-to-date copy, and you do not wait for a final delivery. If it is in the vendor’s account, you depend on them granting access or sending a copy when you ask.</p>
+        <p>A healthy practice is to create the organisation account in your company’s name from day one and give the development team access. When the project ends or changes hands, permissions are adjusted and the code stays where it is.</p>
+        <p>If for some reason the repository stays on the vendor’s side, agree on permanent read access and regular handovers, not only one at the end.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Licenses for third-party components</h2>
+        <p>Almost no system is built from scratch. It uses open source libraries, frameworks, commercial components and external services. That is good practice: it avoids rebuilding what already exists and usually improves quality.</p>
+        <p>Those pieces do not become your company’s property, though. Each has its own license and terms. Most allow commercial use without trouble. Some come with specific obligations, and others require a paid subscription.</p>
+        <p>The vendor should tell you which third-party components the system uses and under which licenses. You do not need to audit it line by line, but the list should exist. If your company ever sells the system, folds it into another product or goes through due diligence with an investor, someone will ask for it.</p>
+        <p>The same goes for paid services. If the system relies on something billed monthly, you should know whose name the account is in and what happens if payments stop.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Credentials and accounts in your company’s name</h2>
+        <p>A very common picture: the system works well, but the server is billed to the vendor’s card, the domain was registered by a developer who has since left, and the email service account is tied to someone’s personal address.</p>
+        <p>Nobody did it on purpose. It was the fastest way to get started. The trouble comes when something needs renewing, the vendor changes, or an account has to be recovered.</p>
+        <p>Agree that infrastructure, domain and service accounts are in your company’s name, or that they are transferred at a defined point. And keep an up-to-date record of which credentials exist, who holds them and where they are stored.</p>
+        <p class="strong">The system is yours when you can switch it on without asking anyone.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Documentation: what lets another team pick it up</h2>
+        <p>Code without documentation is hard to take over. Another team can read it, but it will take them much longer to see how it is organised, why certain decisions were made and how a new version reaches production.</p>
+        <p>You do not need a manual hundreds of pages long. The essentials are enough: how to run the system on a fresh machine, how it is deployed, which integrations it has, which configuration values it uses, and the important decisions made along the way.</p>
+        <p>Put this in the project scope instead of leaving it optional. If documentation is not planned, it is the first thing to slip when a deadline gets tight.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What to put in writing before work starts</h2>
+        <p>Without getting into legal wording, these are the questions a custom development contract should answer clearly:</p>
+        <ul class="checklist">
+          <li>Who holds ownership of, or an assignment of rights over, what is built, and from when.</li>
+          <li>Which parts the vendor keeps, if any, and what usage rights your company has over them.</li>
+          <li>Where the code is stored and what access your company has during the project.</li>
+          <li>Which third-party components are used and under which licenses.</li>
+          <li>Whose name servers, domains and external services are registered in.</li>
+          <li>What documentation is delivered and when.</li>
+          <li>How the handover works if the relationship ends.</li>
+        </ul>
+        <p>Once you have a draft, have it reviewed by a lawyer who knows the rules in your country. It is a small cost next to arguing about it later, when the system already carries part of the operation.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>If the system already exists and you are not sure what was agreed</h2>
+        <p>Many companies read this with a system already in production. It is not too late to sort it out.</p>
+        <p>Start by reviewing the contract and the emails where the project was defined. Then take inventory: where the code is, which accounts exist, who holds each credential. With that in hand, the conversation with your current vendor becomes concrete.</p>
+        <p>Most serious vendors are happy to formalise what was already understood. If that conversation gets difficult, it is a signal worth addressing before the system grows any further.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>About to commission a system and want to be clear on what you get?</h2>
+      <p>We can go through the scope, the ownership terms and which deliverables make sense to agree on from the start.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Talk about my project →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

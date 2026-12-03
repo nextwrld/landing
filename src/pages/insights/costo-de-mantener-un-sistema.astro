@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿El mantenimiento es obligatorio después de lanzar un sistema?', a: 'Una parte sí: el servidor, las dependencias y los servicios externos necesitan atención aunque nadie pida cambios. Las mejoras y las funciones nuevas, en cambio, son una decisión de la empresa según cómo cambie la operación.' },
+  { q: '¿Qué diferencia hay entre mantener y evolucionar un sistema?', a: 'Mantener es que el sistema siga funcionando igual de bien: corregir errores, aplicar actualizaciones y vigilar la infraestructura. Evolucionar es agregarle capacidades nuevas, como una automatización, una integración o un reporte que antes no existía.' },
+  { q: '¿Puedo pagar solo cuando algo falla?', a: 'Se puede, pero suele salir peor. Si nadie actualiza ni revisa el sistema entre incidentes, cada arreglo empieza por entender qué cambió alrededor, y eso lleva más tiempo que un cuidado regular.' },
+  { q: '¿Cómo sé cuánto voy a gastar en mantenimiento antes de construir?', a: 'Se puede estimar desde el diseño: qué infraestructura necesita, cuántos servicios externos usa, cuántas integraciones tiene y qué tan seguido cambia el proceso. Esas respuestas definen la mayor parte del costo recurrente.' },
+  { q: '¿El sistema puede quedar sin mantenimiento si no cambia nada en la empresa?', a: 'Aunque el proceso no cambie, cambia todo lo que lo rodea: navegadores, librerías, APIs de terceros y requisitos de seguridad. Un sistema sin ningún cuidado acumula riesgo aunque parezca estable.' }
+];
+
+const title = '¿Cuánto cuesta mantener un sistema después del lanzamiento?';
+const description = 'El costo de mantener un sistema depende de su infraestructura, servicios externos, correcciones, actualizaciones, soporte y evolución. Cómo estimarlo.';
+const canonicalPath = '/insights/costo-de-mantener-un-sistema/';
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/costo-de-mantener-un-sistema/"
+  alternatePaths={{ es: '/insights/costo-de-mantener-un-sistema/', en: '/en/insights/cost-of-maintaining-a-system/' }}
+  title="Costo de mantener un sistema tras el lanzamiento | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={title} description={description} path={canonicalPath} datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{title}</h1>
+      <p class="lead">Depende de seis componentes: infraestructura, servicios y licencias de terceros, correcciones, actualizaciones de seguridad, soporte al equipo y evolución del sistema. Los primeros cinco mantienen el sistema funcionando y son bastante previsibles. El sexto depende de cuánto cambie tu operación, y es el que más varía de una empresa a otra.</p>
+      <div class="meta"><span>8 min de lectura</span><span>Software · Operación</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Cuando una empresa evalúa un sistema a medida, casi toda la conversación gira alrededor de construirlo. Cuánto lleva, qué incluye, cuándo se puede empezar a usar.</p>
+        <p>El día después del lanzamiento recibe menos atención. Y sin embargo es el período más largo en la vida del sistema. Si todo sale bien, el equipo lo va a usar durante años.</p>
+        <p class="strong">Un sistema en uso no es un gasto que terminó. Es una herramienta que hay que cuidar.</p>
+        <p>Entender de qué está hecho ese cuidado permite presupuestarlo con tiempo y evitar sorpresas. También permite distinguir lo que es necesario de lo que es una decisión.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Lo que se paga aunque nadie pida cambios</h2>
+        <p>La primera capa es la infraestructura. El sistema corre en algún lugar: un servidor, una plataforma en la nube, una base de datos, un servicio de copias de seguridad. Todo eso tiene un costo mensual que existe aunque el sistema no se toque.</p>
+        <p>La segunda capa son los servicios de terceros. Un sistema de pedidos puede enviar correos con un proveedor de email, emitir facturas a través de un servicio fiscal, consultar cotizaciones o procesar pagos. Cada servicio cobra según su propio esquema: por uso, por usuario o con un plan fijo.</p>
+        <p>Estos costos crecen con el volumen. Más pedidos procesados, más correos enviados, más datos guardados. Por eso conviene conocerlos desde el diseño y no descubrirlos con la primera factura.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Correcciones: los casos que nadie anticipó</h2>
+        <p>Por más cuidadosa que sea la construcción, el uso real muestra cosas que las pruebas no mostraron. Un cliente con un nombre que rompe un formato. Un pedido con un descuento que combina dos reglas que nunca se habían cruzado. Un reporte que tarda demasiado cuando el historial crece.</p>
+        <p>Las primeras semanas después del lanzamiento suelen concentrar la mayoría de estos ajustes. Después bajan, pero no desaparecen. Cada vez que la operación hace algo un poco distinto, aparece un caso nuevo.</p>
+        <p>Lo importante es que haya alguien que entienda el sistema y pueda corregir rápido. Un error en la carga de cobranzas que tarda una semana en resolverse genera planillas paralelas, y esas planillas cuestan más que el arreglo.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Actualizaciones y seguridad: el trabajo invisible</h2>
+        <p>Todo sistema se apoya en librerías, frameworks y componentes que otros mantienen. Esos componentes publican actualizaciones, y algunas corrigen fallas de seguridad.</p>
+        <p>Aplicarlas no agrega ninguna función visible. El equipo no nota diferencia. Pero dejar de hacerlo tiene un efecto acumulativo: cuanto más tiempo pasa, más difícil y riesgoso es ponerse al día.</p>
+        <p>Lo mismo ocurre con los servicios externos. Un proveedor de pagos cambia su API, un servicio de facturación modifica un requisito, un navegador deja de aceptar algo que antes funcionaba. El sistema no cambió, pero el mundo alrededor sí.</p>
+        <p class="strong">Un sistema que nadie actualiza no se queda quieto. Envejece.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Soporte: las preguntas del equipo</h2>
+        <p>Otra parte del mantenimiento no tiene que ver con código. Es acompañar a las personas que usan el sistema.</p>
+        <p>Alguien no encuentra cómo anular un pedido. Una persona nueva en administración necesita entender por qué un cliente aparece bloqueado. Dirección pregunta por qué un número del reporte no coincide con lo que esperaba.</p>
+        <p>Muchas de estas consultas se resuelven en minutos. Otras revelan que una pantalla no es clara o que una regla necesita explicarse mejor. Ese soporte es valioso porque detecta mejoras antes de que el equipo empiece a esquivar el sistema.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Evolución: el componente que más varía</h2>
+        <p>Hasta acá, todo apunta a que el sistema siga funcionando igual de bien. La evolución es otra cosa: hacer que haga más o mejor.</p>
+        <p>La empresa suma un canal de venta y hay que integrarlo. Cambia la forma de liquidar comisiones. Aparece una tarea repetitiva que se puede automatizar, como conciliar pagos o avisar a clientes con deuda. Dirección necesita un indicador nuevo para decidir.</p>
+        <p>Este componente no tiene un tamaño fijo. Una empresa con procesos estables puede pasar meses sin pedir cambios. Otra que crece o cambia su modelo puede necesitar ajustes todo el tiempo.</p>
+        <p>Por eso, después del lanzamiento, podemos continuar trabajando en mejoras, nuevas automatizaciones, integraciones y evolución del sistema según cambie la operación. El ritmo lo marca la empresa, no un plan fijado de antemano.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué hace que el costo crezca o baje</h2>
+        <p>Dos sistemas parecidos pueden tener costos de mantenimiento muy distintos. Las diferencias suelen venir de decisiones tomadas antes del lanzamiento.</p>
+        <p>Las integraciones son el factor más visible. Cada conexión con otra herramienta es un punto que puede cambiar sin aviso. Un sistema que conversa con el ERP, el ecommerce, el banco y el servicio de mensajería tiene más frentes que vigilar que uno que trabaja solo.</p>
+        <p>La calidad de la construcción también pesa. Un código ordenado, con pruebas automáticas y documentación, permite corregir y cambiar con menos riesgo. Un código armado con apuro hace que cada ajuste lleve más tiempo, porque primero hay que entender qué se puede romper.</p>
+        <p>Y está el alcance. Cada función que se construye es una función que hay que mantener. Una pantalla que nadie usa igual necesita actualizarse. Construir solo lo que el proceso necesita es también una forma de bajar el costo futuro.</p>
+        <p class="strong">El mantenimiento se decide en buena parte mientras se construye.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo estimarlo antes de construir</h2>
+        <p>No hace falta esperar al lanzamiento para tener una idea del costo recurrente. Varias preguntas lo anticipan bastante bien:</p>
+        <ul class="checklist">
+          <li>Dónde va a correr el sistema y cuánto volumen de datos va a manejar.</li>
+          <li>Qué servicios externos usa y cómo cobra cada uno.</li>
+          <li>Cuántas integraciones tiene y qué tan estables son esas herramientas.</li>
+          <li>Qué tan seguido cambian las reglas del proceso que soporta.</li>
+          <li>Quién en la empresa va a ser el punto de contacto para dudas y pedidos.</li>
+        </ul>
+        <p>Con esas respuestas se puede separar lo fijo de lo variable. La infraestructura y los servicios se estiman con bastante precisión. Las correcciones y el soporte tienden a bajar con el tiempo. La evolución conviene tratarla como un presupuesto aparte, que se decide según las prioridades de cada momento.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>La comparación que conviene hacer</h2>
+        <p>Es fácil mirar el costo de mantenimiento como un gasto extra. Pero la alternativa nunca es costo cero.</p>
+        <p>Antes del sistema también se pagaba: en horas de copiar datos entre planillas, en errores de stock que había que corregir a mano, en clientes duplicados, en reportes que alguien armaba cada viernes. Ese costo no aparecía en ninguna factura, pero existía.</p>
+        <p>La pregunta útil no es solo cuánto cuesta mantener el sistema. Es si ese costo es menor que lo que la empresa pagaba operando sin él, y si el sistema sigue acompañando a la operación a medida que cambia.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Quieres saber qué implicaría mantener tu sistema?</h2>
+      <p>Podemos revisar tu proceso y explicarte qué componentes tendría el costo recurrente antes de construir nada.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Analizar mi operación →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

@@ -10,6 +10,7 @@ interface Props {
   locale?: Locale;
   title: string;
   description: string;
+  organizationDescription?: string;
   routeKey: RouteKey;
   canonicalPath: string;
   ogType?: string;
@@ -20,6 +21,7 @@ const {
   locale = defaultLocale,
   title,
   description,
+  organizationDescription,
   routeKey,
   canonicalPath,
   ogType = 'website',
@@ -39,6 +41,7 @@ const organization = {
   name: 'Next Wrld',
   url: site,
   logo: `${site}/assets/brand/logo.svg`,
+  ...(organizationDescription && { description: organizationDescription }),
   email: 'hola@nextwrld.com',
   sameAs: ['https://linkedin.com/company/next-wrld', 'https://instagram.com/nextwrld.tech']
 };

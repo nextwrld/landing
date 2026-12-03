@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const canonicalPath = '/insights/adopcion-de-un-sistema-nuevo/';
+const headline = '¿Cómo lograr que el equipo realmente use un sistema nuevo?';
+const description = 'Un equipo usa un sistema nuevo cuando le ahorra trabajo desde el primer día y reemplaza de verdad a la planilla. Cómo diseñarlo, lanzarlo y sostenerlo.';
+const faqs = [
+  { q: '¿Conviene lanzar el sistema para toda la empresa a la vez?', a: 'Casi nunca. Empezar por un área o un proceso permite corregir problemas con poca gente y llegar al resto con un sistema que ya funciona.' },
+  { q: '¿Qué hago si alguien sigue usando la planilla vieja?', a: 'Primero pregunta qué le resuelve la planilla que el sistema no. Muchas veces la respuesta muestra algo que falta. Si el sistema ya lo cubre, fija una fecha para dejar la planilla solo como consulta.' },
+  { q: '¿Cuánta capacitación hace falta?', a: 'Menos de la que se suele pensar si el sistema sigue la forma de trabajo del equipo. Una sesión corta por rol y alguien de referencia para consultas suele rendir más que un curso largo.' },
+  { q: '¿Quién debería participar en el diseño del sistema?', a: 'Las personas que hacen el trabajo todos los días, no solo quienes lo supervisan. Ellas conocen los casos raros y los atajos que el sistema tiene que contemplar.' },
+  { q: '¿Cómo sé si el sistema realmente se está usando?', a: 'Mira si los datos se cargan en el momento y no al final del día, si siguen circulando planillas paralelas y si las consultas internas se responden mirando el sistema.' },
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/adopcion-de-un-sistema-nuevo/"
+  alternatePaths={{ es: '/insights/adopcion-de-un-sistema-nuevo/', en: '/en/insights/getting-the-team-to-use-a-new-system/' }}
+  title="Cómo lograr que el equipo use un sistema nuevo | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={headline} description={description} path={canonicalPath} datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{headline}</h1>
+      <p class="lead">El equipo usa un sistema nuevo cuando le ahorra trabajo desde el primer día, cuando refleja cómo trabaja de verdad y cuando deja de convivir con la planilla anterior. La capacitación ayuda, pero no compensa un sistema que agrega pasos. Por eso la adopción se decide antes del lanzamiento: en cómo se diseña, con quién y por dónde se empieza.</p>
+      <div class="meta"><span>7 min de lectura</span><span>Producto · Operación</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Pasa seguido. La empresa invierte en un sistema, se hace la presentación, se entregan usuarios y contraseñas. A las pocas semanas, la mitad del equipo carga los datos al final del día por obligación y la operación real sigue pasando por el Excel y el grupo de WhatsApp.</p>
+        <p>Nadie lo dice en voz alta, pero el sistema quedó como un trámite. Se carga para cumplir, no porque sirva.</p>
+        <p class="strong">La gente no rechaza los sistemas. Rechaza el trabajo extra.</p>
+        <p>Si usar el sistema lleva más tiempo que la forma anterior, el equipo va a volver a lo conocido. No por resistencia al cambio, sino porque tiene pedidos que despachar y clientes esperando.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>El sistema tiene que ahorrar trabajo a quien lo usa</h2>
+        <p>Muchos sistemas internos se diseñan pensando en lo que necesita la dirección: reportes, control, trazabilidad. Todo eso es válido. Pero quien carga los datos es otra persona, y si para esa persona el sistema solo suma campos y pantallas, la carga se va a hacer tarde y mal.</p>
+        <p>La pregunta útil es qué gana cada rol al usarlo. En ventas, no tener que preguntar por chat si hay stock. En el depósito, recibir el pedido ya armado en lugar de interpretarlo de un mensaje. En cobranzas, ver en una pantalla qué cliente debe y qué se habló con él la última vez.</p>
+        <p>Cuando cada persona encuentra algo que le resuelve un problema propio, el uso deja de depender de que alguien lo controle.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Diseñarlo con quienes hacen el trabajo</h2>
+        <p>Quien supervisa un proceso conoce el resultado. Quien lo ejecuta conoce los detalles: el cliente que siempre pide con una condición especial, el producto que se carga con otro código, el turno que se reprograma tres veces.</p>
+        <p>Si esos casos no aparecen en el diseño, aparecen después, en forma de excepciones que el sistema no admite. Y cada excepción sin resolver empuja a alguien de vuelta a la planilla.</p>
+        <p>Sumar a dos o tres personas del equipo operativo desde el principio cambia mucho el resultado. No para que diseñen pantallas, sino para mostrar cómo trabajan, probar versiones tempranas y decir qué les estorba. Además, esas personas después son las que explican el sistema a sus compañeros con un lenguaje que todos entienden.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Empezar por un proceso, no por toda la empresa</h2>
+        <p>Lanzar un sistema para todas las áreas el mismo día concentra todos los problemas en el mismo momento. Hay errores, dudas y ajustes por todos lados, y el equipo saca la conclusión de que el sistema no funciona.</p>
+        <p>Empezar por un proceso acotado da margen. Por ejemplo, solo la toma de pedidos de un canal de venta, o solo la recepción de mercadería en el depósito. Se corrigen los problemas con pocas personas, se ajustan las pantallas y se suma lo que faltaba.</p>
+        <p>Cuando el sistema llega al resto del equipo, ya hay alguien que lo usa todos los días y puede contar que le sirve. Eso convence más que cualquier presentación.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Retirar la planilla anterior</h2>
+        <p>Este es el punto donde más proyectos se traban. El sistema está listo, pero la planilla sigue abierta «por las dudas». Entonces se carga en los dos lados, o se carga en uno y se consulta en el otro, y nadie sabe cuál tiene el dato correcto.</p>
+        <p class="strong">Dos fuentes de verdad equivalen a ninguna.</p>
+        <p>Conviene definir una fecha concreta a partir de la cual la planilla queda solo como consulta histórica, sin cargas nuevas. Antes de esa fecha, los datos que siguen vigentes se migran al sistema. Después, cualquier pregunta se responde mirando el sistema.</p>
+        <p>Si en esa fecha aparece algo que solo resuelve la planilla, no es motivo para postergar todo. Es un ajuste concreto para hacer en el sistema.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Capacitar por tareas, no por pantallas</h2>
+        <p>Una capacitación que recorre el menú opción por opción se olvida rápido. Lo que queda es lo que se practica con casos reales.</p>
+        <p>Funciona mejor organizarla por tareas: cómo cargo un pedido nuevo, cómo registro un pago parcial, cómo reprogramo un turno, qué hago si el cliente no aparece. Cada rol ve solo lo que usa.</p>
+        <p>También ayuda tener una persona de referencia en cada área durante las primeras semanas, alguien a quien preguntar sin sentir que molesta. Muchas dudas se resuelven en dos minutos si hay a quién consultar, y se convierten en atajos fuera del sistema si no lo hay.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Las primeras semanas definen el hábito</h2>
+        <p>Después del lanzamiento aparecen detalles que nadie anticipó. Un campo que siempre queda vacío, un paso que se repite, un listado al que le falta un filtro. Son normales.</p>
+        <p>Lo que importa es la velocidad de respuesta. Si el equipo reporta algo y se corrige en pocos días, entiende que el sistema mejora con su uso. Si los pedidos de cambio quedan esperando meses, entiende que es más fácil esquivarlo.</p>
+        <p>Durante ese período conviene mirar algunas señales simples:</p>
+        <ul class="checklist">
+          <li>Los datos se cargan en el momento, no todos juntos al final del día.</li>
+          <li>Las consultas internas se responden mirando el sistema y no preguntando por chat.</li>
+          <li>Dejan de circular planillas paralelas con la misma información.</li>
+          <li>El equipo propone mejoras en lugar de pedir volver a lo anterior.</li>
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <h2>Cuando la adopción no llega</h2>
+        <p>Si pasado un tiempo razonable el equipo sigue sin usar el sistema, insistir con más controles no suele resolverlo. Conviene volver a preguntar qué está fallando.</p>
+        <p>A veces el sistema no cubre un caso frecuente. A veces es lento en el momento de mayor carga, como la recepción a primera hora o el cierre de caja. A veces el proceso cambió y el sistema no lo acompañó. Cada una de esas causas tiene una solución distinta, y ninguna se ve desde un reporte de uso.</p>
+        <p>Sentarse una mañana con quien usa el sistema y ver cómo trabaja suele mostrar en una hora lo que ninguna encuesta revela.</p>
+        <p class="strong">Un sistema se adopta cuando hace más fácil el trabajo de todos los días.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Tienes un sistema que el equipo no termina de usar?</h2>
+      <p>Podemos ayudarte a entender qué está frenando el uso y qué ajustar para que el sistema acompañe el trabajo real.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Analizar mi operación →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

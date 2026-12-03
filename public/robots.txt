@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nextwrld.com/sitemap-index.xml
+Sitemap: https://nextwrld.com/sitemap.xml

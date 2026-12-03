@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'Is a fixed price cheaper than paying by the hour?', a: 'Not necessarily. A fixed price usually includes a buffer for what is still unknown. With hourly billing you pay for the work done, but the total is not set in advance.' },
+  { q: 'What happens if I want to change something in a fixed-price project?', a: 'The change is weighed against the agreed scope. If it adds work, it is usually quoted separately or swapped for another feature of similar effort.' },
+  { q: 'How do I keep costs under control in an hourly project?', a: 'Short deliveries, an hours report per task and an agreed cap per period. That way you review progress and adjust priorities before spending piles up.' },
+  { q: 'Can a project start hourly and move to a fixed price later?', a: 'Yes. A common path is a Discovery stage to define the scope first, and then a quote for the build based on that work, which can be much more precise.' },
+  { q: 'How does Next Wrld set the price of a project?', a: 'Based on scope, complexity, integrations and level of uncertainty. When a project needs deeper definition, we can run a Discovery stage before quoting the full build.' }
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/fixed-price-or-hourly/"
+  alternatePaths={{ es: '/insights/precio-cerrado-o-por-horas/', en: '/en/insights/fixed-price-or-hourly/' }}
+  title="Fixed price or hourly for a software project | Next Wrld"
+  description="Fixed price or hourly: when each contract model fits a software project, who carries the risk in each case and how to combine both approaches."
+>
+  <ArticleJsonLd slot="head" headline="Fixed price or hourly: which contract model works best for a software project?" description="Fixed price or hourly: when each contract model fits a software project, who carries the risk in each case and how to combine both approaches." path="/en/insights/fixed-price-or-hourly/" datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>Fixed price or hourly: which contract model works best for a software project?</h1>
+      <p class="lead">It depends on how much is known about the project when you sign. A fixed price works when the scope is defined and stable; hourly billing fits when there is real uncertainty or the system will keep evolving. Many projects use both: a short stage to define the work, then a build with an agreed scope.</p>
+      <div class="meta"><span>7 min read</span><span>Software · Contracting</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>The question usually comes up when the first quotes arrive. One company offers a fixed amount. Another talks about an hourly rate and an estimate. It looks like a difference in format, but each model splits the risk in a different way.</p>
+        <p>Neither model is better in the abstract. Each one works well under some conditions and badly under others. What helps is knowing which conditions apply to your project before you choose.</p>
+        <p class="strong">The contract model does not change how much work there is. It changes who absorbs what nobody knew yet.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What each model means in practice</h2>
+        <p>In a fixed-price project, both sides agree on a scope and a total amount. The development company commits to delivering that scope for that price. If the work takes longer than planned, that is in principle their problem.</p>
+        <p>In an hourly project, also called time and materials, you pay for the time actually worked. There is usually an initial estimate, but the total depends on what happens along the way. If something turns out simpler, you pay less. If it turns out harder, you pay more.</p>
+        <p>There is a third common variant: a dedicated team for a period at a monthly cost. It is as flexible as hourly work, with a steadier commitment of capacity.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>When a fixed price works well</h2>
+        <p>A fixed price makes sense when you can describe fairly precisely what will be built. The main screens, the process rules, the integrations with other tools and the data to migrate are already identified.</p>
+        <p>An example: a company already runs a well-defined purchase approval process, has it documented and needs to move it into a system with three roles and a known set of states. There is little room for surprises. A fixed quote gives both sides predictability.</p>
+        <p>It also helps when the company needs a fixed number to get internal approval. Management or a partner wants to know what is being committed before saying yes, and a closed amount makes that conversation easier.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What a fixed price does not remove</h2>
+        <p>A fixed price feels safe, but it does not make uncertainty go away. It moves it. Whoever quotes a closed amount on an unclear scope has to protect themselves somehow.</p>
+        <p>The usual way is to add a buffer for the unexpected. If the unexpected never shows up, you still pay for the buffer. The other way is to define the scope very strictly, so any later adjustment is treated as a change request.</p>
+        <p>That is where the typical friction comes from. Halfway through, the team finds out a business rule works differently than described, or a report needs one more filter. Every adjustment opens a discussion about whether it was included.</p>
+        <p class="strong">A fixed price works when the scope holds still. When the scope moves, it turns into an ongoing negotiation.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>When hourly billing is the better fit</h2>
+        <p>Hourly work fits better when there are still open questions that can only be answered by building. An integration with an old system that has no documentation. A process the team itself is redesigning. A product that will be tested with users and adjusted based on what they do.</p>
+        <p>It is also the natural model for ongoing work on a system that is already live. After launch, priorities shift every few weeks, and setting a fixed scope for each small improvement creates more paperwork than value.</p>
+        <p>The advantage is flexibility. You can reorder tasks, drop something that stopped mattering or go deeper into what turned out to be useful, without renegotiating a contract every time.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How to keep an hourly project under control</h2>
+        <p>The obvious worry with this model is losing control of spending. It is a fair worry, and the answer is a way of working, not blind trust.</p>
+        <p>Short deliveries help most. Every few weeks there is something working that you can review, and you decide what comes next. If something is not moving as expected, you see it early instead of at the end.</p>
+        <p>It also helps to agree on a cap of hours per period, get a breakdown of where the time went and keep an updated estimate of the remaining work. With that information, the decision to continue, adjust or stop stays with you.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Uncertainty should decide, not habit</h2>
+        <p>Many companies prefer a fixed price out of habit or because it feels safer. Others prefer hourly because they have been charged extra for every change before. Both positions are understandable, but the decision works better when it starts from the project.</p>
+        <p>A practical test: ask yourself how much of the project you could write down in detail today. If the answer is almost all of it, a fixed price is reasonable. If it is only part of it, and the rest depends on decisions you have not made yet, forcing a fixed amount will produce an inflated number or a scope that is too rigid.</p>
+        <p>One project can easily have parts of both kinds. The invoicing module may be perfectly clear while the tracking dashboard is still an idea. Nothing stops you from handling them differently.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Combining models: define first, build second</h2>
+        <p>When uncertainty is high at the start, a common approach is to split the project in two. First a Discovery stage, limited in time, to map the process, define the scope, identify integrations and spot risks. Then, with that information, quote the build.</p>
+        <p>That second quote can be much tighter, because most of what used to be uncertain has been worked out. And if Discovery shows that the problem can be solved with something simpler, that is good news too.</p>
+        <p>At Next Wrld, pricing depends on scope, complexity, integrations and level of uncertainty. When a project needs deeper definition, we can run a Discovery stage before quoting the full build.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What to put in writing, whatever the model</h2>
+        <p>Whichever model you pick, a few agreements prevent most misunderstandings. Before signing, check that these are clear:</p>
+        <ul class="checklist">
+          <li>What the work includes and what is explicitly left out.</li>
+          <li>How a change is requested, assessed and approved.</li>
+          <li>How often you get deliveries you can review working.</li>
+          <li>What reporting you receive on progress, hours or pending work.</li>
+          <li>Who owns the code and the access credentials at the end.</li>
+          <li>What happens after launch: support, fixes and improvements.</li>
+        </ul>
+        <p>A clear contract does not depend on the model. It depends on both sides knowing what to expect at each stage.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Not sure which model fits your project?</h2>
+      <p>We can look at how much is defined today and what is worth settling before quoting the build.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Talk about my project →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

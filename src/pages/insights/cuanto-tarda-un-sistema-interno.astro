@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿Se puede acelerar un proyecto sumando más desarrolladores?', a: 'Hasta cierto punto. Más personas ayudan cuando hay partes independientes, pero las demoras suelen venir de definiciones pendientes y validaciones, no de falta de manos.' },
+  { q: '¿Qué parte del tiempo depende de mi empresa?', a: 'Una parte importante. Responder dudas, validar pantallas, conseguir accesos a otras herramientas y preparar los datos para migrar son tareas del lado de la empresa que marcan el ritmo del proyecto.' },
+  { q: '¿Cuándo se empieza a usar el sistema?', a: 'Lo ideal es que una primera versión entre en uso antes de terminar todo. Así el equipo trabaja con el sistema real y las siguientes etapas se ajustan con lo que aparece en la operación.' },
+  { q: '¿La etapa de Discovery alarga el proyecto?', a: 'Suma unas semanas al principio, pero suele acortar el total. Las dudas que se resuelven antes de construir no se convierten en retrabajo durante el desarrollo.' },
+  { q: '¿Qué pasa si el plazo se corre?', a: 'Lo importante es detectarlo temprano y decidir qué se mueve: el alcance, la fecha o el orden de las entregas. Un proyecto dividido en etapas permite ajustar sin perder lo que ya funciona.' }
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/cuanto-tarda-un-sistema-interno/"
+  alternatePaths={{ es: '/insights/cuanto-tarda-un-sistema-interno/', en: '/en/insights/how-long-an-internal-system-takes/' }}
+  title="¿Cuánto tarda desarrollar un sistema interno? | Next Wrld"
+  description="Una automatización puntual puede resolverse en semanas y un sistema completo puede llevar meses. Qué define el plazo y cómo tener algo en uso antes."
+>
+  <ArticleJsonLd
+    slot="head"
+    headline="¿Cuánto tiempo lleva desarrollar un sistema interno?"
+    description="Una automatización puntual puede resolverse en semanas y un sistema completo puede llevar meses. Qué define el plazo y cómo tener algo en uso antes."
+    path="/insights/cuanto-tarda-un-sistema-interno/"
+    datePublished="2026-12-03"
+    locale="es"
+  />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>¿Cuánto tiempo lleva desarrollar un sistema interno?</h1>
+      <p class="lead">Depende del alcance. Una automatización puntual puede resolverse en semanas, mientras que un sistema completo puede requerir varios meses. Lo que más mueve el plazo no es la programación en sí, sino cuántos procesos entran, qué tan claras están las reglas y cuánto tarda la empresa en validar y preparar sus datos.</p>
+      <div class="meta"><span>7 min de lectura</span><span>Software · Planificación</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Cuando una empresa decide ordenar un proceso con software, el plazo importa tanto como el precio. Hay una temporada alta que se acerca, un cierre de año, una sucursal nueva o simplemente un equipo cansado de sostener todo a mano.</p>
+        <p>La respuesta honesta es un rango, no una fecha. Y ese rango se achica a medida que el problema está mejor definido.</p>
+        <p class="strong">Un proyecto no tarda lo que tarda programarlo. Tarda lo que tarda decidir, construir y adoptar.</p>
+        <p>Entender de dónde sale el tiempo ayuda a planificar con expectativas razonables y, sobre todo, a encontrar formas de tener algo útil en uso mucho antes de que todo esté terminado.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Las etapas que tiene cualquier proyecto</h2>
+        <p>Más allá del tamaño, casi todos los proyectos pasan por las mismas fases. Primero se entiende el proceso: quién hace qué, con qué datos y dónde están las fricciones. Después se diseña la solución y se acuerda qué entra en la primera versión.</p>
+        <p>Recién ahí empieza la construcción, que se hace por partes y se revisa con el equipo que va a usar el sistema. Al final llegan la migración de datos, las pruebas con casos reales, la capacitación y la puesta en marcha.</p>
+        <p>En una automatización chica, estas etapas se comprimen y a veces se superponen. En un sistema que toca varias áreas, cada una tiene su propio peso. Pero ninguna se puede saltear sin pagarlo después.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué hace que un proyecto lleve semanas y otro meses</h2>
+        <p>El primer factor es la cantidad de procesos. Automatizar el aviso al depósito cuando entra un pedido es una pieza acotada. Construir un sistema que gestione pedidos, stock, cobranzas y reportes implica muchas piezas que además tienen que encajar entre sí.</p>
+        <p>El segundo son las reglas. Un proceso con pocas excepciones avanza rápido. Uno donde cada cliente tiene condiciones distintas, los precios cambian según el canal y las aprobaciones dependen del monto exige más diseño y más pruebas.</p>
+        <p>El tercero son las integraciones. Cada herramienta con la que el sistema tiene que conversar, ya sea el sistema contable, la tienda online o la plataforma de pagos, agrega trabajo y, sobre todo, dependencias: accesos que hay que pedir, documentación que hay que conseguir, pruebas que hay que coordinar con terceros.</p>
+        <p class="strong">Cada integración es también una agenda ajena que hay que coordinar.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>El tiempo que no depende del equipo de desarrollo</h2>
+        <p>Una parte del plazo está del lado de la empresa, y suele ser la que menos se planifica.</p>
+        <p>Alguien tiene que responder dudas sobre cómo funciona el proceso. Alguien tiene que revisar las pantallas y decir si reflejan el trabajo real. Alguien tiene que conseguir los accesos a otras herramientas y limpiar las planillas que se van a migrar.</p>
+        <p>Si esas personas son las mismas que sostienen la operación diaria, el proyecto compite con las urgencias. Una validación que debía llevar dos días se estira a dos semanas porque hubo cierre de mes, faltó alguien del equipo o llegó un pedido grande.</p>
+        <p>No es un problema de compromiso. Es un tema de disponibilidad. Por eso conviene definir desde el principio quién va a participar, cuánto tiempo puede dedicar y quién tiene la última palabra cuando hay que decidir.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Las definiciones pendientes son el mayor freno</h2>
+        <p>Lo que más demora un proyecto no es una tarea difícil de programar. Es una pregunta sin respuesta.</p>
+        <p>¿Un pedido se puede modificar después de aprobado? ¿Quién autoriza un descuento fuera de lista? ¿Qué pasa con un turno cuando el cliente no se presenta? Mientras nadie decide, esa parte del sistema queda en pausa o se construye sobre un supuesto que después hay que corregir.</p>
+        <p>Cuando el proceso tiene muchas zonas grises, una etapa de Discovery antes de construir ayuda a ordenar las respuestas. Suma tiempo al principio, pero evita el retrabajo que aparece cuando las reglas se descubren a mitad del desarrollo.</p>
+        <p class="strong">Una semana de definiciones al principio ahorra varias de correcciones al final.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>La migración de datos también lleva tiempo</h2>
+        <p>Un sistema nuevo sin la información de siempre no sirve para operar. Clientes, productos, saldos pendientes, historial de pedidos: todo eso hay que pasarlo desde planillas o sistemas anteriores.</p>
+        <p>El tiempo no está en copiar los datos, sino en ordenarlos. Clientes cargados dos veces con nombres distintos, productos con códigos que cambiaron, saldos que no coinciden entre la planilla de cobranzas y el sistema contable. Cada inconsistencia exige una decisión.</p>
+        <p>Empezar a revisar los datos temprano, en paralelo con la construcción, evita que la migración se convierta en un cuello de botella justo antes del lanzamiento.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo tener algo en uso antes de terminar todo</h2>
+        <p>La forma más efectiva de acortar el tiempo hasta el primer resultado es no esperar a tener el sistema completo.</p>
+        <p>Si el problema más urgente es la toma de pedidos, se puede construir y poner en marcha esa parte primero, mientras el resto sigue funcionando como hasta ahora. El equipo empieza a trabajar con el sistema real, aparecen los ajustes que ninguna reunión hubiera anticipado y la empresa ve el impacto en semanas en lugar de meses.</p>
+        <p>Después se suman las siguientes piezas: el control de stock, las cobranzas, los reportes. Cada etapa se planifica con lo aprendido en la anterior.</p>
+        <p>Este enfoque no reduce el trabajo total, pero cambia cuándo llega el valor. Y reduce el riesgo, porque cada entrega se prueba en la operación real antes de construir encima.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo pedir una estimación útil</h2>
+        <p>Una estimación es tan buena como la información que la sostiene. Cuanto más concreto sea lo que llevas a la primera conversación, más ajustado va a ser el rango.</p>
+        <ul class="checklist">
+          <li>Qué proceso quieres ordenar primero y por qué es el más urgente.</li>
+          <li>Qué herramientas usa hoy el equipo y cuáles tienen que seguir funcionando.</li>
+          <li>Qué excepciones y casos especiales aparecen en el día a día.</li>
+          <li>Dónde están los datos actuales y en qué estado se encuentran.</li>
+          <li>Si hay una fecha que importa y qué tendría que estar listo para entonces.</li>
+        </ul>
+        <p>Con eso se puede distinguir si el proyecto es una automatización de semanas, un sistema de varios meses o algo que conviene dividir en etapas. Y si hay una fecha que no se mueve, se puede definir qué parte llega a tiempo en lugar de prometer todo y llegar tarde.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Tienes una fecha en mente para ordenar un proceso?</h2>
+      <p>Podemos ayudarte a definir qué conviene construir primero para que algo útil esté en uso lo antes posible.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Analizar mi operación →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

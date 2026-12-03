@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿Se puede saber el precio sin una reunión previa?', a: 'Solo de forma muy aproximada. Sin conocer el proceso, las integraciones y las reglas de negocio, cualquier número es una apuesta que después se corrige hacia arriba.' },
+  { q: '¿Por qué dos empresas cotizan montos tan distintos para lo mismo?', a: 'Porque casi nunca cotizan lo mismo. Cada una interpreta el alcance a su manera, asume integraciones distintas y deja afuera cosas diferentes, como la migración de datos o el soporte posterior.' },
+  { q: '¿Conviene pagar una etapa de Discovery antes de presupuestar?', a: 'Conviene cuando hay mucha incertidumbre: reglas que nadie escribió, sistemas existentes poco documentados o varias áreas con necesidades distintas. Esa etapa convierte supuestos en definiciones y permite presupuestar la construcción con menos margen de error.' },
+  { q: '¿Se puede empezar con un presupuesto chico y crecer después?', a: 'Sí, y muchas veces es lo más sensato. Resolver primero el proceso que más duele permite medir el impacto antes de invertir en el resto.' },
+  { q: '¿El precio incluye lo que pasa después del lanzamiento?', a: 'Depende de lo acordado. Las mejoras, el soporte y la evolución del sistema suelen definirse aparte, así que conviene preguntarlo antes de comparar propuestas.' }
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/costo-software-a-medida/"
+  alternatePaths={{ es: '/insights/costo-software-a-medida/', en: '/en/insights/cost-of-custom-software/' }}
+  title="¿Cuánto cuesta un sistema a medida? | Next Wrld"
+  description="El costo de un sistema a medida depende del alcance, la complejidad, las integraciones y la incertidumbre. Así se estima y cómo reducirlo sin perder valor."
+>
+  <ArticleJsonLd
+    slot="head"
+    headline="¿Cuánto cuesta desarrollar un sistema a medida para una empresa?"
+    description="El costo de un sistema a medida depende del alcance, la complejidad, las integraciones y la incertidumbre. Así se estima y cómo reducirlo sin perder valor."
+    path="/insights/costo-software-a-medida/"
+    datePublished="2026-12-03"
+    locale="es"
+  />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>¿Cuánto cuesta desarrollar un sistema a medida para una empresa?</h1>
+      <p class="lead">No hay un precio de lista: el costo depende del alcance, la complejidad de las reglas, la cantidad de integraciones y el nivel de incertidumbre del proyecto. Una automatización puntual cuesta una fracción de lo que cuesta un sistema completo, y la forma más confiable de saber en qué rango estás es definir bien el problema antes de pedir un número.</p>
+      <div class="meta"><span>8 min de lectura</span><span>Software · Decisiones</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Es la primera pregunta que hace casi cualquier empresa, y tiene sentido. Antes de invertir tiempo en reuniones, quieres saber si el proyecto entra en el presupuesto.</p>
+        <p>El problema es que "un sistema a medida" puede ser cosas muy distintas. Puede ser un formulario que ordena la carga de pedidos y avisa al depósito. Puede ser una plataforma que gestiona ventas, stock, cobranzas y reportes para varias sucursales. Las dos son software a medida. No cuestan lo mismo.</p>
+        <p class="strong">El precio no lo define la palabra "sistema". Lo define lo que tiene que hacer.</p>
+        <p>Por eso, más útil que buscar una cifra es entender qué mueve el costo hacia arriba o hacia abajo. Con eso puedes leer un presupuesto con criterio y detectar cuándo una propuesta se queda corta o se excede.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Alcance: cuántos procesos resuelve el sistema</h2>
+        <p>El primer factor es el más obvio y el más subestimado. Cada proceso que entra en el sistema suma pantallas, reglas, permisos, pruebas y casos especiales.</p>
+        <p>Pensar en "un sistema de gestión" lleva a imaginar todo junto: pedidos, facturación, stock, clientes, reportes. Pero no todo tiene el mismo peso. Muchas veces hay un proceso que concentra la mayor parte del problema, y el resto funciona razonablemente bien con lo que ya existe.</p>
+        <p>Un ejemplo frecuente: una distribuidora que quiere "un sistema nuevo" descubre, al mirar con detalle, que el dolor real está en la toma de pedidos y la coordinación con el depósito. La facturación ya funciona en su sistema contable. Separar esas dos cosas cambia el alcance, y con él, el costo.</p>
+        <p>Definir qué entra y qué no entra es la decisión que más influye en el presupuesto. También es la que más se posterga.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Complejidad: las reglas que no se ven en la pantalla</h2>
+        <p>Dos sistemas con la misma cantidad de pantallas pueden tener costos muy distintos. La diferencia está en las reglas de negocio que hay detrás.</p>
+        <p>Registrar un pedido es simple. Registrar un pedido que aplica descuentos según el tipo de cliente, verifica el límite de crédito, reserva stock en el depósito correcto y requiere aprobación si supera cierto monto ya es otra cosa. Cada condición hay que diseñarla, programarla y probarla con casos reales.</p>
+        <p>Lo mismo pasa con los turnos de una clínica o un taller. Asignar un horario libre es fácil. Contemplar profesionales con agendas distintas, servicios que ocupan más de un bloque, cancelaciones con penalidad y recordatorios automáticos suma complejidad en cada paso.</p>
+        <p class="strong">La complejidad suele estar en las excepciones, no en el caso normal.</p>
+        <p>Por eso conviene contar las excepciones cuando describes tu proceso. Son las que más trabajo generan y las que más se olvidan en una primera conversación.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Integraciones: el sistema no vive solo</h2>
+        <p>Casi ningún sistema interno trabaja aislado. Necesita leer o escribir datos en el sistema contable, la tienda online, la plataforma de pagos, el correo o una herramienta que el equipo ya usa.</p>
+        <p>Cada integración tiene su propio costo, y no todas pesan igual. Conectarse a una herramienta moderna con una API documentada puede ser directo. Conectarse a un sistema antiguo, sin documentación o que solo exporta archivos, exige más trabajo y más pruebas.</p>
+        <p>También importa la dirección del dato. Leer el stock de otro sistema es más simple que mantenerlo sincronizado en ambos sentidos, donde hay que decidir qué pasa si los dos cambian al mismo tiempo.</p>
+        <p>Si tu operación depende de varias herramientas, la lista de integraciones es uno de los datos más útiles que puedes llevar a una primera reunión.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Incertidumbre: lo que todavía nadie sabe</h2>
+        <p>El cuarto factor es el menos visible. Hay proyectos donde el proceso está claro, las reglas están escritas y se sabe qué datos existen. Hay otros donde nadie tiene el panorama completo.</p>
+        <p>Cuando el proceso vive en la cabeza de algunas personas, cuando cada área cuenta una versión distinta o cuando no se sabe en qué estado están los datos actuales, cualquier estimación lleva un margen grande. Ese margen se paga de una forma u otra: con un presupuesto más alto para cubrir el riesgo, o con cambios y extras durante el desarrollo.</p>
+        <p>Para esos casos existe una etapa de Discovery. Antes de presupuestar la construcción completa, se dedica un tiempo acotado a relevar el proceso, ordenar las reglas, revisar los datos y definir qué conviene construir primero. El resultado es un alcance concreto y un presupuesto con menos supuestos.</p>
+        <p class="strong">La incertidumbre no desaparece por no mirarla. Aparece más tarde y más cara.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Lo que suele quedar afuera del primer número</h2>
+        <p>Cuando comparas presupuestos, revisa qué incluye cada uno. Hay partes del proyecto que no se ven en una demo pero que tienen costo.</p>
+        <ul class="checklist">
+          <li>La migración de datos desde planillas o sistemas anteriores.</li>
+          <li>Los permisos por rol y el registro de quién cambió qué.</li>
+          <li>La capacitación del equipo y el acompañamiento en las primeras semanas.</li>
+          <li>La infraestructura donde corre el sistema y su costo mensual.</li>
+          <li>El soporte y las mejoras después del lanzamiento.</li>
+        </ul>
+        <p>Ninguna de estas partes es un lujo. Un sistema sin datos cargados o sin permisos claros no se puede usar en la operación real. Si una propuesta parece mucho más económica que otra, lo primero es verificar si contempla lo mismo.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo bajar el costo sin bajar el valor</h2>
+        <p>Reducir el presupuesto no significa recortar calidad. Significa construir menos cosas, pero las correctas.</p>
+        <p>La forma más efectiva es empezar por un solo proceso. Elegir el que más horas consume o el que más errores genera, resolverlo bien y medir el impacto. Con esa primera versión en uso, la empresa decide con datos reales qué sigue.</p>
+        <p>También ayuda revisar si todo tiene que ser software nuevo. A veces una parte del problema se resuelve integrando dos herramientas que ya usas o automatizando una tarea repetitiva, y el desarrollo a medida queda solo para lo que ninguna herramienta estándar cubre bien.</p>
+        <p>Y conviene simplificar antes de digitalizar. Si una regla existe solo porque "siempre se hizo así", programarla tiene costo y no aporta nada. Revisar el proceso antes de construir suele recortar alcance sin que nadie lo extrañe.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo pensar el costo frente a lo que ya estás pagando</h2>
+        <p>El precio de un sistema solo tiene sentido al lado de otra cifra: cuánto cuesta seguir operando como hoy.</p>
+        <p>Ese costo no aparece en ninguna factura, pero existe. Horas de carga manual, cobranzas que se demoran porque nadie ve qué está vencido, pedidos que se entregan mal, stock que no coincide y decisiones que se toman tarde porque armar un reporte lleva una tarde entera.</p>
+        <p>Estimarlo, aunque sea de forma aproximada, cambia la conversación. A veces muestra que el proceso todavía es manejable y que conviene esperar. Otras veces deja claro que la empresa ya está pagando, cada mes, algo parecido a una solución.</p>
+        <p class="strong">La pregunta útil no es cuánto cuesta el sistema. Es cuánto cuesta no tenerlo.</p>
+        <p>Con el alcance acotado, las reglas a la vista, las integraciones listadas y la incertidumbre reducida, el presupuesto deja de ser una sorpresa. Pasa a ser una decisión que puedes evaluar.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Quieres saber en qué rango está tu proyecto?</h2>
+      <p>Revisamos tu proceso, las herramientas que ya usas y lo que necesitas resolver primero para darte una estimación con fundamento.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Analizar mi operación →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

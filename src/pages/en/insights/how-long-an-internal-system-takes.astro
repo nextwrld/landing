@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'Can a project go faster by adding more developers?', a: 'Up to a point. More people help when there are independent parts, but delays usually come from pending decisions and reviews, not a shortage of hands.' },
+  { q: 'How much of the timeline depends on my company?', a: 'A significant part. Answering questions, reviewing screens, getting access to other tools and preparing data for migration are tasks on the company side that set the pace of the project.' },
+  { q: 'When does the team start using the system?', a: 'Ideally a first version goes live before everything is finished. The team then works with the real system, and later stages are adjusted to what shows up in daily operations.' },
+  { q: 'Does a Discovery stage make the project longer?', a: 'It adds a few weeks at the start, but it usually shortens the whole. Questions settled before building do not turn into rework during development.' },
+  { q: 'What happens if the timeline slips?', a: 'The key is to catch it early and decide what moves: the scope, the date or the order of deliveries. A project split into stages can be adjusted without losing what already works.' }
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/how-long-an-internal-system-takes/"
+  alternatePaths={{ es: '/insights/cuanto-tarda-un-sistema-interno/', en: '/en/insights/how-long-an-internal-system-takes/' }}
+  title="How long does an internal system take? | Next Wrld"
+  description="A single automation can take weeks, while a full system can take several months. What sets the timeline, and how to get something in use sooner."
+>
+  <ArticleJsonLd
+    slot="head"
+    headline="How long does it take to build an internal system?"
+    description="A single automation can take weeks, while a full system can take several months. What sets the timeline, and how to get something in use sooner."
+    path="/en/insights/how-long-an-internal-system-takes/"
+    datePublished="2026-12-03"
+    locale="en"
+  />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>How long does it take to build an internal system?</h1>
+      <p class="lead">It depends on scope. A single automation can be done in weeks, while a full system can take several months. What moves the timeline most is not the coding itself, but how many processes are involved, how clear the rules are and how long the company takes to review and prepare its data.</p>
+      <div class="meta"><span>7 min read</span><span>Software · Planning</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>When a company decides to organize a process with software, the timeline matters as much as the price. There is a busy season coming, a year-end close, a new branch, or simply a team tired of holding everything together by hand.</p>
+        <p>The honest answer is a range, not a date. And that range narrows as the problem gets better defined.</p>
+        <p class="strong">A project does not take as long as the coding. It takes as long as deciding, building and adopting.</p>
+        <p>Knowing where the time goes helps you plan with reasonable expectations and, above all, find ways to get something useful in use well before everything is done.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The stages every project goes through</h2>
+        <p>Whatever the size, almost every project moves through the same phases. First the process is understood: who does what, with which data and where the friction is. Then the solution is designed and the team agrees on what goes into the first version.</p>
+        <p>Only then does building start, piece by piece, reviewed with the people who will use the system. At the end come data migration, testing with real cases, training and go-live.</p>
+        <p>In a small automation, these stages compress and sometimes overlap. In a system that touches several departments, each one carries its own weight. None of them can be skipped without paying for it later.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What makes one project take weeks and another months</h2>
+        <p>The first factor is how many processes are involved. Automating a warehouse notification when an order comes in is a contained piece. Building a system that handles orders, stock, collections and reporting means many pieces that also have to fit together.</p>
+        <p>The second is the rules. A process with few exceptions moves fast. One where every customer has different terms, prices change by channel and approvals depend on the amount needs more design and more testing.</p>
+        <p>The third is integrations. Every tool the system has to talk to, whether the accounting system, the online store or the payment platform, adds work and, more importantly, dependencies: access to request, documentation to track down, tests to coordinate with third parties.</p>
+        <p class="strong">Every integration is also someone else's calendar to work around.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The time that does not depend on the development team</h2>
+        <p>Part of the timeline sits on the company's side, and it is usually the part nobody plans for.</p>
+        <p>Someone has to answer questions about how the process works. Someone has to review screens and say whether they reflect the real work. Someone has to get access to other tools and clean up the spreadsheets that will be migrated.</p>
+        <p>If those people are the same ones running daily operations, the project competes with urgent work. A review that should take two days stretches to two weeks because of month-end close, someone out sick or a large order that came in.</p>
+        <p>It is not a question of commitment. It is a question of availability. That is why it pays to agree from the start who will take part, how much time they can give and who has the final say when something needs deciding.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Open decisions are the biggest brake</h2>
+        <p>What slows a project most is not a task that is hard to build. It is a question nobody has answered.</p>
+        <p>Can an order be changed after it is approved? Who signs off on an off-list discount? What happens to an appointment when the customer does not show up? Until someone decides, that part of the system either waits or gets built on an assumption that has to be fixed later.</p>
+        <p>When the process has many gray areas, a Discovery stage before building helps sort out the answers. It adds time at the start, but it prevents the rework that comes from discovering rules halfway through development.</p>
+        <p class="strong">A week of decisions at the start saves several weeks of fixes at the end.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Data migration takes time too</h2>
+        <p>A new system without the usual information is useless for daily work. Customers, products, outstanding balances, order history: all of it has to come over from spreadsheets or older systems.</p>
+        <p>The time is not in copying the data, but in sorting it out. Customers entered twice under different names, products whose codes changed, balances that do not match between the collections spreadsheet and the accounting system. Each inconsistency needs a decision.</p>
+        <p>Reviewing the data early, in parallel with building, keeps migration from becoming a bottleneck right before launch.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How to get something in use before everything is done</h2>
+        <p>The most effective way to shorten the time to a first result is to not wait for the complete system.</p>
+        <p>If the most urgent problem is order taking, that part can be built and put to work first, while everything else keeps running as it does today. The team starts working with the real system, the adjustments no meeting could have predicted show up, and the company sees the impact in weeks rather than months.</p>
+        <p>Then the next pieces are added: stock control, collections, reporting. Each stage is planned with what was learned in the previous one.</p>
+        <p>This approach does not reduce the total work, but it changes when the value arrives. It also lowers risk, because each delivery is tested in real operations before anything is built on top of it.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How to ask for a useful estimate</h2>
+        <p>An estimate is only as good as the information behind it. The more concrete you are in the first conversation, the tighter the range will be.</p>
+        <ul class="checklist">
+          <li>Which process you want to organize first and why it is the most urgent.</li>
+          <li>Which tools the team uses today and which ones need to keep working.</li>
+          <li>Which exceptions and special cases come up day to day.</li>
+          <li>Where the current data lives and what shape it is in.</li>
+          <li>Whether there is a date that matters and what should be ready by then.</li>
+        </ul>
+        <p>With that, it becomes clear whether the project is an automation measured in weeks, a system measured in months, or something best split into stages. And if there is a date that cannot move, you can define which part arrives on time instead of promising everything and arriving late.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Have a date in mind for organizing a process?</h2>
+      <p>We can help you decide what to build first so something useful is in use as soon as possible.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Analyze my operation →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

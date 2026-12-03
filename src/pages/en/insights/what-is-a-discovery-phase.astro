@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'What do you get at the end of a Discovery?', a: 'A defined scope for the first version, the documented processes and rules, the required integrations, the risks identified and a concrete basis for estimating the build.' },
+  { q: 'Do I have to build with the same company that ran the Discovery?', a: 'You should not have to. What a Discovery delivers should let you decide freely, even if you choose another route or decide not to build.' },
+  { q: 'How long does a Discovery take?', a: 'It depends on how many processes, teams and systems are involved. What matters is that its goal and duration are bounded from the start, so it does not drag on.' },
+  { q: 'What does my team need to contribute during a Discovery?', a: 'Time from the people who do the work every day, access to the current spreadsheets and tools, and someone with the authority to make scope decisions.' },
+  { q: 'Can a Discovery conclude that custom software is not needed?', a: 'Yes, and that is a valuable result. Sometimes it turns out that integrating existing tools, automating one task or adjusting the process is enough.' },
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/what-is-a-discovery-phase/"
+  alternatePaths={{ es: '/insights/etapa-de-discovery/', en: '/en/insights/what-is-a-discovery-phase/' }}
+  title="Discovery phase: what it is and when it pays off | Next Wrld"
+  description="A Discovery phase defines what to build before the build is estimated. When it is worth paying for, what it covers and when you can go straight to building."
+>
+  <ArticleJsonLd slot="head" headline="What is a Discovery phase and when is it worth paying for before building?" description="A Discovery phase defines what to build before the build is estimated. When it is worth paying for, what it covers and when you can go straight to building." path="/en/insights/what-is-a-discovery-phase/" datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>What is a Discovery phase and when is it worth paying for before building?</h1>
+      <p class="lead">A Discovery is a short, bounded phase where the processes, rules and systems involved are mapped so you know what to build before the full build is estimated. It is worth paying for when there are too many unknowns to estimate seriously; if the problem is already clear and contained, you can go straight to building.</p>
+      <div class="meta"><span>7 min read</span><span>Product · Planning</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Many software conversations start with a broad request. We want a system to manage orders. We need to sort out collections. Sales has to be connected to the warehouse.</p>
+        <p>Behind each of those sentences sit dozens of questions nobody has answered yet. What happens when a customer changes an order that was already confirmed. Who approves an off-list discount. Which system holds the right stock figure when two sources disagree.</p>
+        <p>Estimating without those answers means guessing. And when you guess, the price either gets padded to cover the risk or comes in short, and the gap shows up later, halfway through the project.</p>
+        <p class="strong">Discovery exists so nobody has to guess.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What happens during a Discovery</h2>
+        <p>It is work aimed at understanding, not building. You talk to the people who do the task every day, not only to whoever asked for the system. You go through the spreadsheets, forms and messages that hold the process together today.</p>
+        <p>Business rules get identified, including the ones that were never written down. The systems that need integrating are listed, and someone checks whether they actually allow it. What is essential for the first version gets separated from what can wait.</p>
+        <p>Where it makes sense, the most uncertain parts get tested. If an integration with an external system is doubtful, it is confirmed before committing to a plan that depends on it.</p>
+        <p>The outcome is a concrete definition: which problem gets solved first, how it will work, what it connects to and which risks remain open.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>When it is worth paying for</h2>
+        <p>Not every project needs one. It makes sense when uncertainty is so high that any estimate would be a bet.</p>
+        <p>That happens when a process spans several teams with different priorities. Sales wants fast data entry, finance wants to check before invoicing, and management wants everything on one dashboard. Someone has to reconcile those needs before a single screen is designed.</p>
+        <p>It also happens when the rules live in a few people’s heads. If the pricing logic is only understood by whoever set it up years ago, it needs to be brought out before it becomes software.</p>
+        <p>And when there are integrations with legacy or third-party systems whose behaviour nobody fully knows. An integration that looks simple can end up taking half the effort.</p>
+        <p class="strong">The more expensive a mistake would be, the more sense it makes to understand first.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>When you can skip it</h2>
+        <p>If the problem is specific and well defined, a formal Discovery is usually overkill. Automating a report, connecting two tools through a known integration or adding a form to tidy up data entry does not call for weeks of analysis.</p>
+        <p>You also do not need one if your company has already done that work. If the process is documented, the rules are clear and the key people are available to answer questions, the definition can be settled in the first few conversations.</p>
+        <p>In those cases, a diagnostic conversation is enough to understand the scope and estimate with reasonable accuracy. Paying for a Discovery there would add a phase that removes no real risk.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>An example from day-to-day operations</h2>
+        <p>Take a distributor that wants a system to manage orders. Today it takes them by phone and WhatsApp, enters them in a spreadsheet and tells the warehouse over chat.</p>
+        <p>At first glance it looks like a standard order system. During the analysis the details come out: some customers have their own price lists, some orders ship in several deliveries, some products get reserved without confirmation, and the accounting system only accepts imports in one specific format.</p>
+        <p>None of that is unusual. But each item changes the size of the project. Without knowing them, any estimate would have come in short or carried a large margin to cover the unknown.</p>
+        <p>With the Discovery done, the company can decide with real information: start with order entry and the accounting integration, and leave split deliveries for a second phase.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What you should have at the end</h2>
+        <p>A useful Discovery ends with deliverables you can use even if you decide not to continue with the same company. At a minimum:</p>
+        <ul class="checklist">
+          <li>The current process described, with its rules and exceptions.</li>
+          <li>The scope of the first version and what is left for later.</li>
+          <li>The integrations required and what was confirmed about each one.</li>
+          <li>The risks identified and how they are proposed to be handled.</li>
+          <li>A concrete basis for estimating and planning the build.</li>
+        </ul>
+        <p>If all you have at the end is a generic slide deck and a number, the Discovery did not do its job.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>A Discovery can also tell you not to build</h2>
+        <p>One of the most valuable outcomes of this phase is finding out that custom software is not needed. Sometimes the problem is solved by configuring a tool the company already pays for, integrating two systems, or adjusting the process before digitising it.</p>
+        <p>Reaching that conclusion before building costs far less than reaching it afterwards. That is why a Discovery that always ends up recommending the biggest possible project deserves some suspicion.</p>
+        <p class="strong">A good Discovery cuts down blind decisions. It does not sell a project.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Why it is paid for separately</h2>
+        <p>A fair question is why pay for understanding when what you need in the end is the system. The answer lies in the kind of work involved.</p>
+        <p>Serious analysis takes hours of interviews, spreadsheet reviews, integration checks and technical tests. When that effort is bundled for free into a sales proposal, it tends to be done halfway: enough to put a number on the table, not enough to understand the problem.</p>
+        <p>Keeping it separate has another advantage. The Discovery has a known, bounded cost, and it leaves you with information you own before you commit to the larger budget. If the outcome does not convince you, the loss is small. If it does, the build starts on solid ground.</p>
+        <p>The estimate that comes out of a Discovery also tends to hold up better. There are fewer surprises halfway through because the surprises were looked for in advance.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What makes a Discovery go well</h2>
+        <p>The quality of the result depends a lot on your company, not only on the outside team. The people who know the process need to be available to talk, show how they work and answer questions.</p>
+        <p>Real examples help a great deal. An order that went wrong, an invoice with an odd case, the spreadsheet exactly as it is used today, with its colour codes and notes in the margin. Those details say more than any general description.</p>
+        <p>You also need someone with the authority to decide. Scope questions come up during the analysis: whether a rare case goes into the first version, which team takes priority when two needs clash. If nobody can answer them, the Discovery drags on without closing.</p>
+        <p>Finally, agree from the start which question it has to answer. A Discovery with a clear goal ends in a decision. One without a goal ends in a long document nobody uses.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How we approach it</h2>
+        <p>When a project needs deeper definition, we can run a Discovery phase before estimating the full build. When the problem is already clear, we do not force one: we move straight to defining and estimating.</p>
+        <p>That decision comes out of the first conversation. If, once we understand your operation, there are too many unknowns, we will say so and explain what needs resolving. If a diagnostic is enough, we go that way.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Not sure whether your project needs a Discovery?</h2>
+      <p>We can look at your case and tell you whether it needs in-depth definition or is ready to be estimated for building.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Analyze my project →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

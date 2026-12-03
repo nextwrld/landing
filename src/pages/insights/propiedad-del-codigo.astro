@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿Qué pasa si el contrato no dice nada sobre la propiedad del código?', a: 'Quedas en una zona gris que depende de las reglas que apliquen en tu país y de cómo se interprete la relación. Por eso conviene dejarlo escrito antes de empezar y revisarlo con un abogado.' },
+  { q: '¿Necesito tener acceso al repositorio desde el primer día?', a: 'Es lo recomendable. Si el código vive en una cuenta de tu empresa o tienes acceso continuo, puedes ver el avance real y no dependes de una entrega final para tenerlo.' },
+  { q: '¿Las librerías y servicios externos también pasan a ser de mi empresa?', a: 'No. Las librerías de código abierto y los servicios de terceros se usan bajo sus propias licencias. Lo que corresponde es saber cuáles se usan y qué condiciones tienen.' },
+  { q: '¿Puedo cambiar de proveedor y seguir trabajando sobre el mismo código?', a: 'Sí, si tienes el código, las credenciales y la documentación necesaria para que otro equipo lo entienda. Es justamente lo que un buen acuerdo de propiedad debería asegurar.' },
+  { q: '¿La empresa de desarrollo puede reutilizar partes del código en otros proyectos?', a: 'Depende de lo que se acuerde. Es habitual que el proveedor conserve herramientas genéricas propias y que el desarrollo específico de tu negocio quede para tu empresa; lo importante es que esté escrito.' },
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/propiedad-del-codigo/"
+  alternatePaths={{ es: '/insights/propiedad-del-codigo/', en: '/en/insights/who-owns-the-code/' }}
+  title="¿De quién es el código del software a medida? | Next Wrld"
+  description="Quién es dueño del código de un software a medida depende del contrato. Qué conviene acordar sobre propiedad, repositorio, licencias y credenciales."
+>
+  <ArticleJsonLd slot="head" headline="¿De quién es el código cuando una empresa encarga software a medida?" description="Quién es dueño del código de un software a medida depende del contrato. Qué conviene acordar sobre propiedad, repositorio, licencias y credenciales." path="/insights/propiedad-del-codigo/" datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>¿De quién es el código cuando una empresa encarga software a medida?</h1>
+      <p class="lead">Es de quien el contrato diga que es. Lo razonable es que el software desarrollado para tu empresa quede bajo su propiedad, pero eso no ocurre solo por haberlo pagado: hay que acordarlo por escrito antes de empezar, junto con el acceso al repositorio, las credenciales y la documentación.</p>
+      <div class="meta"><span>7 min de lectura</span><span>Software · Contratos</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>La pregunta suele aparecer tarde. Cuando la relación con el proveedor se enfría, cuando hace falta sumar a otro equipo o cuando alguien en la dirección pregunta qué pasaría si mañana hubiera que mover el sistema a otro lado.</p>
+        <p>En ese momento muchas empresas descubren que no tienen claro qué compraron. Tienen un sistema funcionando, lo usan todos los días y lo pagaron. Pero no saben dónde está el código, quién tiene las contraseñas del servidor ni si podrían entregárselo a otra persona.</p>
+        <p class="strong">Pagar el desarrollo no es lo mismo que tener el control.</p>
+        <p>Este artículo no reemplaza el consejo de un abogado, y las reglas cambian según el país. Lo que sí podemos hacer es explicar qué conviene dejar acordado para que la respuesta no dependa de la buena voluntad de nadie.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Lo que define la respuesta es el acuerdo</h2>
+        <p>Muchas personas asumen que si encargaron un sistema y lo pagaron, el sistema es suyo. A veces es así. Otras veces el contrato dice otra cosa, o directamente no dice nada.</p>
+        <p>Hay proveedores que entregan el código con todos los derechos. Hay otros que otorgan una licencia de uso y conservan la propiedad. Y hay casos en que nunca se habló del tema, y cada parte tiene una idea distinta de lo que se acordó.</p>
+        <p>Ninguna de estas situaciones es ilegal en sí misma. El problema es no saber en cuál estás. Una licencia de uso puede ser suficiente para una herramienta estándar, pero se queda corta cuando el sistema contiene las reglas de cómo trabaja tu empresa.</p>
+        <p>Nuestra posición es simple: en proyectos de software a medida, el producto desarrollado para tu empresa queda bajo las condiciones de propiedad acordadas desde el inicio del proyecto. Lo importante es esa última parte. Se acuerda al principio, no cuando surge un conflicto.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué incluye realmente "el código"</h2>
+        <p>Cuando se habla de propiedad del software, la mayoría piensa en los archivos de código. Pero un sistema en funcionamiento es bastante más que eso.</p>
+        <p>Está la base de datos con la información de tu operación. Está la configuración del servidor o del servicio en la nube donde corre. Están las cuentas de terceros que usa para enviar correos, procesar pagos o guardar archivos. Están los dominios, los certificados y las claves de acceso.</p>
+        <p>También está el conocimiento: por qué se resolvió algo de una forma, qué integraciones dependen de qué, cómo se despliega una versión nueva sin romper la anterior.</p>
+        <p class="strong">Tener el código sin lo demás es tener una pieza suelta.</p>
+        <p>Un acuerdo útil cubre todas esas capas. No alcanza con una cláusula que diga que el código es tuyo si después no puedes ponerlo en marcha sin pedirle algo a quien lo escribió.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>El repositorio: dónde vive el código y quién puede verlo</h2>
+        <p>El repositorio es el lugar donde se guarda el código y su historial de cambios. Puede estar en una cuenta de tu empresa o en una cuenta del proveedor.</p>
+        <p>La diferencia parece técnica, pero tiene consecuencias prácticas. Si el repositorio está en una cuenta tuya, ves el avance real del trabajo, tienes una copia actualizada siempre y no dependes de una entrega final. Si está en una cuenta del proveedor, dependes de que te dé acceso o de que te envíe una copia cuando se la pidas.</p>
+        <p>Una práctica sana es crear la cuenta de la organización a nombre de tu empresa desde el inicio y dar acceso al equipo de desarrollo. Cuando el proyecto termina o cambia de manos, se ajustan los permisos y el código sigue en el mismo lugar.</p>
+        <p>Si por algún motivo el repositorio está del lado del proveedor, conviene acordar acceso de lectura permanente y entregas periódicas, no solo al final.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Licencias de componentes de terceros</h2>
+        <p>Casi ningún sistema se construye desde cero. Usa librerías de código abierto, frameworks, componentes comerciales y servicios externos. Es una buena práctica: evita reinventar lo que ya existe y suele mejorar la calidad.</p>
+        <p>Pero esas piezas no pasan a ser de tu empresa. Cada una tiene su propia licencia, con sus condiciones. La mayoría permite un uso comercial sin problemas. Algunas imponen obligaciones concretas, y otras requieren pagar una suscripción.</p>
+        <p>Lo razonable es que el proveedor te informe qué componentes de terceros usa el sistema y bajo qué licencias. No hace falta que lo revises línea por línea, pero sí que exista esa lista. Si un día tu empresa vende el sistema, lo integra en otro producto o pasa por una revisión de un inversor, esa información va a hacer falta.</p>
+        <p>Lo mismo con los servicios pagos. Si el sistema depende de un servicio que se factura mes a mes, conviene saber a nombre de quién está la cuenta y qué pasa si se deja de pagar.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Credenciales y cuentas a nombre de tu empresa</h2>
+        <p>Una situación muy común: el sistema funciona bien, pero el servidor está contratado con la tarjeta del proveedor, el dominio lo registró un desarrollador que ya no trabaja ahí y la cuenta del servicio de correos está asociada a un email personal.</p>
+        <p>Nadie lo hizo con mala intención. Era lo más rápido para arrancar. El problema aparece cuando hay que renovar algo, cambiar de proveedor o recuperar un acceso.</p>
+        <p>Conviene acordar que las cuentas de infraestructura, dominios y servicios estén a nombre de tu empresa, o que se transfieran en un momento definido. Y que exista un registro actualizado de qué accesos hay, quién los tiene y dónde se guardan.</p>
+        <p class="strong">El sistema es tuyo cuando puedes encenderlo sin pedir permiso.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Documentación: lo que permite que otro equipo continúe</h2>
+        <p>El código sin documentación es difícil de retomar. Otro equipo puede leerlo, pero va a tardar mucho más en entender cómo está organizado, por qué hay ciertas decisiones y cómo se pone en producción una versión nueva.</p>
+        <p>No hace falta un manual de cientos de páginas. Alcanza con lo esencial: cómo levantar el sistema en una computadora nueva, cómo se despliega, qué integraciones tiene, qué variables de configuración usa y qué decisiones importantes se tomaron en el camino.</p>
+        <p>Este punto conviene incluirlo en el alcance del proyecto, no dejarlo como algo opcional. Si la documentación no está prevista, es lo primero que se posterga cuando hay presión por entregar.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué conviene dejar escrito antes de empezar</h2>
+        <p>Sin entrar en cláusulas legales, estos son los temas que un contrato de desarrollo a medida debería responder con claridad:</p>
+        <ul class="checklist">
+          <li>Quién tiene la propiedad o la cesión de derechos sobre lo desarrollado y desde qué momento.</li>
+          <li>Qué partes conserva el proveedor, si las hay, y qué derechos de uso tiene tu empresa sobre ellas.</li>
+          <li>Dónde se guarda el código y qué acceso tiene tu empresa durante el proyecto.</li>
+          <li>Qué componentes de terceros se usan y bajo qué licencias.</li>
+          <li>A nombre de quién quedan servidores, dominios y servicios externos.</li>
+          <li>Qué documentación se entrega y en qué momento.</li>
+          <li>Cómo se hace la transición si la relación termina.</li>
+        </ul>
+        <p>Una vez que tengas el borrador, revísalo con un abogado que conozca las reglas de tu país. Es una inversión chica comparada con discutirlo después, cuando el sistema ya sostiene parte de la operación.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Si el sistema ya existe y no sabes qué acordaste</h2>
+        <p>Muchas empresas leen esto con un sistema que ya está en uso. No es tarde para ordenarlo.</p>
+        <p>El primer paso es revisar el contrato y los correos donde se definió el proyecto. Después, hacer un inventario: dónde está el código, qué cuentas existen, quién tiene cada acceso. Con esa información, la conversación con el proveedor actual se vuelve concreta.</p>
+        <p>La mayoría de los proveedores serios no tiene problema en formalizar lo que ya se daba por entendido. Si la conversación se complica, es una señal que conviene atender antes de que el sistema crezca más.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Vas a encargar un sistema y quieres tener claro qué recibes?</h2>
+      <p>Podemos revisar contigo el alcance, las condiciones de propiedad y qué entregables tiene sentido acordar desde el inicio.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Hablar sobre mi proyecto →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

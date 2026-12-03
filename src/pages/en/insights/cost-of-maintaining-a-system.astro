@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../../components/insights/InsightFaq.astro';
+import { calendarUrl } from '../../../i18n/contact';
+
+const faqs = [
+  { q: 'Is maintenance mandatory once a system is live?', a: 'Part of it is: servers, dependencies and external services need attention even when nobody asks for changes. Improvements and new features, on the other hand, are a business decision that follows how your operation changes.' },
+  { q: 'What is the difference between maintaining and evolving a system?', a: 'Maintaining keeps the system working as well as it does today: fixing bugs, applying updates and watching the infrastructure. Evolving adds new capabilities, such as an automation, an integration or a report that did not exist before.' },
+  { q: 'Can I just pay when something breaks?', a: 'You can, but it usually costs more. If nobody updates or checks the system between incidents, every fix starts with figuring out what changed around it, and that takes longer than regular care.' },
+  { q: 'How can I estimate maintenance before the system is built?', a: 'Most of it can be estimated from the design: what infrastructure it needs, how many external services it uses, how many integrations it has and how often the process changes. Those answers define most of the recurring cost.' },
+  { q: 'Can a system go without maintenance if nothing changes in the company?', a: 'Even if your process stays the same, everything around it changes: browsers, libraries, third-party APIs and security requirements. A system that gets no care builds up risk even when it looks stable.' }
+];
+
+const title = 'How much does it cost to maintain a system after launch?';
+const description = 'The cost of maintaining a system comes from infrastructure, third-party services, fixes, updates, support and evolution. Here is how to estimate it.';
+const canonicalPath = '/en/insights/cost-of-maintaining-a-system/';
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="insights"
+  canonicalPath="/en/insights/cost-of-maintaining-a-system/"
+  alternatePaths={{ es: '/insights/costo-de-mantener-un-sistema/', en: '/en/insights/cost-of-maintaining-a-system/' }}
+  title="Cost of maintaining a system after launch | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={title} description={description} path={canonicalPath} datePublished="2026-12-03" locale="en" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{title}</h1>
+      <p class="lead">It depends on six components: infrastructure, third-party services and licenses, bug fixes, security updates, support for your team and evolution of the system. The first five keep the system running and are fairly predictable. The sixth depends on how much your operation changes, and it is the one that varies most between companies.</p>
+      <div class="meta"><span>8 min read</span><span>Software · Operations</span></div>
+      <a class="back" href="/en/insights/">← Back to Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>When a company considers custom software, almost the whole conversation is about building it. How long it takes, what it includes, when the team can start using it.</p>
+        <p>The day after launch gets far less attention. Yet it is the longest stretch in the life of the system. If things go well, your team will rely on it for years.</p>
+        <p class="strong">A system in use is not a finished expense. It is a tool that needs looking after.</p>
+        <p>Knowing what that care is made of lets you budget for it early and avoid surprises. It also helps you separate what is required from what is a choice.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What you pay even when nobody asks for changes</h2>
+        <p>The first layer is infrastructure. The system runs somewhere: a server, a cloud platform, a database, a backup service. All of that has a monthly cost whether or not anyone touches the code.</p>
+        <p>The second layer is third-party services. An order system might send emails through an email provider, issue invoices through a tax service, pull exchange rates or process payments. Each service charges in its own way: per use, per user or on a flat plan.</p>
+        <p>These costs grow with volume. More orders processed, more emails sent, more data stored. That is why it pays to know them during design rather than finding out with the first invoice.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Fixes: the cases nobody saw coming</h2>
+        <p>However careful the build, real use surfaces things that testing did not. A customer name that breaks a format. An order with a discount that combines two rules that had never met. A report that slows down once the history grows.</p>
+        <p>Most of these adjustments tend to land in the first weeks after launch. They drop off after that, but they never disappear. Every time the operation does something slightly different, a new case shows up.</p>
+        <p>What matters is having someone who understands the system and can fix things quickly. A bug in how payments are recorded that takes a week to resolve pushes people back to side spreadsheets, and those spreadsheets cost more than the fix.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Updates and security: the invisible work</h2>
+        <p>Every system is built on libraries, frameworks and components maintained by other people. Those components ship updates, and some of them close security holes.</p>
+        <p>Applying them adds nothing your team can see. Nobody notices a difference. But skipping them compounds: the longer you wait, the harder and riskier it becomes to catch up.</p>
+        <p>The same goes for external services. A payment provider changes its API, an invoicing service adds a requirement, a browser stops accepting something that used to work. Your system did not change, but the world around it did.</p>
+        <p class="strong">A system nobody updates does not stand still. It ages.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Support: your team's questions</h2>
+        <p>Part of maintenance has nothing to do with code. It is helping the people who use the system every day.</p>
+        <p>Someone cannot find how to cancel an order. A new hire in accounting needs to understand why a customer shows as blocked. Management asks why a number in the report does not match what they expected.</p>
+        <p>Many of these questions take minutes. Others reveal that a screen is unclear or a rule needs a better explanation. That kind of support is valuable because it catches improvements before the team starts working around the system.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Evolution: the component that varies most</h2>
+        <p>Everything so far is about keeping the system working as well as it does now. Evolution is different: it makes the system do more, or do it better.</p>
+        <p>The company opens a new sales channel that needs to be connected. The way commissions are calculated changes. A repetitive task turns out to be easy to automate, like reconciling payments or reminding customers about overdue invoices. Management needs a new indicator to make a decision.</p>
+        <p>This component has no fixed size. A company with stable processes can go months without asking for changes. One that is growing or changing its model may need adjustments all the time.</p>
+        <p>That is why, after launch, we can keep working on improvements, new automations, integrations and the evolution of the system as your operation changes. The pace is set by the business, not by a plan fixed in advance.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>What makes the cost go up or down</h2>
+        <p>Two similar systems can have very different maintenance costs. The difference usually comes from decisions made before launch.</p>
+        <p>Integrations are the most visible factor. Every connection to another tool is a point that can change without warning. A system that talks to the ERP, the online store, the bank and a messaging service has more fronts to watch than one that works on its own.</p>
+        <p>Build quality matters too. Clean code with automated tests and documentation lets you fix and change things with less risk. Code written in a rush makes every adjustment slower, because first someone has to work out what might break.</p>
+        <p>Then there is scope. Every feature that gets built is a feature that has to be maintained. A screen nobody uses still needs updating. Building only what the process needs is also a way to lower future cost.</p>
+        <p class="strong">Maintenance is largely decided while the system is being built.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>How to estimate it before you build</h2>
+        <p>You do not need to wait for launch to get a sense of the recurring cost. A few questions predict it quite well:</p>
+        <ul class="checklist">
+          <li>Where the system will run and how much data it will handle.</li>
+          <li>Which external services it uses and how each one charges.</li>
+          <li>How many integrations it has and how stable those tools are.</li>
+          <li>How often the rules of the underlying process change.</li>
+          <li>Who in the company will be the contact point for questions and requests.</li>
+        </ul>
+        <p>With those answers you can separate fixed costs from variable ones. Infrastructure and services can be estimated fairly precisely. Fixes and support tend to drop over time. Evolution is best treated as a separate budget, decided according to the priorities of each moment.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>The comparison worth making</h2>
+        <p>It is easy to see maintenance as an extra expense. But the alternative is never zero cost.</p>
+        <p>Before the system, the company was paying too: in hours spent copying data between spreadsheets, in stock errors fixed by hand, in duplicate customers, in reports someone pieced together every Friday. That cost never showed up on an invoice, but it was real.</p>
+        <p>The useful question is not only how much the system costs to maintain. It is whether that cost is lower than what the company paid to operate without it, and whether the system keeps up with the operation as it changes.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="en" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>Want to know what maintaining your system would involve?</h2>
+      <p>We can review your process and walk you through the components of its recurring cost before anything gets built.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href={calendarUrl} target="_blank" rel="noopener" data-od-id="cta-primary">Analyze my operation →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

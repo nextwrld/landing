@@ -16,7 +16,17 @@ export type InsightKey =
   | 'modernizar-sistema-vs-reemplazar'
   | 'ia-dentro-de-un-proceso'
   | 'que-preparar-antes-de-hablar-software'
-  | 'de-sistema-a-problema-definido';
+  | 'de-sistema-a-problema-definido'
+  | 'costo-software-a-medida'
+  | 'cuanto-tarda-un-sistema-interno'
+  | 'propiedad-del-codigo'
+  | 'etapa-de-discovery'
+  | 'costo-de-mantener-un-sistema'
+  | 'migrar-datos-de-excel'
+  | 'si-el-proveedor-deja-de-trabajar'
+  | 'adopcion-de-un-sistema-nuevo'
+  | 'precio-cerrado-o-por-horas'
+  | 'comparar-presupuestos-de-software';
 
 const slugs: Record<InsightKey, Record<Locale, string>> = {
   'cuando-excel-deja-de-ser-suficiente': {
@@ -82,6 +92,46 @@ const slugs: Record<InsightKey, Record<Locale, string>> = {
   'de-sistema-a-problema-definido': {
     es: 'de-sistema-a-problema-definido',
     en: 'from-system-request-to-defined-problem'
+  },
+  'costo-software-a-medida': {
+    es: 'costo-software-a-medida',
+    en: 'cost-of-custom-software'
+  },
+  'cuanto-tarda-un-sistema-interno': {
+    es: 'cuanto-tarda-un-sistema-interno',
+    en: 'how-long-an-internal-system-takes'
+  },
+  'propiedad-del-codigo': {
+    es: 'propiedad-del-codigo',
+    en: 'who-owns-the-code'
+  },
+  'etapa-de-discovery': {
+    es: 'etapa-de-discovery',
+    en: 'what-is-a-discovery-phase'
+  },
+  'costo-de-mantener-un-sistema': {
+    es: 'costo-de-mantener-un-sistema',
+    en: 'cost-of-maintaining-a-system'
+  },
+  'migrar-datos-de-excel': {
+    es: 'migrar-datos-de-excel',
+    en: 'migrating-data-from-excel'
+  },
+  'si-el-proveedor-deja-de-trabajar': {
+    es: 'si-el-proveedor-deja-de-trabajar',
+    en: 'if-your-vendor-stops-working-with-you'
+  },
+  'adopcion-de-un-sistema-nuevo': {
+    es: 'adopcion-de-un-sistema-nuevo',
+    en: 'getting-the-team-to-use-a-new-system'
+  },
+  'precio-cerrado-o-por-horas': {
+    es: 'precio-cerrado-o-por-horas',
+    en: 'fixed-price-or-hourly'
+  },
+  'comparar-presupuestos-de-software': {
+    es: 'comparar-presupuestos-de-software',
+    en: 'comparing-software-quotes'
   }
 };
 

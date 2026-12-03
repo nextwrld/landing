@@ -29,8 +29,8 @@ describe('i18n routes', () => {
     assert.equal(new Set(all).size, 12);
   });
 
-  it('insight paths map all 16 ES slugs to translated EN slugs', () => {
-    assert.equal(insightKeys.length, 16);
+  it('insight paths map all 26 ES slugs to translated EN slugs', () => {
+    assert.equal(insightKeys.length, 26);
     const seen = new Set();
     for (const key of insightKeys) {
       const es = insightPath(key, 'es');
@@ -41,6 +41,6 @@ describe('i18n routes', () => {
       seen.add(en);
       assert.deepEqual(alternateInsightPaths(key), { es, en });
     }
-    assert.equal(seen.size, 16);
+    assert.equal(seen.size, 26);
   });
 });

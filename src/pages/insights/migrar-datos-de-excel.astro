@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿Hay que limpiar todas las planillas antes de migrar?', a: 'No todas. Conviene limpiar lo que el sistema nuevo necesita para operar, como clientes activos, productos y saldos abiertos. El historial antiguo puede quedar consultable en su formato original.' },
+  { q: '¿Cuánto tiempo conviven Excel y el sistema nuevo?', a: 'Lo justo para comprobar que el sistema da los mismos resultados en casos reales. Si la convivencia se estira sin fecha, el equipo termina cargando todo dos veces y las diferencias entre ambos se vuelven difíciles de explicar.' },
+  { q: '¿Qué pasa con las fórmulas y reglas que hoy están en la planilla?', a: 'Se relevan una por una y se convierten en reglas explícitas del sistema. Es un buen momento para preguntar si cada regla sigue teniendo sentido o si quedó de una situación que ya no existe.' },
+  { q: '¿Se puede migrar todo en un fin de semana?', a: 'A veces, cuando los datos son pocos y están ordenados. En la mayoría de los casos es más seguro migrar por partes y dejar el corte final para un momento de baja actividad, con los datos ya probados.' },
+  { q: '¿Quién del equipo tiene que participar en la migración?', a: 'Las personas que hoy mantienen las planillas. Son las que saben qué significa cada color, qué filas son de prueba y qué cliente está cargado dos veces con nombres distintos.' }
+];
+
+const title = '¿Cómo se migran los datos de Excel a un sistema nuevo sin frenar la operación?';
+const description = 'Migrar de Excel a un sistema sin frenar la operación: revisar las planillas, limpiar lo necesario, probar con datos reales y hacer un corte planificado.';
+const canonicalPath = '/insights/migrar-datos-de-excel/';
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/migrar-datos-de-excel/"
+  alternatePaths={{ es: '/insights/migrar-datos-de-excel/', en: '/en/insights/migrating-data-from-excel/' }}
+  title="Migrar datos de Excel sin frenar la operación | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={title} description={description} path={canonicalPath} datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{title}</h1>
+      <p class="lead">Se migra por etapas, con la operación funcionando en paralelo: primero se entiende qué contiene cada planilla, después se limpia solo lo que el sistema necesita, se prueba con datos reales y recién al final se hace un corte planificado. Excel deja de usarse cuando el sistema demostró que da los mismos resultados, no antes.</p>
+      <div class="meta"><span>8 min de lectura</span><span>Procesos · Datos</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>El miedo más común antes de cambiar de herramienta no es el sistema nuevo. Es el momento del cambio. Qué pasa si un lunes los pedidos no aparecen, si los saldos de clientes no coinciden o si el depósito no sabe qué despachar.</p>
+        <p>Ese miedo tiene fundamento. Una planilla que sostiene un proceso durante años acumula información que nadie documentó. Moverla sin cuidado puede dejar a la empresa a ciegas justo cuando más necesita los datos.</p>
+        <p class="strong">Migrar no es copiar y pegar. Es traducir una forma de trabajar.</p>
+        <p>La buena noticia es que no hace falta frenar nada para hacerlo bien. Hace falta orden.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Primero, entender qué hay realmente en las planillas</h2>
+        <p>Antes de mover un solo dato conviene recorrer las planillas con las personas que las usan. No alcanza con mirar las columnas. Hay que preguntar qué significa cada cosa.</p>
+        <p>Una celda en rojo puede indicar un cliente moroso, o un pedido que hay que revisar, o simplemente que alguien quiso destacarlo un día. Una columna de observaciones puede contener acuerdos de pago, direcciones de entrega alternativas y notas personales, todo mezclado.</p>
+        <p>También aparecen las pestañas viejas. La de 2022 que nadie borró, la copia que alguien hizo para probar una fórmula, la versión que se usa para cerrar el mes. Hay que decidir cuál es la fuente válida para cada dato.</p>
+        <p>Este relevamiento suele revelar más reglas de negocio de las que la empresa creía tener. Y cada una tiene que encontrar su lugar en el sistema nuevo.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Separar lo que se migra de lo que se archiva</h2>
+        <p>No todo tiene que pasar al sistema nuevo. Esa idea simplifica mucho el trabajo.</p>
+        <p>Lo que se necesita para operar desde el primer día sí: clientes activos, catálogo de productos, stock actual, pedidos abiertos, saldos pendientes de cobro. Sin eso el equipo no puede trabajar.</p>
+        <p>El historial completo es otra discusión. Los pedidos de hace cinco años pueden quedar en un archivo de solo lectura, accesibles si alguien los necesita, sin pasar por todo el proceso de limpieza. A veces conviene migrar un período reciente para tener contexto y dejar el resto archivado.</p>
+        <p class="strong">Migrar menos, pero bien, suele ser mejor que migrar todo a medias.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Limpiar donde importa</h2>
+        <p>Los datos de una planilla usada durante años nunca están perfectos. Clientes duplicados con nombres apenas distintos. Productos con el mismo código y descripciones diferentes. Fechas escritas de tres formas. Teléfonos en la columna del número fiscal.</p>
+        <p>Un sistema es menos tolerante que Excel. Si un cliente aparece dos veces, sus pedidos y su deuda se reparten entre dos registros y nadie ve el saldo real. Por eso la limpieza no es un detalle cosmético.</p>
+        <p>Parte del trabajo se puede automatizar: unificar formatos de fecha, detectar duplicados probables, marcar campos vacíos. Otra parte necesita criterio humano. Solo alguien de cobranzas sabe si "Distribuidora Sur" y "Dist. del Sur SRL" son el mismo cliente.</p>
+        <p>La limpieza se concentra en los datos que se migran. Lo que queda archivado puede quedar como está.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Convertir fórmulas en reglas explícitas</h2>
+        <p>Las planillas no solo guardan datos. Guardan lógica. Una fórmula calcula el precio con descuento según el tipo de cliente. Otra suma el stock reservado. Otra marca automáticamente los pedidos atrasados.</p>
+        <p>Cada una de esas fórmulas es una regla de negocio que el sistema tiene que respetar. Si se pierde en la migración, los números dejan de coincidir y el equipo pierde confianza en la herramienta nueva desde el primer día.</p>
+        <p>Por eso se relevan una por una, se escriben en lenguaje claro y se validan con quien las usa. A veces aparece una sorpresa: una fórmula que contempla un caso que ya no existe, o una excepción que alguien agregó a mano y nadie recuerda por qué.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Probar con datos reales antes del corte</h2>
+        <p>Ninguna prueba con datos inventados reemplaza a los datos reales. El paso más importante antes de dejar Excel es cargar una copia de la información actual en el sistema nuevo y comparar.</p>
+        <p>Los saldos de clientes, ¿coinciden con los de la planilla? El stock disponible, ¿es el mismo? Los pedidos pendientes, ¿son los mismos y están en el mismo estado? Cada diferencia tiene una explicación: un dato mal migrado, una regla que se tradujo distinto o un error que ya existía en la planilla y nadie había visto.</p>
+        <p>Esta etapa se puede repetir varias veces. Cada ronda corrige el proceso de migración, no solo los datos. Cuando la comparación ya no muestra diferencias sin explicar, el sistema está listo.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Convivencia corta y con reglas claras</h2>
+        <p>Durante un tiempo, Excel y el sistema nuevo pueden convivir. Sirve para que el equipo se familiarice y para comprobar resultados en la operación diaria.</p>
+        <p>El riesgo es que esa convivencia no termine nunca. Si el equipo carga los pedidos en los dos lugares, duplica trabajo. Si carga en uno o en otro según el día, ninguno de los dos queda completo.</p>
+        <p>Conviene definir desde el inicio cuál es la fuente válida en cada etapa. Por ejemplo, el sistema nuevo para pedidos nuevos y la planilla solo como consulta. Y fijar una fecha para dejar de actualizar la planilla.</p>
+        <p>Otra forma de reducir el riesgo es migrar por partes. Primero un proceso, como la toma de pedidos. Después cobranzas. Después stock. Cada parte se estabiliza antes de mover la siguiente.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>El corte final</h2>
+        <p>El momento del cambio definitivo se planifica como cualquier operación importante. Se elige un período de baja actividad: un fin de semana, un cierre de mes, un día sin despachos grandes.</p>
+        <p>Antes del corte, se congela la planilla para que nadie la modifique. Se hace la última carga de datos, se repite la comparación rápida de los números clave y se confirma que todo coincide. Recién entonces el equipo empieza a trabajar solo en el sistema.</p>
+        <p>También conviene tener un plan si algo sale mal. Saber quién decide, qué se revisa primero y cómo se vuelve atrás si hace falta. Tenerlo previsto suele ser suficiente para no necesitarlo.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Lo que el equipo necesita durante el cambio</h2>
+        <p>La migración técnica es solo una parte. La otra es que las personas sepan qué hacer el primer día.</p>
+        <p>Quien cargaba pedidos en una fila de Excel ahora usa un formulario. Quien buscaba un cliente con Ctrl+F ahora usa un buscador con filtros. Son cambios pequeños, pero generan dudas en las primeras semanas.</p>
+        <p>Acompañar esas semanas de cerca marca la diferencia. Responder rápido, ajustar lo que no se entiende y escuchar qué tareas quedaron más lentas que antes. Una migración bien hecha se nota en que, después de un tiempo, nadie extraña la planilla.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Tu operación depende de planillas que hay que migrar?</h2>
+      <p>Podemos revisar tus planillas contigo y armar un plan de migración que no frene el trabajo diario.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Analizar mi operación →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const canonicalPath = '/insights/si-el-proveedor-deja-de-trabajar/';
+const headline = '¿Qué pasa con mi sistema si la empresa que lo desarrolló deja de trabajar conmigo?';
+const description = 'Si tienes el código, las cuentas a tu nombre y la documentación, otro equipo puede continuar. Qué acordar desde el inicio para no depender de un proveedor.';
+const faqs = [
+  { q: '¿Cómo sé si hoy tengo acceso real al código de mi sistema?', a: 'Pide acceso con tu propio usuario al repositorio donde está el código y comprueba que puedes ver el historial de cambios. Si solo recibes archivos comprimidos cada tanto, no tienes acceso real.' },
+  { q: '¿A nombre de quién deberían estar el servidor y el dominio?', a: 'Lo más prudente es que las cuentas de infraestructura, dominio y servicios pagos estén a nombre de tu empresa, y que el proveedor trabaje con permisos que tú le otorgas.' },
+  { q: '¿Qué documentación debería entregarme el proveedor?', a: 'Como mínimo, cómo instalar y desplegar el sistema, qué servicios externos usa, dónde están los datos y cómo se hacen los respaldos. Con eso otro equipo puede orientarse sin empezar de cero.' },
+  { q: '¿Un sistema hecho con tecnologías poco comunes es un riesgo?', a: 'Puede serlo. Cuanto más estándar es la tecnología, más fácil es encontrar otro equipo que la conozca y pueda hacerse cargo.' },
+  { q: '¿De quién es el software que encargué?', a: 'En proyectos de software a medida, el producto desarrollado para tu empresa queda bajo las condiciones de propiedad acordadas desde el inicio del proyecto. Por eso conviene dejarlas por escrito antes de empezar.' },
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/si-el-proveedor-deja-de-trabajar/"
+  alternatePaths={{ es: '/insights/si-el-proveedor-deja-de-trabajar/', en: '/en/insights/if-your-vendor-stops-working-with-you/' }}
+  title="Qué pasa con tu sistema si el proveedor se va | Next Wrld"
+  description={description}
+>
+  <ArticleJsonLd slot="head" headline={headline} description={description} path={canonicalPath} datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>{headline}</h1>
+      <p class="lead">El sistema sigue funcionando y otro equipo puede continuarlo, siempre que tu empresa tenga acceso al código, las cuentas de infraestructura a su nombre, las credenciales y una documentación mínima. Si alguna de esas piezas quedó solo en manos del proveedor, el cambio se vuelve lento y caro. Lo que define el resultado se acuerda al principio, no cuando la relación termina.</p>
+      <div class="meta"><span>7 min de lectura</span><span>Software · Continuidad</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>Las relaciones con un proveedor terminan por muchos motivos. Cambian las prioridades, el equipo que conocía el proyecto se va, los tiempos de respuesta ya no acompañan o simplemente la empresa decide trabajar con otra gente. Nada de eso es raro.</p>
+        <p>Lo que preocupa es otra cosa. El sistema de pedidos, el control de stock o la agenda de turnos siguen usándose todos los días. Si mañana nadie puede tocarlos, la operación queda expuesta al primer error o al primer cambio que haga falta.</p>
+        <p class="strong">El sistema no se apaga cuando se va el proveedor. Se congela.</p>
+        <p>Mientras nada cambie, todo sigue igual. El problema aparece el día que hay que corregir algo, sumar un campo o renovar un certificado, y nadie en la empresa sabe dónde está cada cosa.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué tiene que estar en manos de tu empresa</h2>
+        <p>La continuidad depende de pocas piezas concretas. No hace falta entender de programación para verificarlas.</p>
+        <p>El código fuente, en un repositorio al que tu empresa accede con su propio usuario. No una copia enviada por correo hace seis meses, sino el lugar donde vive el código actual con su historial de cambios.</p>
+        <p>Las cuentas de infraestructura: el servidor o la nube donde corre el sistema, la base de datos, el dominio, el servicio de correo que envía avisos. Si están a nombre del proveedor, tu empresa depende de su buena voluntad para cualquier movimiento.</p>
+        <p>Las credenciales de los servicios externos que el sistema usa: pasarela de pagos, facturación electrónica, mensajería. Cada una suele tener una cuenta propia, y conviene saber cuál es y quién la controla.</p>
+        <p>Y la documentación necesaria para que otra persona pueda instalar, desplegar y entender el sistema sin adivinar.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Lo que conviene acordar antes de empezar</h2>
+        <p>Al inicio de un proyecto la relación es buena y todos quieren avanzar. Es el mejor momento para dejar por escrito cómo se va a cerrar, justamente porque nadie lo necesita todavía.</p>
+        <p>En proyectos de software a medida, el producto desarrollado para tu empresa queda bajo las condiciones de propiedad acordadas desde el inicio del proyecto. Esas condiciones deberían decir con claridad a quién pertenece el código y qué partes, si las hay, son componentes del proveedor que se usan con licencia.</p>
+        <p>También conviene acordar dónde va a estar el repositorio, a nombre de quién se abren las cuentas, qué documentación se entrega y con qué frecuencia, y cómo sería una transición si la relación termina.</p>
+        <p class="strong">Un buen proveedor no tiene problema en hablar de la salida.</p>
+        <p>Si la conversación incomoda o se esquiva, es una señal para tomar en cuenta. La continuidad del sistema protege a tu empresa, y un equipo serio lo entiende como parte del trabajo.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo se ve la dependencia en el día a día</h2>
+        <p>La dependencia rara vez se nota mientras todo funciona. Aparece en situaciones chicas.</p>
+        <p>En recepción, el sistema de turnos deja de enviar recordatorios. Nadie sabe si el problema es del sistema o del servicio de mensajes, y la única persona que puede revisarlo está en el proveedor.</p>
+        <p>En el depósito necesitan agregar una nueva ubicación de estanterías. Parece un cambio de configuración, pero en realidad está escrito dentro del código, y hay que esperar a que el proveedor tenga un hueco en su agenda.</p>
+        <p>En cobranzas vence el certificado de la facturación electrónica. El aviso llegó a un correo del proveedor y nadie en la empresa se enteró hasta que las facturas empezaron a fallar.</p>
+        <p>Ninguno de estos casos es grave si la relación es fluida. Todos se complican si el proveedor ya no responde.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Si la relación ya terminó o está por terminar</h2>
+        <p>Cuando la salida ya está en marcha, lo más útil es ordenar el traspaso antes de que el equipo saliente se desconecte por completo.</p>
+        <p>Primero, conseguir acceso a todo: repositorio, servidores, base de datos, dominio, servicios externos. Cambiar las contraseñas que corresponda y quitar los accesos que ya no deberían existir, con cuidado de no cortar algo que el sistema necesita para funcionar.</p>
+        <p>Después, un respaldo completo de la base de datos y del código, guardado en un lugar que controle tu empresa.</p>
+        <p>Por último, un período de transición, aunque sea corto, en el que el equipo anterior explique cómo se despliega una nueva versión, qué tareas automáticas corren de noche y qué partes del sistema son delicadas. Una reunión de traspaso bien preparada ahorra semanas de investigación.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Lo que hace que otro equipo pueda continuar</h2>
+        <p>Un equipo nuevo puede hacerse cargo de un sistema que no construyó. Lo que cambia es cuánto le cuesta entenderlo.</p>
+        <p>Ayuda mucho que el sistema use tecnologías estándar, conocidas por muchos equipos. Un lenguaje y una base de datos habituales permiten encontrar quién lo mantenga. Una herramienta poco común o un desarrollo muy cerrado reducen las opciones.</p>
+        <p>También ayuda que el código tenga un orden razonable y que existan pruebas automáticas. Las pruebas le permiten al equipo nuevo cambiar algo y saber si rompió otra cosa sin tener que revisar todo a mano.</p>
+        <p>Lo primero que suele hacer un equipo que hereda un sistema es una revisión: leer el código, levantar el sistema en un entorno de prueba y listar los riesgos. Con esa información se puede decidir si conviene mantenerlo, mejorarlo por partes o, en casos puntuales, reemplazarlo.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Una revisión que puedes hacer hoy</h2>
+        <p>No hace falta esperar a que algo falle para saber dónde está parada tu empresa. Estas preguntas se responden en una conversación con el proveedor actual:</p>
+        <ul class="checklist">
+          <li>¿Tenemos acceso con usuario propio al repositorio del código?</li>
+          <li>¿El servidor, la base de datos y el dominio están a nombre de la empresa?</li>
+          <li>¿Sabemos qué servicios externos usa el sistema y quién administra cada cuenta?</li>
+          <li>¿Existe documentación para instalar y desplegar una nueva versión?</li>
+          <li>¿Hay respaldos de la base de datos y sabemos dónde están?</li>
+          <li>¿Las condiciones de propiedad del código están por escrito?</li>
+        </ul>
+        <p>Si alguna respuesta es «no sé», no significa que haya un problema. Significa que hay algo para aclarar mientras la relación está activa y aclararlo es fácil.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Continuidad no es desconfianza</h2>
+        <p>Pedir acceso al código o tener las cuentas a nombre propio a veces se siente como desconfiar del proveedor. No lo es. Es la misma lógica que tener copia de las llaves del local o los datos de acceso al banco.</p>
+        <p>Una empresa que controla estas piezas puede elegir con libertad con quién trabajar. Y un proveedor que trabaja así compite por la calidad de su trabajo, no porque cambiarlo sea difícil.</p>
+        <p class="strong">El sistema es parte de la operación. Su continuidad también.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿Tienes un sistema que depende de un solo proveedor?</h2>
+      <p>Podemos revisar con tu equipo qué está en manos de la empresa, qué falta y cómo ordenar el traspaso si hace falta.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Analizar mi operación →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>

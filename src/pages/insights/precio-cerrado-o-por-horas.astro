@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleJsonLd from '../../components/insights/ArticleJsonLd.astro';
+import InsightFaq from '../../components/insights/InsightFaq.astro';
+
+const faqs = [
+  { q: '¿El precio cerrado es más barato que trabajar por horas?', a: 'No necesariamente. Un precio cerrado suele incluir un margen para cubrir lo que todavía no se sabe. Por horas pagas lo que se trabaja, pero el total no queda fijo de antemano.' },
+  { q: '¿Qué pasa si quiero cambiar algo en un proyecto de precio cerrado?', a: 'El cambio se evalúa contra el alcance acordado. Si suma trabajo, normalmente se presupuesta aparte o reemplaza otra funcionalidad de esfuerzo parecido.' },
+  { q: '¿Cómo controlo el costo si el proyecto es por horas?', a: 'Con entregas cortas, un reporte de horas por tarea y un tope acordado por período. Así revisas el avance y ajustas prioridades antes de que el gasto se acumule.' },
+  { q: '¿Se puede empezar por horas y después pasar a precio cerrado?', a: 'Sí. Es habitual hacer primero una etapa de Discovery para definir el alcance y, con esa base, presupuestar la construcción con un precio más preciso.' },
+  { q: '¿Cómo define Next Wrld el precio de un proyecto?', a: 'Según alcance, complejidad, integraciones y nivel de incertidumbre. Cuando el proyecto requiere una definición más profunda, podemos realizar una etapa de Discovery antes de presupuestar la construcción completa.' }
+];
+---
+
+<BaseLayout
+  locale="es"
+  routeKey="insights"
+  canonicalPath="/insights/precio-cerrado-o-por-horas/"
+  alternatePaths={{ es: '/insights/precio-cerrado-o-por-horas/', en: '/en/insights/fixed-price-or-hourly/' }}
+  title="Precio cerrado o por horas en software | Next Wrld"
+  description="Precio cerrado o por horas: cuándo conviene cada modelo de contrato en un proyecto de software, qué riesgo asume cada parte y cómo combinarlos."
+>
+  <ArticleJsonLd slot="head" headline="¿Precio cerrado o por horas: qué modelo de contrato conviene para un proyecto de software?" description="Precio cerrado o por horas: cuándo conviene cada modelo de contrato en un proyecto de software, qué riesgo asume cada parte y cómo combinarlos." path="/insights/precio-cerrado-o-por-horas/" datePublished="2026-12-03" locale="es" />
+
+  <section class="hero" data-od-id="hero">
+    <div class="wrap-narrow" data-reveal>
+      <h1>¿Precio cerrado o por horas: qué modelo de contrato conviene para un proyecto de software?</h1>
+      <p class="lead">Depende de cuánto se sabe del proyecto al momento de firmar. El precio cerrado funciona cuando el alcance está definido y es estable; el trabajo por horas conviene cuando hay incertidumbre real o el sistema va a evolucionar de forma continua. Muchos proyectos combinan los dos: primero una etapa para definir, después una construcción con alcance acordado.</p>
+      <div class="meta"><span>7 min de lectura</span><span>Software · Contratación</span></div>
+      <a class="back" href="/insights/">← Volver a Insights</a>
+    </div>
+  </section>
+
+  <article class="article" data-od-id="articulo">
+    <div class="wrap-narrow">
+      <div data-reveal>
+        <p>La pregunta suele aparecer cuando llega el primer presupuesto. Una empresa propone un monto fijo. Otra habla de una tarifa por hora y una estimación. Parece una diferencia de formato, pero en realidad cada modelo reparte el riesgo de manera distinta.</p>
+        <p>Ningún modelo es mejor en abstracto. Cada uno funciona bien en ciertas condiciones y mal en otras. Lo útil es entender qué condiciones tiene tu proyecto antes de elegir.</p>
+        <p class="strong">El modelo de contrato no cambia cuánto trabajo hay. Cambia quién absorbe lo que no se sabía.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué significa cada modelo en la práctica</h2>
+        <p>En un proyecto de precio cerrado se acuerda un alcance y un monto total. La empresa que desarrolla se compromete a entregar ese alcance por ese precio. Si el trabajo lleva más de lo previsto, en principio lo asume ella.</p>
+        <p>En un proyecto por horas, o por tiempo y materiales, se paga el tiempo efectivamente trabajado. Suele haber una estimación inicial, pero el total depende de lo que pase durante el proyecto. Si algo resulta más simple, se paga menos. Si resulta más complejo, se paga más.</p>
+        <p>Existe una tercera variante bastante común: un equipo dedicado por período, con un costo mensual. Se parece al trabajo por horas en cuanto a flexibilidad, pero con un compromiso de capacidad más estable.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cuándo funciona bien el precio cerrado</h2>
+        <p>El precio cerrado tiene sentido cuando se puede describir con bastante precisión qué se va a construir. Las pantallas principales, las reglas del proceso, las integraciones con otras herramientas y los datos que hay que migrar están identificados.</p>
+        <p>Un ejemplo: una empresa ya trabaja con un proceso de aprobación de compras bien definido, lo tiene documentado y necesita llevarlo a un sistema con tres roles y un flujo de estados conocido. Hay poco margen para sorpresas. Un presupuesto cerrado ahí da previsibilidad a las dos partes.</p>
+        <p>También ayuda cuando la empresa necesita un número fijo para aprobar internamente el proyecto. Dirección o un socio quieren saber cuánto se compromete antes de decir que sí, y un monto cerrado facilita esa conversación.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Lo que el precio cerrado no elimina</h2>
+        <p>Un precio fijo da tranquilidad, pero no hace desaparecer la incertidumbre. La traslada. Quien presupuesta un monto cerrado sobre un alcance poco claro tiene que protegerse de alguna forma.</p>
+        <p>Lo habitual es sumar un margen para cubrir imprevistos. Si los imprevistos no aparecen, ese margen igual se paga. Otra forma de protegerse es definir el alcance de manera muy estricta, de modo que cualquier ajuste posterior se trate como un cambio.</p>
+        <p>Ahí aparece la fricción típica. A mitad del proyecto el equipo descubre que una regla de negocio funciona distinto de lo que se había contado, o que un informe necesita un filtro más. Cada ajuste abre una conversación sobre si estaba incluido o no.</p>
+        <p class="strong">El precio cerrado funciona bien cuando el alcance es estable. Con un alcance que se mueve, se vuelve una negociación permanente.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cuándo conviene trabajar por horas</h2>
+        <p>El trabajo por horas encaja mejor cuando todavía hay preguntas abiertas que solo se responden construyendo. Una integración con un sistema antiguo sin documentación. Un proceso que el propio equipo está redefiniendo. Un producto que se va a probar con usuarios y ajustar según lo que aparezca.</p>
+        <p>También es el modelo natural para la evolución continua de un sistema que ya está en uso. Después del lanzamiento las prioridades cambian cada pocas semanas, y fijar un alcance cerrado para cada mejora pequeña genera más trámite que valor.</p>
+        <p>La ventaja es la flexibilidad. Puedes cambiar el orden de las tareas, descartar algo que dejó de ser importante o profundizar en lo que resultó más útil, sin renegociar un contrato cada vez.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Cómo se controla un proyecto por horas</h2>
+        <p>La preocupación lógica con este modelo es perder el control del gasto. Es una preocupación válida, y se resuelve con forma de trabajo, no con confianza ciega.</p>
+        <p>Lo que más ayuda es trabajar en entregas cortas. Cada pocas semanas hay algo funcionando que puedes revisar, y con eso decides qué sigue. Si algo no avanza como esperabas, lo ves pronto y no al final.</p>
+        <p>También conviene acordar un tope de horas por período, recibir un detalle de en qué se usó el tiempo y tener una estimación actualizada del trabajo pendiente. Con esa información, la decisión de seguir, ajustar o frenar queda en tus manos.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>La incertidumbre decide más que la preferencia</h2>
+        <p>Muchas empresas prefieren el precio cerrado por costumbre o porque da una sensación de seguridad. Otras prefieren horas porque ya tuvieron malas experiencias con cambios cobrados aparte. Las dos posturas son comprensibles, pero conviene decidir mirando el proyecto.</p>
+        <p>Una forma práctica de hacerlo es preguntarse qué parte del proyecto podrías describir hoy por escrito con detalle. Si la respuesta es casi todo, el precio cerrado es razonable. Si la respuesta es una parte, y el resto depende de decisiones que todavía no tomaste, forzar un monto fijo va a generar un número inflado o un alcance demasiado rígido.</p>
+        <p>No es raro que un mismo proyecto tenga partes de los dos tipos. El módulo de facturación puede estar clarísimo mientras el tablero de seguimiento todavía es una idea. Nada impide tratarlos de manera distinta.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Combinar modelos: definir primero, construir después</h2>
+        <p>Cuando la incertidumbre es alta al principio, una salida habitual es separar el proyecto en dos etapas. Primero una etapa de Discovery, acotada en tiempo, para relevar el proceso, definir el alcance, identificar integraciones y detectar riesgos. Después, con esa información, presupuestar la construcción.</p>
+        <p>Esa segunda etapa puede tener un precio mucho más ajustado, porque buena parte de lo que antes era incertidumbre ya está resuelto. Y si en el Discovery se descubre que el problema se resuelve con algo más simple, también es una buena noticia.</p>
+        <p>En Next Wrld el precio se define según alcance, complejidad, integraciones y nivel de incertidumbre. Cuando el proyecto requiere una definición más profunda, podemos realizar una etapa de Discovery antes de presupuestar la construcción completa.</p>
+      </div>
+
+      <div data-reveal>
+        <h2>Qué conviene dejar por escrito en cualquier modelo</h2>
+        <p>Sea cual sea el modelo, hay acuerdos que evitan la mayoría de los malentendidos. Antes de firmar, revisa que estén claros:</p>
+        <ul class="checklist">
+          <li>Qué incluye el trabajo y qué queda expresamente afuera.</li>
+          <li>Cómo se pide, se evalúa y se aprueba un cambio.</li>
+          <li>Cada cuánto hay entregas que puedes revisar funcionando.</li>
+          <li>Qué información recibes sobre avance, horas o pendientes.</li>
+          <li>A nombre de quién queda el código y los accesos al terminar.</li>
+          <li>Qué pasa después del lanzamiento: soporte, correcciones y mejoras.</li>
+        </ul>
+        <p>Un contrato claro no depende del modelo elegido. Depende de que las dos partes sepan qué esperar en cada momento.</p>
+      </div>
+    </div>
+  </article>
+
+  <InsightFaq faqs={faqs} locale="es" />
+
+  <section class="cta" data-od-id="cta-articulo">
+    <div class="wrap-narrow" data-reveal>
+      <h2>¿No sabes qué modelo encaja con tu proyecto?</h2>
+      <p>Podemos revisar juntos cuánto está definido hoy y qué conviene resolver antes de presupuestar la construcción.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="cta-primary">Conversar sobre mi proyecto →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 84px 0 40px; }
+  h1 { margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .article { padding: 24px 0 72px; }
+  .article p { margin: 18px 0; font-size: 17px; line-height: 1.75; color: var(--fg); max-width: 68ch; }
+  .article h2 { font-size: clamp(26px, 3vw, 36px); margin: 56px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .article .strong { font-family: var(--disp); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 32px 0; }
+  .checklist { margin: 24px 0; list-style: none; border-top: 1px solid var(--border); }
+  .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
+  .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }
+  @media (max-width: 720px) {
+    .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 64px 0 32px; }
+    .article p { font-size: 16px; }
+    .cta { padding: 64px 0; margin-bottom: 64px; }
+  }
+</style>
