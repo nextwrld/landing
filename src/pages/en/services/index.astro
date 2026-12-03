@@ -12,7 +12,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
 >
   <section class="hero" data-od-id="hero">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Services</p>
       <h1>Technology that simplifies how your company works.</h1>
       <p class="lead">Sometimes you need to improve a process. Other times, connect the tools you already use. And other times, build a complete system. We design the solution around the problem.</p>
       <p class="lead" style="margin-top:12px">Our job is to understand what is creating friction and choose the path that makes the most sense.</p>
@@ -25,7 +24,7 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   <section data-od-id="servicios">
     <div class="wrap">
       <div class="svc" id="software-a-medida" data-reveal>
-        <p class="eyebrow">01 / Custom software</p>
+        <p class="eyebrow">Custom software</p>
         <h2>When existing tools no longer fit the way you work.</h2>
         <p class="body">We build software for companies when processes do not fit well into generic solutions or need business-specific rules, flows and information.</p>
         <p class="body">It can be an internal platform, a client portal, a backoffice or a complete digital product.</p>
@@ -34,7 +33,7 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
         <a class="svc-cta" href="/en/#diagnostico">Evaluate a custom solution →</a>
       </div>
       <div class="svc" id="sistemas-de-gestion" data-reveal>
-        <p class="eyebrow">02 / Management systems</p>
+        <p class="eyebrow">Management systems</p>
         <h2>When information is scattered and running the business starts costing too much.</h2>
         <p class="body">We centralize processes, data and tasks so your team can work from a clearer place.</p>
         <p class="body">Clients, payments, inventory, requests, documents, reports or any other important part of the business can live in the same management system.</p>
@@ -43,7 +42,7 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
         <a class="svc-cta" href="/en/#diagnostico">Explore management systems →</a>
       </div>
       <div class="svc" id="automatizacion-e-integraciones" data-reveal>
-        <p class="eyebrow">03 / Automation and integrations</p>
+        <p class="eyebrow">Automation and integrations</p>
         <h2>When your team is doing tasks that could happen on their own.</h2>
         <p class="body">We connect the tools you already use and automate the repetitive tasks that today require manual work.</p>
         <p class="body">Moving information, validating data, generating documents, sending notifications or syncing systems can happen without manual intervention.</p>
@@ -55,7 +54,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   </section>
   <section class="band-blue" data-od-id="ia" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">AI when it makes sense</p>
       <h2>We use artificial intelligence only for concrete tasks.</h2>
       <p class="lead">We use AI only when it can improve a concrete task: analyzing information, classifying data, finding answers, assisting your team or automating decisions under clear rules.</p>
       <div class="ai-strip">If the simple option solves it better, we use the simple option.</div>
@@ -64,7 +62,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   <section data-od-id="por-donde-empezar">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">Where to start</p>
         <h2>We start from your problem.</h2>
         <p class="lead">You can arrive with a problem, a process that takes too long or a way of working that no longer works as well as it used to.</p>
         <p class="lead" style="margin-top:12px">We help you understand what is worth doing.</p>
@@ -79,7 +76,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   </section>
   <section class="band" data-od-id="como-decidimos">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">How we decide</p>
       <h2>First the problem, then the technology.</h2>
       <p class="lead">Before recommending a solution we understand how you work today and what is generating unnecessary work.</p>
       <a class="link-arrow" href="/en/how-we-work/">See how we work →</a>
@@ -87,7 +83,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   </section>
   <section class="final" data-od-id="cta-final">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Operational diagnostic</p>
       <h2>Let’s start with what is giving you extra work.</h2>
       <p>Tell us which process is generating work, delays or dependency. We analyze it with you and define which solution makes sense.</p>
       <div class="cta-row"><a class="btn btn-w" href={calendarUrl} target="_blank" rel="noopener" data-od-id="final-primary">Analyze my case</a><a class="btn btn-g" href={whatsappUrl('en', 'full')} target="_blank" rel="noopener">Chat on WhatsApp</a></div>
@@ -97,8 +92,9 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
 </BaseLayout>
 
 <style>
-  h1 { margin: 22px 0 20px; }
-  h2 { margin: 18px 0; }
+  h1 { margin: 0 0 20px; }
+  h2 { margin: 0 0 18px; }
+  .eyebrow + h2 { margin-top: 18px; }
   section { padding: 96px 0; scroll-margin-top: 80px; }
   .hero { padding: 84px 0 88px; }
   .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }

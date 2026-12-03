@@ -11,7 +11,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 >
   <section class="hero" data-od-id="hero">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Casos</p>
       <h1>Entendemos antes de construir, sea cual sea el problema.</h1>
       <p class="lead">Productos, plataformas y automatizaciones creadas alrededor de necesidades reales.</p>
       <p class="lead" style="margin-top:12px">En cada caso mostramos qué estaba pasando, qué había que resolver y cómo convertimos ese contexto en una solución concreta.</p>
@@ -24,7 +23,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </section>
   <section class="band" data-od-id="introduccion">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Trabajo real</p>
       <h2>Cada problema pide otro tipo de solución.</h2>
       <p class="lead">Algunas empresas necesitan centralizar información. Otras modernizar un sistema existente. Otras conectar herramientas o construir un producto desde cero.</p>
       <p class="lead" style="margin-top:12px">Cuando tenemos datos verificables, los mostramos. Cuando no, explicamos con claridad el problema, las decisiones y lo que construimos.</p>
@@ -121,7 +119,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <section class="band" data-od-id="comparacion">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">Mismo principio, distintos resultados</p>
         <h2>La solución cambia según el problema.</h2>
       </div>
       <div class="cmp" data-reveal>
@@ -136,7 +133,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <section class="band" data-od-id="detras">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">Detrás de cada caso</p>
         <h2>El método se mantiene aunque cambie el resultado.</h2>
         <p class="lead">Cada proyecto tiene otro contexto, pero pensamos con la misma estructura.</p>
       </div>
@@ -146,7 +142,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </section>
   <section class="final" data-od-id="cta-final">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Tu caso no tiene que parecerse a estos</p>
       <h2>Podemos empezar por entender qué está pasando en tu empresa.</h2>
       <p style="margin-top:12px">Cuéntanos qué proceso se está volviendo difícil de gestionar y definamos juntos el camino.</p>
       <div class="cta-row"><a class="btn btn-w" href="https://calendar.app.google/JQnkVUqK3FF5VSRU6" target="_blank" rel="noopener" data-od-id="final-primary">Analizar mi caso</a><a class="btn btn-g" href="https://wa.me/5491173678601?text=Hola%2C%20llegu%C3%A9%20desde%20Next%20Wrld.%20Quiero%20conversar%20sobre%20un%20proceso%20de%20mi%20empresa%20que%20estamos%20buscando%20mejorar." target="_blank" rel="noopener">Hablar por WhatsApp</a></div>
@@ -156,8 +151,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  h1 { margin: 22px 0 20px; }
-  h2 { margin: 18px 0; }
+  h1 { margin: 0 0 20px; }
+  h2 { margin: 0 0 18px; }
   section { padding: 96px 0; scroll-margin-top: 80px; }
   .hero { padding: 84px 0 88px; }
   .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
@@ -212,8 +207,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .cmp-close { margin-top: 28px; font-family: var(--serif); font-size: 22px; text-align: center; max-width: 40ch; margin-left: auto; margin-right: auto; }
   .link-arrow { display: inline-block; margin-top: 24px; font-weight: 600; font-size: 16px; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
   .final { background: var(--navy); color: #fff; text-align: center; padding: 130px 0; border-top: 4px solid #5e85e3; }
-  .final .eyebrow { color: rgba(255, 255, 255, 0.78); justify-content: center; }
-  .final .eyebrow::before { background: #fff; }
   .final h2 { font-size: clamp(34px, 4.4vw, 60px); max-width: 20ch; margin: 0 auto 18px; }
   .final p { color: rgba(255, 255, 255, 0.85); max-width: 52ch; margin: 0 auto; }
   .final .cta-row { justify-content: center; }

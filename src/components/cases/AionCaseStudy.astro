@@ -8,7 +8,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 ---
 
 <section class="hero" data-od-id="hero">
-  <div class="ambient one" aria-hidden="true"></div><div class="ambient two" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
   <div class="wrap hero-copy" data-reveal>
     <p class="eyebrow">{es ? 'Caso destacado · Producto propio' : 'Featured case · Next Wrld product'}</p>
     <span class="product-mark">AION / WELLNESS</span>
@@ -26,7 +26,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="fragmentation" data-od-id="fragmentation">
   <div class="wrap split">
     <div data-reveal>
-      <p class="eyebrow">01 · {es ? 'Fragmentación operativa' : 'Operational fragmentation'}</p>
       <h2>{es ? 'Todo ocurre en el mismo día. La información suele vivir en lugares distintos.' : 'Everything happens in the same day. The information often lives in different places.'}</h2>
     </div>
     <div class="story-copy" data-reveal>
@@ -46,7 +45,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
   <div class="wrap">
     <div class="split">
       <div data-reveal>
-        <p class="eyebrow">02 · {es ? 'Oportunidad de producto' : 'Product opportunity'}</p>
         <h2>{es ? 'Convertir tareas relacionadas en una operación coherente.' : 'Turn related tasks into a coherent operation.'}</h2>
       </div>
       <p class="lead opportunity-copy" data-reveal>{es ? 'AION organiza el trabajo alrededor de las decisiones que el equipo toma todos los días. Cuatro principios guiaron el producto desde el modelo de dominio hasta la interfaz.' : 'AION organizes work around the decisions teams make every day. Four principles guided the product from domain model to interface.'}</p>
@@ -67,7 +65,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="model" data-od-id="model">
   <div class="wrap">
-    <div class="chapter" data-reveal><p class="eyebrow">03 · {es ? 'Entender y modelar' : 'Understand and model'}</p><h2>{es ? 'Primero definimos cómo se relacionan las decisiones de la operación.' : 'We first defined how operational decisions relate to one another.'}</h2><p class="lead">{es ? 'Diseñamos el recorrido completo: identificar al socio, interpretar su plan, registrar una renovación mediante un pago, decidir un acceso y conservar el movimiento para el cierre diario.' : 'We designed the complete journey: identify the member, interpret the plan, record a renewal through payment, make an access decision and retain the movement for daily close.'}</p></div>
+    <div class="chapter" data-reveal><h2>{es ? 'Primero definimos cómo se relacionan las decisiones de la operación.' : 'We first defined how operational decisions relate to one another.'}</h2><p class="lead">{es ? 'Diseñamos el recorrido completo: identificar al socio, interpretar su plan, registrar una renovación mediante un pago, decidir un acceso y conservar el movimiento para el cierre diario.' : 'We designed the complete journey: identify the member, interpret the plan, record a renewal through payment, make an access decision and retain the movement for daily close.'}</p></div>
     <div class="domain-map" data-reveal>
       <div class="domain primary"><span>{es ? 'SOCIO' : 'MEMBER'}</span><b>{es ? 'Una identidad operativa' : 'One operational identity'}</b></div>
       <svg viewBox="0 0 110 56" aria-hidden="true"><path d="M2 28h95m-12-10 12 10-12 10"/></svg>
@@ -82,7 +80,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="build" id="recorrido" data-od-id="build">
   <div class="wrap">
     <div class="split align-end">
-      <div data-reveal><p class="eyebrow">04 · {es ? 'Recorrido de producto' : 'Product walkthrough'}</p><h2>{es ? 'El producto acompaña el trabajo desde recepción.' : 'The product follows the work from the front desk.'}</h2></div>
+      <div data-reveal><h2>{es ? 'El producto acompaña el trabajo desde recepción.' : 'The product follows the work from the front desk.'}</h2></div>
       <p class="lead" data-reveal>{es ? 'La lista de socios concentra búsqueda y estado. Desde la misma operación, el equipo puede asignar o renovar una membresía al registrar un pago, incluso cuando combina medios o monedas configuradas.' : 'The member list brings search and status together. From the same operation, the team can assign or renew a membership by recording a payment, including split methods or configured currencies.'}</p>
     </div>
     <div class="product-stage" data-reveal><AionProductUI locale={locale} view="member" /></div>
@@ -96,7 +94,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="connected" data-od-id="connected">
   <div class="wrap">
-    <div class="chapter light" data-reveal><p class="eyebrow">05 · {es ? 'Experiencia conectada' : 'Connected experience'}</p><h2>{es ? 'Cada movimiento alimenta una lectura común de la operación.' : 'Every movement contributes to a shared view of the operation.'}</h2><p class="lead">{es ? 'El acceso registra check-ins según la membresía y la política configurada. Los cobros llegan al resumen y al cierre diario. El panel reúne ingresos del día, actividad, socios activos, altas y vencimientos para consultar el estado actual sin reconstruirlo a mano.' : 'Access records check-ins according to membership status and configured policy. Payments flow into the overview and daily cash close. The dashboard brings together today’s revenue, activity, active members, signups and expirations without rebuilding the picture by hand.'}</p></div>
+    <div class="chapter light" data-reveal><h2>{es ? 'Cada movimiento alimenta una lectura común de la operación.' : 'Every movement contributes to a shared view of the operation.'}</h2><p class="lead">{es ? 'El acceso registra check-ins según la membresía y la política configurada. Los cobros llegan al resumen y al cierre diario. El panel reúne ingresos del día, actividad, socios activos, altas y vencimientos para consultar el estado actual sin reconstruirlo a mano.' : 'Access records check-ins according to membership status and configured policy. Payments flow into the overview and daily cash close. The dashboard brings together today’s revenue, activity, active members, signups and expirations without rebuilding the picture by hand.'}</p></div>
     <div class="connected-product" data-reveal><AionProductUI locale={locale} view="cash" /></div>
     <div class="experience-notes" data-reveal>
       <div><span>{es ? 'RECEPCIÓN' : 'RECEPTION'}</span><p>{es ? 'La búsqueda concentra la información necesaria para responder sin recorrer registros paralelos.' : 'Search brings together the information needed to respond without checking parallel records.'}</p></div>
@@ -113,7 +111,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="organizations" data-od-id="multi-organization">
   <div class="wrap">
     <div class="chapter" data-reveal>
-      <p class="eyebrow">06 · {es ? 'Producto multi-organización' : 'Multi-organization product'}</p>
       <h2>{es ? 'AION comparte una base de producto y mantiene aislado el contexto operativo de cada organización.' : 'AION shares one product foundation while keeping each organization’s operating context isolated.'}</h2>
       <p class="lead">{es ? 'AION funciona como SaaS multi-tenant. Miembros, usuarios, configuración y movimientos operativos pertenecen al contexto de la organización que los gestiona.' : 'AION runs as a multi-tenant SaaS. Members, users, settings and operational movements belong to the organization that manages them.'}</p>
     </div>
@@ -137,7 +134,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="system-thinking" data-od-id="system-thinking">
   <div class="wrap split">
     <div data-reveal>
-      <p class="eyebrow">07 · {es ? 'Pensamiento de sistema' : 'System thinking'}</p>
       <h2>{es ? 'La interfaz es la capa visible de decisiones conectadas.' : 'The interface is the visible layer of connected decisions.'}</h2>
       <p class="lead">{es ? 'Diseñamos experiencia, flujos, reglas y datos como partes del mismo producto para que una acción en recepción conserve sentido hasta el resumen y el cierre diario.' : 'We designed experience, workflows, rules and data as parts of the same product, so an action at reception retains its meaning through the overview and daily close.'}</p>
     </div>
@@ -152,7 +148,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="foundation" data-od-id="foundation">
   <div class="wrap split">
-    <div data-reveal><p class="eyebrow">08 · {es ? 'Tecnología por responsabilidad' : 'Technology by responsibility'}</p><h2>{es ? 'Cada decisión técnica sostiene una parte concreta del producto.' : 'Each technical decision supports a concrete product responsibility.'}</h2><p class="lead">{es ? 'La arquitectura combina una SPA con un backend de monolito modular. Ese límite mantiene el dominio cohesionado y permite evolucionar módulos sin distribuir complejidad antes de tiempo.' : 'The architecture combines an SPA with a modular-monolith backend. That boundary keeps the domain cohesive and allows modules to evolve without distributing complexity too early.'}</p></div>
+    <div data-reveal><h2>{es ? 'Cada decisión técnica sostiene una parte concreta del producto.' : 'Each technical decision supports a concrete product responsibility.'}</h2><p class="lead">{es ? 'La arquitectura combina una SPA con un backend de monolito modular. Ese límite mantiene el dominio cohesionado y permite evolucionar módulos sin distribuir complejidad antes de tiempo.' : 'The architecture combines an SPA with a modular-monolith backend. That boundary keeps the domain cohesive and allows modules to evolve without distributing complexity too early.'}</p></div>
     <div class="architecture" data-reveal>
       <div><span>{es ? 'INTERACCIÓN Y ESTADO' : 'INTERACTION AND STATE'}</span><b>Vue 3 · TypeScript · Pinia · Vue Query · PrimeVue · Chart.js</b><p>{es ? 'Flujos operativos, estado de interfaz y visualización.' : 'Operational workflows, interface state and visualization.'}</p></div>
       <div><span>{es ? 'API, VALIDACIÓN Y ACCESO' : 'API, VALIDATION AND ACCESS'}</span><b>Python 3.12 · FastAPI · Pydantic · JWT/RBAC</b><p>{es ? 'Contratos, validación y permisos según rol.' : 'Contracts, validation and role-based permissions.'}</p></div>
@@ -169,7 +165,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="method" data-od-id="methodology">
   <div class="wrap">
     <div class="split">
-      <div data-reveal><p class="eyebrow">09 · {es ? 'Participación de punta a punta' : 'End-to-end involvement'}</p><h2>{es ? 'Next Wrld acompaña el producto desde la pregunta operativa hasta su evolución.' : 'Next Wrld stays with the product from the operational question through its evolution.'}</h2></div>
+      <div data-reveal><h2>{es ? 'Next Wrld acompaña el producto desde la pregunta operativa hasta su evolución.' : 'Next Wrld stays with the product from the operational question through its evolution.'}</h2></div>
       <p class="lead method-copy" data-reveal>{es ? 'En AION participamos en estrategia, definición de producto, experiencia, arquitectura, frontend, backend, datos e infraestructura. Las decisiones se conectan a lo largo de un mismo proceso.' : 'In AION, we work across strategy, product definition, experience, architecture, frontend, backend, data and infrastructure. The decisions stay connected throughout one process.'}</p>
     </div>
     <ol class="method-line" data-reveal>
@@ -185,7 +181,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="result" data-od-id="result">
   <div class="wrap">
     <div class="result-grid">
-      <div data-reveal><p class="eyebrow">10 · {es ? 'Resultado concreto' : 'Concrete result'}</p><h2>{es ? 'Una operación diaria con contexto compartido.' : 'A daily operation with shared context.'}</h2></div>
+      <div data-reveal><h2>{es ? 'Una operación diaria con contexto compartido.' : 'A daily operation with shared context.'}</h2></div>
       <div class="result-copy" data-reveal><p>{es ? 'El equipo puede encontrar socios, gestionar planes y membresías, registrar cobros, resolver accesos, consultar check-ins y revisar el cierre diario dentro del mismo producto.' : 'Teams can find members, manage plans and memberships, record payments, resolve access, review check-ins and complete daily cash review within the same product.'}</p><p>{es ? 'El panel organiza el estado actual mediante ingresos del día, actividad, socios activos, altas, vencimientos, series de siete días y desglose de pagos.' : 'The dashboard organizes the current state through today’s revenue, activity, active members, signups, expirations, seven-day series and payment breakdowns.'}</p></div>
     </div>
     <blockquote data-reveal>{es ? 'AION conecta la forma de operar con la forma de construir. Esa continuidad define el trabajo de Next Wrld: estrategia, producto, experiencia, ingeniería y cloud bajo una responsabilidad compartida.' : 'AION connects how the business operates with how the product is built. That continuity defines Next Wrld’s work: strategy, product, experience, engineering and cloud under one shared responsibility.'}</blockquote>
@@ -194,7 +190,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="final" data-od-id="cta-final">
   <div class="wrap" data-reveal>
-    <p class="eyebrow">{es ? 'Diagnóstico operativo' : 'Operational diagnostic'}</p>
     <h2>{es ? 'Convirtamos una parte crítica de tu operación en un sistema.' : 'Turn a critical part of your operation into a system.'}</h2>
     <p>{es ? 'Revisemos un proceso concreto y definamos dónde conviene simplificar, conectar o construir.' : 'Let’s review one concrete process and decide where it makes sense to simplify, connect or build.'}</p>
     <div class="hero-actions"><a class="btn btn-light" href={calendarUrl} target="_blank" rel="noopener">{es ? 'Analizar mi operación' : 'Analyze my operation'}</a><a class="btn btn-outline" href={es ? '/como-trabajamos/' : '/en/how-we-work/'}>{es ? 'Explorar cómo trabajamos' : 'Explore how we work'}</a></div>
@@ -204,11 +199,11 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <style>
   h1 { max-width: 18ch; margin: 28px 0 22px; }
-  h2 { max-width: 21ch; margin: 18px 0; }
+  h2 { max-width: 21ch; margin: 0 0 18px; }
   section { padding: 124px 0; scroll-margin-top: 78px; }
   .hero { position: relative; overflow: hidden; padding: 100px 0 0; background: #102654; color: #fff; }
   .ambient { position: absolute; border-radius: 50%; filter: blur(1px); pointer-events: none; }
-  .ambient.one { width: 560px; height: 560px; top: -320px; right: -100px; background: radial-gradient(circle, rgba(39,88,217,.34), transparent 68%); }
+  
   .ambient.two { width: 420px; height: 420px; left: -240px; bottom: 90px; border: 1px solid rgba(157,188,251,.13); }
   .hero-copy { position: relative; z-index: 1; }
   .hero-copy .eyebrow, .connected .eyebrow, .final .eyebrow { color: #9dbcfb; }.hero-copy .eyebrow::before, .connected .eyebrow::before, .final .eyebrow::before { background: #9dbcfb; }
@@ -245,7 +240,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
   .evolution { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; margin-top: 96px; padding-top: 46px; border-top: 1px solid var(--fg); }.evolution h3 { max-width: 20ch; margin-top: 16px; font: 600 clamp(26px,3vw,38px)/1.15 var(--disp); }.evolution small { color: var(--accent); font: 10px var(--mono); letter-spacing: .13em; }.evolution ul { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; list-style: none; }.evolution li { padding: 9px 13px; border: 1px dashed #b9c7e3; border-radius: 999px; background: #fff; color: var(--ink-soft); font-size: 12px; }
   .method { background: var(--bg); }.method-line { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 70px; list-style: none; border-top: 3px solid var(--border); }.method-line li { position: relative; padding: 28px 24px 0 0; }.method-line li::before { content: ''; position: absolute; top: -9px; left: 0; width: 14px; height: 14px; border: 2px solid var(--bg); border-radius: 50%; background: var(--accent); }.method-line span,.method-line b { display: block; }.method-line span { color: var(--accent); font: 10px var(--mono); }.method-line b { margin-top: 13px; font: 600 20px var(--disp); }.method-line p { max-width: 20ch; margin-top: 7px; color: var(--muted); font-size: 12px; }
   .result { background: var(--surface-blue); }.result-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; }.result-copy { padding-top: 52px; }.result-copy p { max-width: 58ch; color: var(--ink-soft); font-size: 16px; }.result-copy p + p { margin-top: 18px; }.result blockquote { max-width: 35ch; margin: 90px 0 0 auto; padding-left: 30px; border-left: 3px solid var(--accent); color: var(--navy); font: italic clamp(25px,3vw,40px)/1.25 var(--serif); }
-  .final { padding: 140px 0; background: #0b1220; border-top: 4px solid #5e85e3; color: #fff; text-align: center; }.final .eyebrow { justify-content: center; }.final h2 { max-width: 19ch; margin: 18px auto; font-size: clamp(36px,5vw,66px); }.final p { max-width: 54ch; margin: auto; color: #c9d4e8; }.final .hero-actions { justify-content: center; }.btn-outline { border-color: rgba(255,255,255,.4); color: #fff; }.btn-outline:hover { background: rgba(255,255,255,.08); border-color: #fff; }.back { display: inline-block; margin-top: 34px; color: #aebbd3; font-size: 13px; }
+  .final { padding: 140px 0; background: #0b1220; border-top: 4px solid #5e85e3; color: #fff; text-align: center; }.final .eyebrow { justify-content: center; }.final h2 { max-width: 19ch; margin: 0 auto 18px; font-size: clamp(36px,5vw,66px); }.final p { max-width: 54ch; margin: auto; color: #c9d4e8; }.final .hero-actions { justify-content: center; }.btn-outline { border-color: rgba(255,255,255,.4); color: #fff; }.btn-outline:hover { background: rgba(255,255,255,.08); border-color: #fff; }.back { display: inline-block; margin-top: 34px; color: #aebbd3; font-size: 13px; }
   @media (max-width: 900px) {
     section { padding: 84px 0; }.hero { padding-top: 76px; }.hero-product { margin-top: 48px; transform: translateY(48px); }.fragmentation { padding-top: 130px; }
     .split { grid-template-columns: 1fr; gap: 28px; }.story-copy,.opportunity-copy,.method-copy { padding-top: 0; }

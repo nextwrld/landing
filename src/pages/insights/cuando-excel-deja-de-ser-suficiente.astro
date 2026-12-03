@@ -12,7 +12,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 >
   <section class="hero" data-od-id="hero">
     <div class="wrap-narrow" data-reveal>
-      <p class="eyebrow">Procesos</p>
       <h1>Cuando Excel deja de ser suficiente para gestionar un proceso.</h1>
       <p class="lead">Excel puede acompañar a una empresa durante años sin problemas. El límite aparece cuando una planilla empieza a sostener reglas, coordinación y decisiones que ya no entran en una hoja de cálculo.</p>
       <div class="meta"><span>8 min de lectura</span><span>Procesos · Operación</span></div>
@@ -129,7 +128,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   <section class="cta" data-od-id="cta-articulo">
     <div class="wrap-narrow" data-reveal>
-      <p class="eyebrow">Siguiente paso</p>
       <h2>¿Hay un proceso que ya no escala como antes?</h2>
       <p>Podemos ayudarte a entender dónde están las fricciones y qué tendría sentido resolver primero.</p>
       <div class="cta-row">
@@ -142,7 +140,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <style>
   .wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 32px; }
   .hero { padding: 84px 0 40px; }
-  h1 { margin: 22px 0 20px; }
+  h1 { margin: 0 0 20px; }
   .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .back { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
   .article { padding: 24px 0 72px; }
@@ -153,7 +151,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .checklist li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--border); position: relative; font-size: 16px; }
   .checklist li::before { content: '→'; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
   .cta { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 88px 0; margin-bottom: 88px; }
-  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 18px 0; letter-spacing: -0.03em; line-height: 1.05; }
+  .cta h2 { font-size: clamp(30px, 4vw, 50px); margin: 0 0 18px; letter-spacing: -0.03em; line-height: 1.05; }
   .cta p { color: var(--muted); font-size: 17px; max-width: 56ch; }
   .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 78, 220, 0.35); }

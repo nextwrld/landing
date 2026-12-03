@@ -12,7 +12,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
 >
   <section class="hero" data-od-id="hero">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Case studies</p>
       <h1>We understand before building, whatever the problem.</h1>
       <p class="lead">Products, platforms and automations created around real needs.</p>
       <p class="lead" style="margin-top:12px">In each case we show what was happening, what had to be solved and how we turned that context into a concrete solution.</p>
@@ -25,7 +24,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   </section>
   <section class="band" data-od-id="introduccion">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Real work</p>
       <h2>Each problem asks for a different kind of solution.</h2>
       <p class="lead">Some companies need to centralize information. Others need to modernize an existing system. Others need to connect tools or build a product from scratch.</p>
       <p class="lead" style="margin-top:12px">When we have verifiable data, we show it. When we don’t, we clearly explain the problem, the decisions and what we built.</p>
@@ -122,7 +120,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   <section class="band" data-od-id="comparacion">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">Same principle, different outcomes</p>
         <h2>The solution changes with the problem.</h2>
       </div>
       <div class="cmp" data-reveal>
@@ -137,7 +134,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   <section class="band" data-od-id="detras">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">Behind each case</p>
         <h2>The method holds even when the outcome changes.</h2>
         <p class="lead">Each project has a different context, but we think with the same structure.</p>
       </div>
@@ -147,7 +143,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   </section>
   <section class="final" data-od-id="cta-final">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Your case doesn’t have to look like these</p>
       <h2>We can start by understanding what is happening in your company.</h2>
       <p style="margin-top:12px">Tell us which process is becoming hard to manage and let’s define the path together.</p>
       <div class="cta-row"><a class="btn btn-w" href={calendarUrl} target="_blank" rel="noopener" data-od-id="final-primary">Analyze my case</a><a class="btn btn-g" href={whatsappUrl('en', 'full')} target="_blank" rel="noopener">Chat on WhatsApp</a></div>
@@ -157,8 +152,8 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
 </BaseLayout>
 
 <style>
-  h1 { margin: 22px 0 20px; }
-  h2 { margin: 18px 0; }
+  h1 { margin: 0 0 20px; }
+  h2 { margin: 0 0 18px; }
   section { padding: 96px 0; scroll-margin-top: 80px; }
   .hero { padding: 84px 0 88px; }
   .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
@@ -213,8 +208,6 @@ import { calendarUrl, whatsappUrl } from '../../../i18n/contact';
   .cmp-close { margin-top: 28px; font-family: var(--serif); font-size: 22px; text-align: center; max-width: 40ch; margin-left: auto; margin-right: auto; }
   .link-arrow { display: inline-block; margin-top: 24px; font-weight: 600; font-size: 16px; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
   .final { background: var(--navy); color: #fff; text-align: center; padding: 130px 0; border-top: 4px solid #5e85e3; }
-  .final .eyebrow { color: rgba(255, 255, 255, 0.78); justify-content: center; }
-  .final .eyebrow::before { background: #fff; }
   .final h2 { font-size: clamp(34px, 4.4vw, 60px); max-width: 20ch; margin: 0 auto 18px; }
   .final p { color: rgba(255, 255, 255, 0.85); max-width: 52ch; margin: 0 auto; }
   .final .cta-row { justify-content: center; }

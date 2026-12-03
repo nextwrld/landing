@@ -11,5 +11,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   title="JFHP · Modernización progresiva de una plataforma global | Next Wrld"
   description="Cómo evolucionamos durante tres años una plataforma global activa: backend, datos, web, móvil, permisos e infraestructura sin interrumpir la operación."
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Modernizar un sistema en uso sin pedirle a la operación que espere.',
+    description: 'Cómo evolucionamos durante tres años una plataforma global activa: backend, datos, web, móvil, permisos e infraestructura sin interrumpir la operación.',
+    inLanguage: 'es',
+    mainEntityOfPage: 'https://nextwrld.com/casos/jfhp/',
+    author: { '@id': 'https://nextwrld.com/#organization' },
+    publisher: { '@id': 'https://nextwrld.com/#organization' }
+  })} />
   <JfhpCaseStudy locale="es" />
 </BaseLayout>

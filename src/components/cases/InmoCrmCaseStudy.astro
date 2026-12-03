@@ -8,7 +8,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 ---
 
 <section class="hero" data-od-id="hero">
-  <div class="ambient one" aria-hidden="true"></div><div class="ambient two" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
   <div class="wrap hero-copy" data-reveal>
     <p class="eyebrow">{es ? 'Caso destacado · Producto propio' : 'Featured case · Next Wrld product'}</p>
     <span class="product-mark">INMOCRM / PROPTECH</span>
@@ -26,7 +26,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="fragmentation" data-od-id="fragmentation">
   <div class="wrap split">
     <div data-reveal>
-      <p class="eyebrow">01 · {es ? 'Fragmentación operativa' : 'Operational fragmentation'}</p>
       <h2>{es ? 'La venta avanza en una semana. La información cambia de lugar todos los días.' : 'A sale moves forward over weeks. The information changes location every day.'}</h2>
     </div>
     <div class="story-copy" data-reveal>
@@ -46,7 +45,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
   <div class="wrap">
     <div class="split">
       <div data-reveal>
-        <p class="eyebrow">02 · {es ? 'Oportunidad de producto' : 'Product opportunity'}</p>
         <h2>{es ? 'Tratar la operación como un recorrido continuo.' : 'Treat the operation as one continuous journey.'}</h2>
       </div>
       <p class="lead opportunity-copy" data-reveal>{es ? 'InmoCRM organiza el trabajo alrededor de la propiedad como activo comercial. Cuatro principios guiaron el producto desde el modelo de dominio hasta la interfaz.' : 'InmoCRM organizes work around the property as a commercial asset. Four principles guided the product from domain model to interface.'}</p>
@@ -67,7 +65,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="model" data-od-id="model">
   <div class="wrap">
-    <div class="chapter" data-reveal><p class="eyebrow">03 · {es ? 'Entender y modelar' : 'Understand and model'}</p><h2>{es ? 'Definimos cómo se relaciona cada decisión comercial.' : 'We defined how each commercial decision relates to the next.'}</h2><p class="lead">{es ? 'El recorrido completo va de cargar la propiedad a compartir su página pública. En el medio, los contactos se vuelven leads, los leads avanzan por el pipeline, las visitas generan resultados y la actividad conserva la historia.' : 'The complete journey goes from loading a property to sharing its public page. In between, contacts become leads, leads move through the pipeline, visits produce outcomes and activity preserves the history.'}</p></div>
+    <div class="chapter" data-reveal><h2>{es ? 'Definimos cómo se relaciona cada decisión comercial.' : 'We defined how each commercial decision relates to the next.'}</h2><p class="lead">{es ? 'El recorrido completo va de cargar la propiedad a compartir su página pública. En el medio, los contactos se vuelven leads, los leads avanzan por el pipeline, las visitas generan resultados y la actividad conserva la historia.' : 'The complete journey goes from loading a property to sharing its public page. In between, contacts become leads, leads move through the pipeline, visits produce outcomes and activity preserves the history.'}</p></div>
     <div class="domain-map" data-reveal>
       <div class="domain primary"><span>{es ? 'PROPIEDAD' : 'PROPERTY'}</span><b>{es ? 'Activo comercial central' : 'Central commercial asset'}</b></div>
       <svg viewBox="0 0 110 56" aria-hidden="true"><path d="M2 28h95m-12-10 12 10-12 10"/></svg>
@@ -82,7 +80,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="build" id="recorrido" data-od-id="build">
   <div class="wrap">
     <div class="split align-end">
-      <div data-reveal><p class="eyebrow">04 · {es ? 'Recorrido de producto' : 'Product walkthrough'}</p><h2>{es ? 'El día empieza con prioridades claras.' : 'The day starts with clear priorities.'}</h2></div>
+      <div data-reveal><h2>{es ? 'El día empieza con prioridades claras.' : 'The day starts with clear priorities.'}</h2></div>
       <p class="lead" data-reveal>{es ? 'El panel muestra qué requiere atención hoy, qué leads quedaron sin seguimiento, qué propiedades están incompletas, qué visitas vienen y qué oportunidades están activas o frenadas.' : 'The dashboard shows what needs attention today, which leads lack follow-up, which properties are incomplete, which visits are coming and which opportunities are active or stalled.'}</p>
     </div>
     <div class="product-stage" data-reveal><InmoCrmProductUI locale={locale} view="dashboard" /></div>
@@ -97,7 +95,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="property" data-od-id="property">
   <div class="wrap">
     <div class="split align-end">
-      <div data-reveal><p class="eyebrow">05 · {es ? 'La ficha como activo' : 'The record as an asset'}</p><h2>{es ? 'Cada propiedad conserva su historia comercial.' : 'Each property keeps its commercial history.'}</h2></div>
+      <div data-reveal><h2>{es ? 'Cada propiedad conserva su historia comercial.' : 'Each property keeps its commercial history.'}</h2></div>
       <p class="lead" data-reveal>{es ? 'Estados de borrador a publicada, tipos de operación y de propiedad, propietario asociado, responsable, medios con portada y orden, atributos y características flexibles, y un puntaje de calidad que indica si la ficha está lista.' : 'Statuses from draft to published, operation and property types, linked owner, agent in charge, media with cover and ordering, flexible attributes and features, and a quality score showing whether the record is ready.'}</p>
     </div>
     <div class="product-stage" data-reveal><InmoCrmProductUI locale={locale} view="property" /></div>
@@ -113,7 +111,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="connected" data-od-id="pipeline">
   <div class="wrap">
-    <div class="chapter light" data-reveal><p class="eyebrow">06 · {es ? 'Pipeline y visitas' : 'Pipeline and visits'}</p><h2>{es ? 'Del primer contacto al resultado de la visita.' : 'From first contact to visit outcome.'}</h2><p class="lead">{es ? 'Los leads avanzan por estados con historial de movimientos y vista por responsable. La detección de leads sin seguimiento evita que las oportunidades se enfríen. Cada visita vincula propiedad, contacto y agente, y conserva su resultado en notas.' : 'Leads move through statuses with movement history and per-agent views. No-follow-up detection keeps opportunities from going cold. Each visit links property, contact and agent, and keeps its outcome in notes.'}</p></div>
+    <div class="chapter light" data-reveal><h2>{es ? 'Del primer contacto al resultado de la visita.' : 'From first contact to visit outcome.'}</h2><p class="lead">{es ? 'Los leads avanzan por estados con historial de movimientos y vista por responsable. La detección de leads sin seguimiento evita que las oportunidades se enfríen. Cada visita vincula propiedad, contacto y agente, y conserva su resultado en notas.' : 'Leads move through statuses with movement history and per-agent views. No-follow-up detection keeps opportunities from going cold. Each visit links property, contact and agent, and keeps its outcome in notes.'}</p></div>
     <div class="connected-product" data-reveal><InmoCrmProductUI locale={locale} view="pipeline" /></div>
     <div class="connected-product second" data-reveal><InmoCrmProductUI locale={locale} view="visit" /></div>
     <div class="experience-notes" data-reveal>
@@ -127,7 +125,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="public-section" data-od-id="public">
   <div class="wrap split align-end">
-    <div data-reveal><p class="eyebrow">07 · {es ? 'Puerta de salida pública' : 'Public front door'}</p><h2>{es ? 'La misma ficha, lista para compartir.' : 'The same record, ready to share.'}</h2></div>
+    <div data-reveal><h2>{es ? 'La misma ficha, lista para compartir.' : 'The same record, ready to share.'}</h2></div>
     <p class="lead" data-reveal>{es ? 'Cada propiedad genera su página pública con imágenes, detalles, descripción, información de la agencia y contacto por WhatsApp, además de contador de visitas. Los datos internos del CRM nunca se exponen.' : 'Each property generates its public page with images, details, description, agency information and WhatsApp contact, plus a view counter. Internal CRM data is never exposed.'}</p>
   </div>
   <div class="wrap product-stage" data-reveal><InmoCrmProductUI locale={locale} view="public" /></div>
@@ -143,7 +141,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="organizations" data-od-id="multi-organization">
   <div class="wrap">
     <div class="chapter" data-reveal>
-      <p class="eyebrow">08 · {es ? 'Producto multi-organización' : 'Multi-organization product'}</p>
       <h2>{es ? 'Una base compartida con operación aislada por inmobiliaria.' : 'One shared foundation with isolated operation per agency.'}</h2>
       <p class="lead">{es ? 'InmoCRM funciona como SaaS multi-tenant. Cada organización conserva su perfil, su zona horaria y su moneda, con roles de propietario, administrador, agente y asistente. Todas las consultas operativas se delimitan por organización.' : 'InmoCRM runs as a multi-tenant SaaS. Each organization keeps its profile, timezone and currency, with owner, admin, agent and assistant roles. Every operational query is scoped by organization.'}</p>
     </div>
@@ -167,7 +164,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="system-thinking" data-od-id="system-thinking">
   <div class="wrap split">
     <div data-reveal>
-      <p class="eyebrow">09 · {es ? 'Pensamiento de sistema' : 'System thinking'}</p>
       <h2>{es ? 'La interfaz es la capa visible de decisiones conectadas.' : 'The interface is the visible layer of connected decisions.'}</h2>
       <p class="lead">{es ? 'Diseñamos experiencia, flujos, reglas y datos como partes del mismo producto, para que una visita registrada conserve sentido hasta el panel y la página pública.' : 'We designed experience, workflows, rules and data as parts of the same product, so a recorded visit retains its meaning through the dashboard and the public page.'}</p>
     </div>
@@ -201,7 +197,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="method" data-od-id="methodology">
   <div class="wrap">
     <div class="split">
-      <div data-reveal><p class="eyebrow">10 · {es ? 'Participación de punta a punta' : 'End-to-end involvement'}</p><h2>{es ? 'Next Wrld acompaña el producto desde la pregunta operativa hasta su evolución.' : 'Next Wrld stays with the product from the operational question through its evolution.'}</h2></div>
+      <div data-reveal><h2>{es ? 'Next Wrld acompaña el producto desde la pregunta operativa hasta su evolución.' : 'Next Wrld stays with the product from the operational question through its evolution.'}</h2></div>
       <p class="lead method-copy" data-reveal>{es ? 'En InmoCRM participamos en estrategia, definición de producto, experiencia, arquitectura, frontend, backend, datos e infraestructura. Las decisiones se conectan a lo largo de un mismo proceso.' : 'In InmoCRM, we work across strategy, product definition, experience, architecture, frontend, backend, data and infrastructure. The decisions stay connected throughout one process.'}</p>
     </div>
     <ol class="method-line" data-reveal>
@@ -217,7 +213,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 <section class="result" data-od-id="result">
   <div class="wrap">
     <div class="result-grid">
-      <div data-reveal><p class="eyebrow">{es ? 'Resultado concreto' : 'Concrete result'}</p><h2>{es ? 'Una operación comercial con contexto compartido.' : 'A commercial operation with shared context.'}</h2></div>
+      <div data-reveal><h2>{es ? 'Una operación comercial con contexto compartido.' : 'A commercial operation with shared context.'}</h2></div>
       <div class="result-copy" data-reveal><p>{es ? 'El equipo puede cargar propiedades con medios y puntaje de calidad, registrar contactos y propietarios, crear leads con presupuesto y seguimiento, mover oportunidades por el pipeline, agendar visitas con resultado, generar contenido con IA aprobada y compartir páginas públicas desde la misma ficha.' : 'Teams can load properties with media and quality scoring, register contacts and owners, create leads with budget and follow-up, move opportunities through the pipeline, schedule visits with outcomes, generate approved AI content and share public pages from the same record.'}</p><p>{es ? 'El panel organiza el estado actual mediante atención de hoy, leads sin seguimiento, propiedades incompletas, visitas próximas y oportunidades activas o frenadas.' : 'The dashboard organizes the current state through attention today, leads without follow-up, incomplete properties, upcoming visits and active or stalled opportunities.'}</p></div>
     </div>
     <blockquote data-reveal>{es ? 'InmoCRM conecta la forma de vender y alquilar con la forma de construir. Esa continuidad define el trabajo de Next Wrld: estrategia, producto, experiencia, ingeniería y cloud bajo una responsabilidad compartida.' : 'InmoCRM connects how agencies sell and rent with how the product is built. That continuity defines Next Wrld’s work: strategy, product, experience, engineering and cloud under one shared responsibility.'}</blockquote>
@@ -226,7 +222,6 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <section class="final" data-od-id="cta-final">
   <div class="wrap" data-reveal>
-    <p class="eyebrow">{es ? 'Diagnóstico operativo' : 'Operational diagnostic'}</p>
     <h2>{es ? 'Convirtamos una parte crítica de tu operación en un sistema.' : 'Turn a critical part of your operation into a system.'}</h2>
     <p>{es ? 'Revisemos un proceso concreto y definamos dónde conviene simplificar, conectar o construir.' : 'Let’s review one concrete process and decide where it makes sense to simplify, connect or build.'}</p>
     <div class="hero-actions"><a class="btn btn-light" href={calendarUrl} target="_blank" rel="noopener">{es ? 'Analizar mi operación' : 'Analyze my operation'}</a><a class="btn btn-outline" href={es ? '/como-trabajamos/' : '/en/how-we-work/'}>{es ? 'Explorar cómo trabajamos' : 'Explore how we work'}</a></div>
@@ -236,11 +231,11 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
 
 <style>
   h1 { max-width: 19ch; margin: 28px 0 22px; }
-  h2 { max-width: 21ch; margin: 18px 0; }
+  h2 { max-width: 21ch; margin: 0 0 18px; }
   section { padding: 124px 0; scroll-margin-top: 78px; }
   .hero { position: relative; overflow: hidden; padding: 100px 0 0; background: #102654; color: #fff; }
   .ambient { position: absolute; border-radius: 50%; filter: blur(1px); pointer-events: none; }
-  .ambient.one { width: 560px; height: 560px; top: -320px; right: -100px; background: radial-gradient(circle, rgba(20,140,128,.32), transparent 68%); }
+  
   .ambient.two { width: 420px; height: 420px; left: -240px; bottom: 90px; border: 1px solid rgba(157,188,251,.13); }
   .hero-copy { position: relative; z-index: 1; }
   .hero-copy .eyebrow, .connected .eyebrow, .final .eyebrow { color: #9dbcfb; }.hero-copy .eyebrow::before, .connected .eyebrow::before, .final .eyebrow::before { background: #9dbcfb; }
@@ -294,7 +289,7 @@ const calendarUrl = 'https://calendar.app.google/JQnkVUqK3FF5VSRU6';
   .future li { padding: 9px 13px; border: 1px dashed #b9c7e3; border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; }
   .method { background: var(--bg); }.method-line { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 70px; list-style: none; border-top: 3px solid var(--border); }.method-line li { position: relative; padding: 28px 24px 0 0; }.method-line li::before { content: ''; position: absolute; top: -9px; left: 0; width: 14px; height: 14px; border: 2px solid var(--bg); border-radius: 50%; background: var(--accent); }.method-line span,.method-line b { display: block; }.method-line span { color: var(--accent); font: 10px var(--mono); }.method-line b { margin-top: 13px; font: 600 20px var(--disp); }.method-line p { max-width: 20ch; margin-top: 7px; color: var(--muted); font-size: 12px; }
   .result { background: var(--surface-blue); }.result-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; }.result-copy { padding-top: 52px; }.result-copy p { max-width: 58ch; color: var(--ink-soft); font-size: 16px; }.result-copy p + p { margin-top: 18px; }.result blockquote { max-width: 35ch; margin: 90px 0 0 auto; padding-left: 30px; border-left: 3px solid var(--accent); color: var(--navy); font: italic clamp(25px,3vw,40px)/1.25 var(--serif); }
-  .final { padding: 140px 0; background: #0b1220; border-top: 4px solid #5e85e3; color: #fff; text-align: center; }.final .eyebrow { justify-content: center; }.final h2 { max-width: 19ch; margin: 18px auto; font-size: clamp(36px,5vw,66px); }.final p { max-width: 54ch; margin: auto; color: #c9d4e8; }.final .hero-actions { justify-content: center; }.btn-outline { border-color: rgba(255,255,255,.4); color: #fff; }.btn-outline:hover { background: rgba(255,255,255,.08); border-color: #fff; }.back { display: inline-block; margin-top: 34px; color: #aebbd3; font-size: 13px; }
+  .final { padding: 140px 0; background: #0b1220; border-top: 4px solid #5e85e3; color: #fff; text-align: center; }.final .eyebrow { justify-content: center; }.final h2 { max-width: 19ch; margin: 0 auto 18px; font-size: clamp(36px,5vw,66px); }.final p { max-width: 54ch; margin: auto; color: #c9d4e8; }.final .hero-actions { justify-content: center; }.btn-outline { border-color: rgba(255,255,255,.4); color: #fff; }.btn-outline:hover { background: rgba(255,255,255,.08); border-color: #fff; }.back { display: inline-block; margin-top: 34px; color: #aebbd3; font-size: 13px; }
   @media (max-width: 900px) {
     section { padding: 84px 0; }.hero { padding-top: 76px; }.hero-product { margin-top: 48px; transform: translateY(48px); }.fragmentation { padding-top: 130px; }
     .split { grid-template-columns: 1fr; gap: 28px; }.story-copy,.opportunity-copy,.method-copy { padding-top: 0; }

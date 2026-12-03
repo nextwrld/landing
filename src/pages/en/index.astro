@@ -147,7 +147,7 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   </section>
 
   <!-- MORE EVIDENCE -->
-  <section id="casos-mas" data-od-id="casos-mas" style="padding-top:184px;padding-bottom:56px">
+  <section id="casos-mas" data-od-id="casos-mas" style="padding-top:128px;padding-bottom:56px">
     <div class="wrap">
       <div data-reveal><h2 style="margin:0 0 18px;max-width:24ch">We understand before building, whatever the business.</h2></div>
       <div class="cases" data-reveal>
@@ -307,10 +307,8 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .ba-mid { align-self: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; }
   .bridge-close { margin-top: 28px; font-size: 16px; text-align: center; color: var(--muted); }
   /* capabilities */
-  .cap-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px 72px; margin-top: 60px; }
+  .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 60px; }
   .cap { display: flex; flex-direction: column; }
-  .cap:first-child { grid-row: span 2; }
-  .cap:first-child h3 { font-size: clamp(32px, 3.4vw, 44px); }
   .cap .dg { display: block; width: 44px; height: 44px; color: var(--accent); margin-bottom: 20px; }
   .cap h3 { font-family: var(--disp); font-size: 26px; margin: 12px 0; letter-spacing: -0.02em; }
   .cap p { color: var(--muted); font-size: 15.5px; }
@@ -349,7 +347,7 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .t-next { display: inline-block; margin-top: 30px; font-weight: 600; font-size: 16px; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
   .m-steps { display: none; }
   /* aion */
-  .aion { background: #102654; color: #fff; position: relative; overflow: hidden; padding-bottom: 0; }
+  .aion { background: #102654; color: #fff; position: relative; overflow: hidden; }
   .aion .eyebrow { color: #9dbcfb; }
   .aion .eyebrow::before { background: #9dbcfb; }
   .aion .lead { color: #c9d4e8; }
@@ -358,12 +356,12 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .ownline { margin-top: 8px; color: #c9d4e8; font-size: 15px; max-width: 58ch; }
   .ownline a { color: #fff; font-weight: 600; }
   .aion .cta-row { margin-top: 24px; }
-  .aion-grid { display: block; }
+  .aion-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: center; }
   .aion .wrap { max-width: 1420px; }
   .aion-grid > div:first-child { max-width: 780px; }
   .aion-mark { display: block; margin-top: 36px; color: #9dbcfb; font: 500 11px var(--mono); letter-spacing: .2em; }
-  .aion h2 { margin: 14px 0 18px; max-width: 18ch; font-size: clamp(36px, 4.8vw, 64px); }
-  .aion-product { margin-top: 58px; margin-bottom: -110px; position: relative; z-index: 2; }
+  .aion h2 { margin: 14px 0 18px; max-width: 18ch; font-size: clamp(34px, 3.6vw, 52px); }
+  .aion-product { position: relative; z-index: 2; }
   .aion .mock { border-top: 3px solid var(--accent); }
   .mock { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 80px 140px -30px rgba(39, 88, 217, 0.5), 0 30px 60px -30px rgba(4, 10, 30, 0.55); }
   .mock-bar { display: flex; gap: 7px; padding: 14px 18px; border-bottom: 1px solid var(--border); background: #f7f8fa; }
@@ -401,10 +399,9 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
   .case a { margin-top: auto; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
   .note { font-size: 12.5px; color: var(--muted); }
   /* why */
-  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 64px; margin-top: 56px; counter-reset: why; }
-  .why { border-top: 2px solid var(--fg); padding: 24px 0 0; counter-increment: why; }
-  .why h3::before { content: '0' counter(why); display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
-  .why h3 { font-family: var(--disp); font-size: 23px; margin-bottom: 8px; }
+  .why-grid { margin-top: 56px; border-top: 1px solid var(--fg); }
+  .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .why h3 { font-family: var(--disp); font-size: 23px; }
   .why p { color: var(--muted); max-width: 44ch; }
   .anti { margin-top: 30px; font-family: var(--serif); font-size: 22px; text-align: center; }
   /* diagnosis */
@@ -451,10 +448,9 @@ import AionProductUI from '../../components/cases/AionProductUI.astro';
     .cf-row i { transform: rotate(90deg); justify-self: start; }
     .ba { grid-template-columns: 1fr; }
     .ba-mid { justify-self: center; transform: rotate(90deg); }
-    .cap-grid, .cases, .why-grid { grid-template-columns: 1fr; gap: 0; }
+    .cap-grid, .cases { grid-template-columns: 1fr; gap: 0; }
     .cap { padding: 0 0 26px; }
-    .cap:first-child { grid-row: auto; }
-    .why { padding-bottom: 36px; }
+    .why { grid-template-columns: 1fr; gap: 8px; }
     .tnodes { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
     .tnode { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 0 14px 22px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; }
     .tnode .pt { position: absolute; left: -8px; top: 20px; margin: 0; }

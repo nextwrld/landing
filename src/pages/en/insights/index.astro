@@ -12,7 +12,6 @@ import { calendarUrl } from '../../../i18n/contact';
 >
   <section class="hero" data-od-id="hero">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Insights</p>
       <h1>Ideas for making better decisions before building software.</h1>
       <p class="lead">We write about processes, automation, product and technology for companies that want to simplify how they work without adding unnecessary complexity.</p>
       <p class="support">Fewer trends. More context to decide what is worth changing, connecting or building.</p>
@@ -49,20 +48,18 @@ import { calendarUrl } from '../../../i18n/contact';
   <section data-od-id="empezar" style="padding-top:40px">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">If you are evaluating what to do</p>
         <h2>Three questions that come up before building.</h2>
       </div>
       <div class="guides" data-reveal>
-        <div class="guide"><span class="n">01</span><span class="cat">CUSTOM SOFTWARE</span><h3><a href="/en/insights/custom-software-when-it-makes-sense/">How to know if your company needs custom software?</a></h3><p>Which signs show that existing tools no longer fit how your company works, and when building something of your own can make sense.</p><a class="read" href="/en/insights/custom-software-when-it-makes-sense/">Read guide →</a></div>
-        <div class="guide"><span class="n">02</span><span class="cat">AUTOMATION</span><h3><a href="/en/insights/automate-integrate-or-build/">Automate, integrate or build: how to decide?</a></h3><p>Not every manual process needs new software. We review when to automate a task, connect existing tools or build a system.</p><a class="read" href="/en/insights/automate-integrate-or-build/">Read guide →</a></div>
-        <div class="guide"><span class="n">03</span><span class="cat">PROCESSES</span><h3><a href="/en/insights/which-processes-to-automate-first/">Which processes should you automate first?</a></h3><p>A practical way to spot repetitive tasks, estimate their impact and decide where automation can generate the most value.</p><a class="read" href="/en/insights/which-processes-to-automate-first/">Read guide →</a></div>
+        <div class="guide"><span class="cat">CUSTOM SOFTWARE</span><h3><a href="/en/insights/custom-software-when-it-makes-sense/">How to know if your company needs custom software?</a></h3><p>Which signs show that existing tools no longer fit how your company works, and when building something of your own can make sense.</p><a class="read" href="/en/insights/custom-software-when-it-makes-sense/">Read guide →</a></div>
+        <div class="guide"><span class="cat">AUTOMATION</span><h3><a href="/en/insights/automate-integrate-or-build/">Automate, integrate or build: how to decide?</a></h3><p>Not every manual process needs new software. We review when to automate a task, connect existing tools or build a system.</p><a class="read" href="/en/insights/automate-integrate-or-build/">Read guide →</a></div>
+        <div class="guide"><span class="cat">PROCESSES</span><h3><a href="/en/insights/which-processes-to-automate-first/">Which processes should you automate first?</a></h3><p>A practical way to spot repetitive tasks, estimate their impact and decide where automation can generate the most value.</p><a class="read" href="/en/insights/which-processes-to-automate-first/">Read guide →</a></div>
       </div>
     </div>
   </section>
   <section id="ultimos" data-od-id="ultimos" style="padding-top:40px">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">Latest insights</p>
         <h2>Ideas to understand better before deciding.</h2>
       </div>
       <div class="pills" data-reveal id="pills">
@@ -88,7 +85,6 @@ import { calendarUrl } from '../../../i18n/contact';
   <section class="band" data-od-id="problemas">
     <div class="wrap">
       <div data-reveal>
-        <p class="eyebrow">What are you trying to solve?</p>
         <h2>Start from the problem, not the technology.</h2>
       </div>
       <div class="scenarios" data-reveal>
@@ -102,7 +98,6 @@ import { calendarUrl } from '../../../i18n/contact';
   </section>
   <section data-od-id="como-escribimos">
     <div class="wrap-narrow" data-reveal>
-      <p class="eyebrow">How we write</p>
       <h2>We don’t publish for the sake of publishing.</h2>
       <p class="lead">Insights exists to answer questions that come up when a company tries to improve how it works with technology.</p>
       <p class="lead" style="margin-top:12px">We explain complex problems clearly, compare alternatives and share the judgment we use when deciding what to simplify, what to connect and what to build.</p>
@@ -111,7 +106,6 @@ import { calendarUrl } from '../../../i18n/contact';
   </section>
   <section class="final" data-od-id="puente-comercial">
     <div class="wrap" data-reveal>
-      <p class="eyebrow">Bring it to your case</p>
       <h2>Reading helps understand the problem. Then you need to see it in context.</h2>
       <p>Each company works in a different way.</p>
       <p style="margin-top:12px">If you recognize any of these problems in your business, we can review a concrete process with you and help you understand which paths could make sense.</p>
@@ -122,8 +116,8 @@ import { calendarUrl } from '../../../i18n/contact';
 </BaseLayout>
 
 <style>
-  h1 { margin: 22px 0 20px; }
-  h2 { margin: 18px 0; }
+  h1 { margin: 0 0 20px; }
+  h2 { margin: 0 0 18px; }
   section { padding: 88px 0; scroll-margin-top: 80px; }
   .hero { padding: 84px 0 72px; }
   .hero .support { margin-top: 18px; font-family: var(--serif); font-size: 21px; max-width: 52ch; }
@@ -150,15 +144,17 @@ import { calendarUrl } from '../../../i18n/contact';
   .feat p { color: var(--muted); font-size: 17px; max-width: 56ch; }
   .feat .meta { display: flex; gap: 16px; margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .feat .read { display: inline-block; margin-top: 20px; font-weight: 600; font-size: 16px; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
-  .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 56px; }
-  .guide { border-top: 2px solid var(--accent); padding-top: 24px; display: flex; flex-direction: column; }
-  .guide .n { font-family: var(--disp); font-weight: 600; font-size: 44px; line-height: 1; letter-spacing: -0.02em; color: var(--accent); }
-  .guide .cat { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); margin-top: 14px; display: block; }
-  .guide h3 { font-family: var(--disp); font-size: 24px; margin: 10px 0; letter-spacing: -0.02em; line-height: 1.2; }
+  .guides { margin-top: 56px; border-top: 1px solid var(--fg); }
+  .guide { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 6px 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .guide h3, .guide p { grid-column: 2; }
+  .guide .cat { grid-row: 1; }
+  .guide .read { grid-column: 3; grid-row: 1; }
+  .guide .cat { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); display: block; }
+  .guide h3 { font-family: var(--disp); font-size: 24px; margin: 0; letter-spacing: -0.02em; line-height: 1.2; }
   .guide h3 a { text-decoration: none; }
   .guide h3 a:hover { color: var(--accent); }
-  .guide p { color: var(--muted); font-size: 15px; flex: 1; }
-  .guide .read { margin-top: 16px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
+  .guide p { color: var(--muted); font-size: 15px; }
+  .guide .read { font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
   .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
   .pills button { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 10px 18px; cursor: pointer; min-height: 44px; transition: border-color 0.15s ease, color 0.15s ease; }
   .pills button:hover { border-color: var(--accent); color: var(--accent); }
@@ -191,8 +187,9 @@ import { calendarUrl } from '../../../i18n/contact';
     section { padding: 72px 0; }
     .topics { grid-template-columns: 1fr 1fr; }
     .feat { grid-template-columns: 1fr; gap: 20px; }
-    .guides { grid-template-columns: 1fr; gap: 0; }
-    .guide { padding: 26px 0; }
+    .guide { grid-template-columns: 1fr; padding: 26px 0; }
+    .guide h3, .guide p, .guide .read { grid-column: auto; grid-row: auto; }
+    .guide .read { justify-self: start; margin-top: 10px; }
     .grid { grid-template-columns: 1fr; }
     .sc { grid-template-columns: 1fr; gap: 6px; }
     .sc i { transform: rotate(90deg); justify-self: start; }

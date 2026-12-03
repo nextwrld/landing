@@ -32,6 +32,16 @@ const esPath = alternatePaths?.es ?? route(routeKey, 'es');
 const enPath = alternatePaths?.en ?? route(routeKey, 'en');
 const alternateLocale: Locale = locale === 'es' ? 'en' : 'es';
 const alternatePath = alternateLocale === 'es' ? esPath : enPath;
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site}/#organization`,
+  name: 'Next Wrld',
+  url: site,
+  logo: `${site}/assets/brand/logo.svg`,
+  email: 'hola@nextwrld.com',
+  sameAs: ['https://linkedin.com/company/next-wrld', 'https://instagram.com/nextwrld.tech']
+};
 const ogImage = `${site}/${locale === "en" ? "og-en.png" : "og.png"}`;
 ---
 
@@ -61,9 +71,10 @@ const ogImage = `${site}/${locale === "en" ? "og-en.png" : "og.png"}`;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
     <slot name="head" />
   </head>
   <body>
