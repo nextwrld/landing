@@ -146,6 +146,54 @@ function services(): void {
   });
 }
 
+/* Scene 05 — process: the stage follows scroll. Desktop reads progress through the sticky track; mobile follows each step. */
+function processStory(desktop: boolean): () => void {
+  const root = $('[data-process]');
+  const frame = root && $('.ps-frame', root);
+  if (!root || !frame) return () => {};
+  const steps = $$('.ps-step', root);
+  const navs = $$('[data-go]', root);
+  const set = (i: number) => {
+    if (root.dataset.stage === String(i)) return;
+    root.dataset.stage = String(i);
+    steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
+    navs.forEach((b, j) => {
+      b.classList.toggle('is-active', j === i);
+      if (j === i) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+  };
+  let go: (i: number) => void;
+  if (desktop) {
+    // Sticky range: from the frame reaching its CSS top until the end of the track releases it.
+    const top = () => parseFloat(getComputedStyle(frame).top) || 0;
+    const sync = (p: number) => {
+      root.style.setProperty('--p', p.toFixed(3));
+      set(Math.min(steps.length - 1, Math.floor(p * steps.length)));
+    };
+    const st = ScrollTrigger.create({
+      trigger: root,
+      start: () => `top ${top()}px`,
+      end: () => `bottom ${top() + frame.offsetHeight}px`,
+      onUpdate: (self) => sync(self.progress)
+    });
+    sync(st.progress);
+    go = (i) => window.scrollTo({ top: st.start + ((i + 0.5) / steps.length) * (st.end - st.start), behavior: 'smooth' });
+  } else {
+    steps.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 75%', end: 'bottom 75%', onToggle: (self) => { if (self.isActive) set(i); } }));
+    go = (i) => steps[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const onClick = (e: Event) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-go]');
+    if (b) go(Number(b.dataset.go));
+  };
+  root.addEventListener('click', onClick);
+  return () => {
+    root.removeEventListener('click', onClick);
+    root.style.removeProperty('--p');
+  };
+}
+
 // Release the CSS pre-hide first so tweens read real end values (same task, no paint in between).
 document.documentElement.classList.add('nw-ready');
 const mm = gsap.matchMedia();
@@ -154,18 +202,21 @@ mm.add(FULL, () => {
   complexity();
   const undo = transformation();
   services();
-  return undo;
+  const undoProcess = processStory(true);
+  return () => { undo(); undoProcess(); };
 });
 mm.add(TABLET, () => {
   hero(false);
   complexity();
   const undo = transformation();
   services();
-  return undo;
+  const undoProcess = processStory(true);
+  return () => { undo(); undoProcess(); };
 });
 mm.add(MOBILE, () => {
   hero(false);
   complexity();
+  return processStory(false);
 });
 // Web fonts change text metrics; re-measure pins once they settle.
 document.fonts?.ready.then(() => ScrollTrigger.refresh());

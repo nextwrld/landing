@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { calendarUrl, whatsappUrl } from '../../i18n/contact';
 import HeroFragments from '../../components/home/HeroFragments.astro';
+import ProcessStory from '../../components/home/ProcessStory.astro';
 import ServicesStage from '../../components/home/ServicesStage.astro';
 import AionProductUI from '../../components/cases/AionProductUI.astro';
 import '../../styles/home-scenes.css';
@@ -94,30 +95,7 @@ import '../../styles/home-scenes.css';
   </section>
 
   <!-- PROCESS -->
-  <section class="process" id="proceso" data-od-id="proceso">
-    <div class="wrap">
-      <div data-reveal><h2 style="margin:0 0 18px;max-width:22ch">From understanding the problem to building something that works in real use.</h2>
-      <p class="lead">First we understand the problem and then we decide what is worth solving.</p>
-        <p class="t-hint">Explore each stage</p></div>
-      <div class="tline" data-reveal>
-        <div class="tbar"><div class="tprog" id="tprog"></div></div>
-        <div class="tnodes" id="tnodes">
-          <button class="tnode active" data-i="0"><span class="pt"></span><span class="pn">01 · DISCOVER</span><span class="pq">What is happening?</span></button>
-          <button class="tnode" data-i="1"><span class="pt"></span><span class="pn">02 · SHAPE</span><span class="pq">What is worth it?</span></button>
-          <button class="tnode" data-i="2"><span class="pt"></span><span class="pn">03 · BUILD</span><span class="pq">We turn direction into product.</span></button>
-          <button class="tnode" data-i="3"><span class="pt"></span><span class="pn">04 · LAUNCH</span><span class="pq">Software lives with the business.</span></button>
-          <button class="tnode" data-i="4"><span class="pt"></span><span class="pn">05 · EVOLVE</span><span class="pq">It grows with your operation.</span></button>
-        </div>
-        <div class="pane" id="pane">
-          <div><div class="pk" id="pk">01 / DISCOVER</div><blockquote id="pq">What is happening?</blockquote><p id="pc">We understand how your team works today, what the business wants to achieve, what is generating unnecessary work and what depends on manual work.</p></div>
-          <div class="res"><b id="plabel">Outcome 01</b><span id="pr">Clear problem and context.</span></div>
-        </div>
-        <div class="m-steps" id="mSteps"></div>
-        <p class="pnote">The process adapts to the size and complexity of each project, and can start from the tools your company already uses.</p>
-        <a class="t-next" href={calendarUrl} target="_blank" rel="noopener" data-od-id="proceso-diagnostico">Shall we start from a concrete problem? Book a diagnostic →</a>
-      </div>
-    </div>
-  </section>
+  <ProcessStory locale="en" />
 
   <!-- AION -->
   <section class="aion on-dark" id="casos" data-od-id="aion">
@@ -275,33 +253,6 @@ import '../../styles/home-scenes.css';
   .cap a { font-weight: 600; font-size: 14.5px; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--accent); }
   .ai-strip { margin-top: 18px; border: 1px dashed #c2d1eb; border-radius: var(--r-lg); padding: 22px 26px; display: flex; gap: 18px; align-items: flex-start; background: #f7f8fa; }
   .ai-strip b { font-family: var(--disp); }
-  /* process */
-  .process { background: var(--surface-gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 84px 0; }
-  .process .lead { max-width: 56ch; }
-  .tline { position: relative; margin-top: 48px; }
-  .tbar { height: 4px; background: var(--border); position: relative; border-radius: 2px; }
-  .tprog { position: absolute; left: 0; top: 0; height: 100%; background: var(--accent); width: 0; border-radius: 2px; transition: width 0.3s; }
-  .tnodes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: -5px; }
-  .tnode { cursor: pointer; text-align: left; background: none; border: 0; padding: 0; display: block; font-family: inherit; }
-  .tnode .pt { display: block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #c2d1eb; background: #fff; margin-bottom: 16px; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
-  .tnode.active .pt { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
-  .tnode .pn { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
-  .tnode.active .pn { color: var(--accent); font-weight: 700; }
-  .tnode .pq { display: block; font-family: var(--disp); font-size: 18.5px; line-height: 1.35; margin-top: 8px; min-height: 52px; color: var(--fg); }
-  .pane { margin-top: 26px; padding: 32px 0 4px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 72px; transition: opacity 0.18s ease; }
-  .pane .pk { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 14px; }
-  .pane blockquote { font-size: clamp(22px, 2.6vw, 32px); font-family: var(--disp); letter-spacing: -0.02em; line-height: 1.2; }
-  .pane p { color: var(--muted); margin-top: 12px; }
-  .pane .res { background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; padding: 2px 0 2px 40px; }
-  .pane .res span { font-family: var(--disp); font-size: clamp(19px, 2vw, 24px); line-height: 1.35; letter-spacing: -0.01em; color: var(--fg); }
-  .pane .res b { color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; display: block; margin-bottom: 8px; }
-  .pnote { margin-top: 14px; font-size: 13px; color: var(--muted); }
-  .t-hint { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); margin-top: 18px; }
-  .t-hint b { color: var(--accent); font-weight: 700; }
-  .tnode:hover .pt { border-color: var(--accent); }
-  .tnode:hover .pn { color: var(--accent); }
-  .t-next { display: inline-block; margin-top: 30px; font-weight: 600; font-size: 16px; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
-  .m-steps { display: none; }
   /* aion */
   .aion { background: #102654; color: #fff; position: relative; overflow: hidden; }
   .aion .eyebrow { color: #9dbcfb; }
@@ -399,21 +350,6 @@ import '../../styles/home-scenes.css';
     .ba-mid { justify-self: center; transform: rotate(90deg); }
     .cap-grid, .cases { grid-template-columns: 1fr; gap: 0; }
     .cap { padding: 0 0 26px; }
-    .tnodes { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
-    .tnode { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 0 14px 22px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; }
-    .tnode .pt { position: absolute; left: -8px; top: 20px; margin: 0; }
-    .tnode.active { border-left-color: var(--accent); }
-    .tnode .pq { min-height: 0; }
-    .tbar, .tnodes, .pane, .t-hint { display: none; }
-    .m-steps { display: block; margin-top: 8px; }
-    .m-step { padding: 24px 0; border-top: 1px solid var(--border); }
-    .m-step:last-child { border-bottom: 1px solid var(--border); }
-    .m-step .pk { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
-    .m-step blockquote { font-size: 22px; font-family: var(--disp); letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 10px; }
-    .m-step p { color: var(--muted); font-size: 15px; }
-    .m-step .m-out { margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); }
-    .m-step .m-out span { display: block; font-family: var(--disp); font-size: 18px; letter-spacing: 0; color: var(--fg); margin-top: 6px; }
-    .pane .res { border-left: 0; border-top: 1px solid var(--border); padding: 20px 0 0; }
     .mock-body { grid-template-columns: 1fr; }
     .mock-side { display: none; }
     .facts div { flex-direction: column; gap: 4px; }
@@ -428,71 +364,6 @@ import '../../styles/home-scenes.css';
 <script src="../../scripts/home-scroll.ts"></script>
 
 <script>
-  // process tabs (desktop) + stacked steps (mobile)
-  var data = [
-    { q: 'What is happening?', c: 'We understand how your team works today, what the business wants to achieve, what is generating unnecessary work and what depends on manual work.', r: 'Clear problem and context.' },
-    { q: 'What is worth solving?', c: 'We turn what we learned into priorities, scope and a concrete direction before investing in development.', r: 'Solution and initial roadmap.' },
-    { q: 'We turn direction into product.', c: 'We design and develop the system, its integrations and automations around the agreed scope.', r: 'Software ready to enter operations.' },
-    { q: 'Software starts living with the business.', c: 'We implement, connect data and tools, support users and bring the solution into real operations.', r: 'System in use.' },
-    { q: 'What works today may need to change tomorrow.', c: 'We measure, learn and evolve the system as users, processes and business needs change.', r: 'A solution that can grow with operations.' }
-  ];
-  var nodes = document.querySelectorAll<HTMLButtonElement>('.tnode');
-  var prog = document.getElementById('tprog');
-  var paneEl = document.getElementById('pane');
-  function setPaneText(id: string, value: string): void {
-    var el = document.getElementById(id);
-    if (el) el.textContent = value;
-  }
-  var stageNames = ['DISCOVER', 'SHAPE', 'BUILD', 'LAUNCH', 'EVOLVE'];
-  var mSteps = document.getElementById('mSteps');
-  if (mSteps) {
-    var mHtml = '';
-    data.forEach(function (d, i) {
-      mHtml += '<div class="m-step"><div class="pk">0' + (i + 1) + ' / ' + stageNames[i] + '</div><blockquote>' + d.q + '</blockquote><p>' + d.c + '</p><div class="m-out">Outcome 0' + (i + 1) + '<span>' + d.r + '</span></div></div>';
-    });
-    mSteps.innerHTML = mHtml;
-  }
-  nodes.forEach(function (n) {
-    n.addEventListener('click', function () {
-      nodes.forEach(function (x) { x.classList.remove('active'); });
-      n.classList.add('active');
-      var i = Number(n.dataset.i ?? 0);
-      if (prog) prog.style.width = (i / (nodes.length - 1)) * 100 + '%';
-      const panel = paneEl;
-      if (!panel) return;
-      const stage = data[i];
-      if (!stage) return;
-      panel.style.opacity = '0';
-      setTimeout(function () {
-        setPaneText('pq', stage.q);
-        setPaneText('pc', stage.c);
-        setPaneText('pr', stage.r);
-        setPaneText('pk', '0' + (i + 1) + ' / ' + stageNames[i]);
-        setPaneText('plabel', 'Outcome 0' + (i + 1));
-        panel.style.opacity = '1';
-      }, 160);
-    });
-  });
-  var autoTimer: ReturnType<typeof setInterval> | null = null;
-  function autoAdvance() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width: 960px)').matches || autoTimer) return;
-    autoTimer = setInterval(function () {
-      if (document.hidden) return;
-      var cur = 0;
-      nodes.forEach(function (x, j) { if (x.classList.contains('active')) cur = j; });
-      var next = nodes[(cur + 1) % nodes.length];
-      if (next) next.click();
-    }, 6000);
-  }
-  function resetAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } autoAdvance(); }
-  nodes.forEach(function (n) { n.addEventListener('click', resetAuto); });
-  var tnodesEl = document.getElementById('tnodes');
-  if (tnodesEl) {
-    tnodesEl.addEventListener('mouseenter', function () { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } });
-    tnodesEl.addEventListener('mouseleave', autoAdvance);
-  }
-  autoAdvance();
-  if (prog) prog.style.width = '0%';
   // faq: single-open accordion
   document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach(function (d) {
     d.addEventListener('toggle', function () {
