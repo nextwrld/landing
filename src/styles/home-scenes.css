@@ -8,10 +8,6 @@
 .nw-motion.nw-ready [data-od-id='costo'] .cf-row { opacity: 0.35; transition: opacity 0.6s ease; }
 .nw-motion.nw-ready [data-od-id='costo'] .cf-row.is-on { opacity: 1; }
 
-@media (min-width: 1101px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .nw-motion .bridge { min-height: 100vh; display: flex; align-items: center; }
-  .nw-motion .bridge > .wrap { width: 100%; }
-}
 
 /* Scene 03 — wires drawn between the before/after lists. */
 .bridge .ba { position: relative; }

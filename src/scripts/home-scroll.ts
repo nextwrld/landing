@@ -41,8 +41,8 @@ function complexity(): void {
   });
 }
 
-/* Scene 03 — scattered "before" items align, wires form through the hub, "after" items light up. */
-function transformation(pin: boolean): () => void {
+/* Scene 03 — (auto-plays on enter) scattered "before" items align, wires form through the hub, "after" items light up. */
+function transformation(): () => void {
   const sec = $('.bridge');
   const ba = sec && $('.ba', sec);
   const hub = ba && $('.ba-mid', ba);
@@ -103,10 +103,9 @@ function transformation(pin: boolean): () => void {
   const beforeCol = $('.ba-before', ba)!;
   const afterCol = $('.ba-after', ba)!;
   const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: pin
-      ? { trigger: sec, start: 'top top', end: '+=55%', pin: true, scrub: 0.6 }
-      : { trigger: ba, start: 'top 90%', end: 'bottom 85%', scrub: 0.6 }
+    defaults: { ease: 'power1.inOut' },
+    // Plays on its own once the lists are in view; rewinds when scrolling back above so it can replay.
+    scrollTrigger: { trigger: ba, start: 'top 70%', toggleActions: 'play none none reverse' }
   });
   gsap.set([...left, ...right], { strokeDasharray: 1, strokeDashoffset: 1 });
   tl.from(before, { x: (i) => scatter[i % 5]!.x, y: (i) => scatter[i % 5]!.y, rotation: (i) => scatter[i % 5]!.rotation, duration: 1, stagger: 0.04, ease: 'power2.inOut' }, 0)
@@ -153,14 +152,14 @@ const mm = gsap.matchMedia();
 mm.add(FULL, () => {
   hero(true);
   complexity();
-  const undo = transformation(true);
+  const undo = transformation();
   services();
   return undo;
 });
 mm.add(TABLET, () => {
   hero(false);
   complexity();
-  const undo = transformation(false);
+  const undo = transformation();
   services();
   return undo;
 });
