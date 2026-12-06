@@ -138,3 +138,16 @@ h2 {
     transform: none;
   }
 }
+
+/* Custom cursor (desktop, fine pointer only; see scripts/cursor.ts). */
+.nw-cursor, .nw-cursor * { cursor: none !important; }
+.nw-cursor input, .nw-cursor textarea, .nw-cursor [contenteditable='true'] { cursor: text !important; }
+.nw-cursor-dot, .nw-cursor-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity 0.2s ease; }
+.nw-cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent); box-shadow: 0 0 0 1.5px #fff; }
+.nw-cursor-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.nw-cursor-ring::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--accent); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.5); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s, border-color 0.25s; }
+.nw-cursor-on .nw-cursor-dot, .nw-cursor-on .nw-cursor-ring { opacity: 1; }
+.nw-cursor-hover .nw-cursor-ring::after { transform: scale(1.6); background: rgba(39, 88, 217, 0.14); }
+.nw-cursor-down .nw-cursor-ring::after { transform: scale(0.8); }
+.nw-cursor-hover.nw-cursor-down .nw-cursor-ring::after { transform: scale(1.3); }
+.nw-cursor-text .nw-cursor-dot, .nw-cursor-text .nw-cursor-ring { opacity: 0; }
