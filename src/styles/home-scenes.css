@@ -4,23 +4,11 @@
 /* Avoid a flash of the hero before its intro timeline sets the start state. */
 .nw-motion:not(.nw-ready) [data-hero-stage] .hf-stage > * { opacity: 0; }
 
-/* Scene 02 — complexity: copy left, accumulating field right. */
-.dark[data-od-id='costo'] .hs-cost-field { margin-top: 48px; max-width: 420px; }
-@media (min-width: 961px) {
-  .dark[data-od-id='costo'] .hs-cost { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 64px; align-items: center; }
-  .dark[data-od-id='costo'] .hs-cost-field { margin: 0; max-width: none; }
-  .dark[data-od-id='costo'] .cost-flow { margin-top: 40px; }
-  .dark[data-od-id='costo'] .cf-row { padding: 22px 0; }
-  .dark[data-od-id='costo'] .cost-close { margin-top: 32px; }
-}
+/* Scene 02 — growth rows light up one by one as they reach reading position. */
+.nw-motion.nw-ready [data-od-id='costo'] .cf-row { opacity: 0.35; transition: opacity 0.6s ease; }
+.nw-motion.nw-ready [data-od-id='costo'] .cf-row.is-on { opacity: 1; }
+
 @media (min-width: 1101px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .nw-motion [data-od-id='costo'] { min-height: 100vh; display: flex; align-items: center; padding: 96px 0 40px; }
-  .nw-motion [data-od-id='costo'] .hs-cost { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 56px; }
-  .nw-motion [data-od-id='costo'] .cf-row { grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.3fr); gap: 20px; padding: 18px 0; }
-  .nw-motion [data-od-id='costo'] .cost-flow { margin-top: 28px; }
-  .nw-motion [data-od-id='costo'] .cost-close { margin-top: 24px; max-width: 30ch; }
-  .nw-motion [data-od-id='costo'] [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .nw-motion [data-od-id='costo'] > .wrap { width: 100%; }
   .nw-motion .bridge { min-height: 100vh; display: flex; align-items: center; }
   .nw-motion .bridge > .wrap { width: 100%; }
 }

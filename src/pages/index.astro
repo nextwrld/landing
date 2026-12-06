@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroFragments from '../components/home/HeroFragments.astro';
-import ComplexityField from '../components/home/ComplexityField.astro';
 import ServicesStage from '../components/home/ServicesStage.astro';
 import AionProductUI from '../components/cases/AionProductUI.astro';
 import '../styles/home-scenes.css';
@@ -70,8 +69,6 @@ const faqs = [
   <!-- COST -->
   <section class="dark on-dark" data-od-id="costo">
     <div class="wrap">
-      <div class="hs-cost">
-        <div>
       <div data-reveal><h2 style="margin:0 0 18px;max-width:20ch">Cada vez cuesta más mantener todo funcionando.</h2></div>
       <div class="cost-flow" data-reveal>
         <div class="cf-row"><span>Más clientes</span><i>→</i><em>más administración.</em></div>
@@ -80,9 +77,6 @@ const faqs = [
         <div class="cf-row"><span>Más volumen</span><i>→</i><em>más posibilidades de error.</em></div>
       </div>
       <p class="cost-close" data-reveal>El crecimiento empieza a aumentar la complejidad <em>más rápido que la capacidad de gestionarla.</em></p>
-        </div>
-        <div class="hs-cost-field"><ComplexityField /></div>
-      </div>
     </div>
   </section>
 
@@ -167,20 +161,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- WHY -->
-  <section id="nosotros" data-od-id="por-que" style="padding-top:70px;padding-bottom:70px">
-    <div class="wrap">
-      <div data-reveal><h2 style="margin:0 0 18px;max-width:24ch">Empezamos por lo que necesita conseguir el negocio.</h2></div>
-      <div class="why-grid" data-reveal>
-        <div class="why"><h3>Criterio antes que código</h3><p>Decidir qué no construir es parte del trabajo.</p></div>
-        <div class="why"><h3>Negocio + tecnología</h3><p>Conectamos objetivos operativos con decisiones de producto, diseño e ingeniería.</p></div>
-        <div class="why"><h3>Calidad más allá de que “funcione”</h3><p>Producto, experiencia, arquitectura y operación se resuelven juntas.</p></div>
-        <div class="why"><h3>Pensado para evolucionar</h3><p>Construimos considerando qué ocurrirá cuando entren más usuarios, procesos y necesidades.</p></div>
-      </div>
-      <p class="anti" data-reveal>No somos una fábrica de features.</p>
-    </div>
-  </section>
-
   <!-- DIAGNOSIS -->
   <section id="diagnostico" data-od-id="diagnostico">
     <div class="wrap">
@@ -244,8 +224,7 @@ const faqs = [
   .on-dark .eyebrow::before { background: var(--accent); }
   .on-dark .lead { color: #a8b0b8; }
   section { scroll-margin-top: 80px; padding: 128px 0; }
-  section[data-od-id='problema'],
-  section[data-od-id='por-que'] { background: var(--surface-gray); }
+  section[data-od-id='problema'] { background: var(--surface-gray); }
   section[data-od-id='diagnostico'] { background: var(--surface-blue); }
   .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(16, 24, 40, 0.14); }
   .btn-s:hover { border-color: var(--accent); background: #dce6ff; }
@@ -383,12 +362,6 @@ const faqs = [
   .case p { color: var(--muted); font-size: 15px; }
   .case a { margin-top: auto; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
   .note { font-size: 12.5px; color: var(--muted); }
-  /* why */
-  .why-grid { margin-top: 56px; border-top: 1px solid var(--fg); }
-  .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); }
-  .why h3 { font-family: var(--disp); font-size: 23px; }
-  .why p { color: var(--muted); max-width: 44ch; }
-  .anti { margin-top: 30px; font-family: var(--serif); font-size: 22px; text-align: center; }
   /* diagnosis */
   .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
   .facts { margin-top: 30px; border-top: 1px solid var(--border); }
@@ -434,7 +407,6 @@ const faqs = [
     .ba-mid { justify-self: center; transform: rotate(90deg); }
     .cap-grid, .cases { grid-template-columns: 1fr; gap: 0; }
     .cap { padding: 0 0 26px; }
-    .why { grid-template-columns: 1fr; gap: 8px; }
     .tnodes { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
     .tnode { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 0 14px 22px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; }
     .tnode .pt { position: absolute; left: -8px; top: 20px; margin: 0; }

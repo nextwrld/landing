@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { calendarUrl, whatsappUrl } from '../../i18n/contact';
 import HeroFragments from '../../components/home/HeroFragments.astro';
-import ComplexityField from '../../components/home/ComplexityField.astro';
 import ServicesStage from '../../components/home/ServicesStage.astro';
 import AionProductUI from '../../components/cases/AionProductUI.astro';
 import '../../styles/home-scenes.css';
@@ -55,8 +54,6 @@ import '../../styles/home-scenes.css';
   <!-- COST -->
   <section class="dark on-dark" data-od-id="costo">
     <div class="wrap">
-      <div class="hs-cost">
-        <div>
       <div data-reveal><h2 style="margin:0 0 18px;max-width:20ch">It costs more every time to keep everything running.</h2></div>
       <div class="cost-flow" data-reveal>
         <div class="cf-row"><span>More clients</span><i>→</i><em>more administration.</em></div>
@@ -65,9 +62,6 @@ import '../../styles/home-scenes.css';
         <div class="cf-row"><span>More volume</span><i>→</i><em>more room for error.</em></div>
       </div>
       <p class="cost-close" data-reveal>Growth starts increasing complexity <em>faster than the ability to manage it.</em></p>
-        </div>
-        <div class="hs-cost-field"><ComplexityField /></div>
-      </div>
     </div>
   </section>
 
@@ -152,20 +146,6 @@ import '../../styles/home-scenes.css';
     </div>
   </section>
 
-  <!-- WHY -->
-  <section id="nosotros" data-od-id="por-que" style="padding-top:70px;padding-bottom:70px">
-    <div class="wrap">
-      <div data-reveal><h2 style="margin:0 0 18px;max-width:24ch">We start from what the business needs to achieve.</h2></div>
-      <div class="why-grid" data-reveal>
-        <div class="why"><h3>Judgment before code</h3><p>Deciding what not to build is part of the work.</p></div>
-        <div class="why"><h3>Business + technology</h3><p>We connect operational goals with product, design and engineering decisions.</p></div>
-        <div class="why"><h3>Quality beyond “it works”</h3><p>Product, experience, architecture and operations are solved together.</p></div>
-        <div class="why"><h3>Built to evolve</h3><p>We build considering what will happen when more users, processes and needs arrive.</p></div>
-      </div>
-      <p class="anti" data-reveal>We are not a feature factory.</p>
-    </div>
-  </section>
-
   <!-- DIAGNOSIS -->
   <section id="diagnostico" data-od-id="diagnostico">
     <div class="wrap">
@@ -236,8 +216,7 @@ import '../../styles/home-scenes.css';
   .on-dark .eyebrow::before { background: var(--accent); }
   .on-dark .lead { color: #a8b0b8; }
   section { scroll-margin-top: 80px; padding: 128px 0; }
-  section[data-od-id='problema'],
-  section[data-od-id='por-que'] { background: var(--surface-gray); }
+  section[data-od-id='problema'] { background: var(--surface-gray); }
   section[data-od-id='diagnostico'] { background: var(--surface-blue); }
   .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(16, 24, 40, 0.14); }
   .btn-s:hover { border-color: var(--accent); background: #dce6ff; }
@@ -375,12 +354,6 @@ import '../../styles/home-scenes.css';
   .case p { color: var(--muted); font-size: 15px; }
   .case a { margin-top: auto; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
   .note { font-size: 12.5px; color: var(--muted); }
-  /* why */
-  .why-grid { margin-top: 56px; border-top: 1px solid var(--fg); }
-  .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); }
-  .why h3 { font-family: var(--disp); font-size: 23px; }
-  .why p { color: var(--muted); max-width: 44ch; }
-  .anti { margin-top: 30px; font-family: var(--serif); font-size: 22px; text-align: center; }
   /* diagnosis */
   .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
   .facts { margin-top: 30px; border-top: 1px solid var(--border); }
@@ -426,7 +399,6 @@ import '../../styles/home-scenes.css';
     .ba-mid { justify-self: center; transform: rotate(90deg); }
     .cap-grid, .cases { grid-template-columns: 1fr; gap: 0; }
     .cap { padding: 0 0 26px; }
-    .why { grid-template-columns: 1fr; gap: 8px; }
     .tnodes { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
     .tnode { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 0 14px 22px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; }
     .tnode .pt { position: absolute; left: -8px; top: 20px; margin: 0; }

@@ -34,53 +34,11 @@ function hero(parallax: boolean): void {
   gsap.to($$('.hf-wires', stage), { opacity: 0.2, ease: 'none', scrollTrigger: scroll });
 }
 
-/* Scene 02 — one network accumulates per "more X" row: nodes pop in, links draw, congestion lights up. */
-function complexity(pin: boolean): void {
-  const sec = $('[data-od-id="costo"]');
-  const field = sec && $('[data-complexity]', sec);
-  if (!sec || !field) return;
-  const rows = $$('.cf-row', sec);
-  const nodes = (n: number) => $$(`.cx-n[data-step="${n}"], .cx-stub[data-step="${n}"]`, field);
-  const links = (n: number) => $$(`.cx-l[data-step="${n}"]:not(.cx-stub)`, field);
-  const close = $('.cost-close', sec);
-  const accent = close && $('em', close);
-  const hot = $('.cx-hot', field);
-  const net = $('svg', field);
-
-  // Links draw from their first node outward (pathLength=1 makes 1 a full length).
-  gsap.set($$('.cx-l:not(.cx-stub)', field), { strokeDasharray: '1 1', strokeDashoffset: 1 });
-  const stage = (tl: gsap.core.Timeline, n: number, at: number) => {
-    tl.from(nodes(n), { opacity: 0, scale: 0.3, duration: 0.45, stagger: 0.025, ease: 'power2.out' }, at)
-      .to(links(n), { strokeDashoffset: 0, duration: 0.55, stagger: 0.015, ease: 'power1.inOut' }, at + 0.15);
-  };
-
-  if (!pin) {
-    // Unpinned (tablet/mobile): the network builds while it crosses the viewport.
-    const build = gsap.timeline({ scrollTrigger: { trigger: field, start: 'top 90%', end: 'bottom 55%', scrub: 0.6 } });
-    rows.forEach((_, i) => stage(build, i + 1, i * 0.6));
-    return;
-  }
-
-  const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: sec, start: 'top top', end: '+=300%', pin: true, scrub: 0.6 }
+/* Scene 02 — each "more X" row lights up when it reaches reading position (and dims again going back). */
+function complexity(): void {
+  $$('[data-od-id="costo"] .cf-row').forEach((row) => {
+    ScrollTrigger.create({ trigger: row, start: 'top 65%', toggleClass: 'is-on', end: 'max' });
   });
-  gsap.set(rows, { opacity: 0.28 });
-  if (hot) gsap.set(hot, { opacity: 0 });
-  rows.forEach((row, i) => {
-    tl.to(row, { opacity: 1, duration: 0.3 }, i);
-    if (i > 0) tl.to(rows[i - 1]!, { opacity: 0.5, duration: 0.3 }, i);
-    stage(tl, i + 1, i + 0.05);
-  });
-  const end = rows.length;
-  // Final reveal: congested paths light up over a dimmed network, the conclusion lands.
-  if (hot) tl.to($('.cx-links', field), { opacity: 0.55, duration: 0.4 }, end).to(hot, { opacity: 1, duration: 0.4 }, end);
-  if (close) tl.fromTo(close, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5 }, end);
-  if (accent) tl.fromTo(accent, { color: '#ffffff' }, { color: '#9dbcfb', duration: 0.5 }, end + 0.4);
-  tl.to(rows, { opacity: 1, duration: 0.3 }, end);
-  tl.to({}, { duration: 0.5 });
-  // Hand-off to the next scene: the tangle recedes before the section releases.
-  if (net) tl.to(net, { scale: 0.92, opacity: 0.6, transformOrigin: '50% 50%', duration: 0.5, ease: 'power1.in' });
 }
 
 /* Scene 03 — scattered "before" items align, wires form through the hub, "after" items light up. */
@@ -194,21 +152,21 @@ document.documentElement.classList.add('nw-ready');
 const mm = gsap.matchMedia();
 mm.add(FULL, () => {
   hero(true);
-  complexity(true);
+  complexity();
   const undo = transformation(true);
   services();
   return undo;
 });
 mm.add(TABLET, () => {
   hero(false);
-  complexity(false);
+  complexity();
   const undo = transformation(false);
   services();
   return undo;
 });
 mm.add(MOBILE, () => {
   hero(false);
-  complexity(false);
+  complexity();
 });
 // Web fonts change text metrics; re-measure pins once they settle.
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
