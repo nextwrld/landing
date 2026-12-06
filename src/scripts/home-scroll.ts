@@ -105,7 +105,7 @@ function transformation(pin: boolean): () => void {
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: pin
-      ? { trigger: sec, start: 'top top', end: '+=220%', pin: true, scrub: 0.6 }
+      ? { trigger: sec, start: 'top top', end: '+=90%', pin: true, scrub: 0.6 }
       : { trigger: ba, start: 'top 90%', end: 'bottom 85%', scrub: 0.6 }
   });
   gsap.set([...left, ...right], { strokeDasharray: 1, strokeDashoffset: 1 });
