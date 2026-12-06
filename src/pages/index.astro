@@ -49,7 +49,7 @@ const faqs = [
   </section>
 
   <!-- PROBLEM -->
-  <section data-od-id="problema" style="padding-top:40px">
+  <section class="dark on-dark" data-od-id="problema">
     <div class="wrap">
       <div class="prob-head" data-reveal>
         <h2>Tu empresa puede haber crecido más rápido que su forma de operar.</h2>
@@ -64,20 +64,16 @@ const faqs = [
         <div class="prow"><h3>Hay personas que no pueden faltar</h3><p>Parte de la operación depende de conocimiento que existe únicamente en la cabeza de alguien.</p><span class="tag">RIESGO</span></div>
         <div class="prow"><h3>Obtener información cuesta demasiado</h3><p>Una respuesta simple requiere buscar, consolidar y validar datos desde diferentes lugares.</p><span class="tag">DATOS</span></div>
       </div>
-    </div>
-  </section>
-
-  <!-- COST -->
-  <section class="dark on-dark" data-od-id="costo">
-    <div class="wrap">
-      <div data-reveal><h2 style="margin:0 0 18px;max-width:20ch">Cada vez cuesta más mantener todo funcionando.</h2></div>
-      <div class="cost-flow" data-reveal>
-        <div class="cf-row"><span>Más clientes</span><i>→</i><em>más administración.</em></div>
-        <div class="cf-row"><span>Más personas</span><i>→</i><em>más coordinación.</em></div>
-        <div class="cf-row"><span>Más herramientas</span><i>→</i><em>más información dispersa.</em></div>
-        <div class="cf-row"><span>Más volumen</span><i>→</i><em>más posibilidades de error.</em></div>
+      <div class="cost-grid">
+        <div data-reveal><h3 class="cost-title">Cada vez cuesta más mantener todo funcionando.</h3></div>
+        <div class="cost-flow" data-reveal>
+          <div class="cf-row"><span>Más clientes</span><i>→</i><em>más administración.</em></div>
+          <div class="cf-row"><span>Más personas</span><i>→</i><em>más coordinación.</em></div>
+          <div class="cf-row"><span>Más herramientas</span><i>→</i><em>más información dispersa.</em></div>
+          <div class="cf-row"><span>Más volumen</span><i>→</i><em>más posibilidades de error.</em></div>
+        </div>
+        <p class="cost-close" data-reveal>El crecimiento empieza a aumentar la complejidad <em>más rápido que la capacidad de gestionarla.</em></p>
       </div>
-      <p class="cost-close" data-reveal>El crecimiento empieza a aumentar la complejidad <em>más rápido que la capacidad de gestionarla.</em></p>
     </div>
   </section>
 
@@ -125,16 +121,11 @@ const faqs = [
       </div>
       <div class="aion-product" data-reveal data-od-id="aion-ui"><AionProductUI locale="es" view="dashboard" compact /></div>
     </div>
-  </section>
-
-  <!-- MORE EVIDENCE -->
-  <section id="casos-mas" data-od-id="casos-mas" style="padding-top:128px;padding-bottom:56px">
-    <div class="wrap">
-      <div data-reveal><h2 style="margin:0 0 18px;max-width:24ch">Entendemos antes de construir, sin importar el tipo de negocio.</h2></div>
+    <div class="wrap work-more" data-od-id="casos-mas">
+      <div data-reveal><h3 class="work-h">Entendemos antes de construir, sin importar el tipo de negocio.</h3></div>
       <div class="cases" data-reveal>
         <div class="case"><span class="who">JFHP · MODERNIZACIÓN DE PLATAFORMA</span><h3>Tres años evolucionando un sistema global sin detener la operación.</h3><p>Backend, datos, web y móvil modernizados por capas para una plataforma con 14K+ cuentas, múltiples idiomas, permisos y contextos regionales.</p><a href="/casos/jfhp/">Explorar el caso JFHP →</a></div>
         <div class="case"><span class="who">INMOCRM · PROPTECH PRODUCT</span><h3>De operaciones fragmentadas a un sistema inmobiliario conectado.</h3><p>Plataforma PropTech diseñada y construida por Next Wrld para centralizar propiedades, leads, visitas, tareas y actividad comercial.</p><a href="/casos/inmocrm">Ver caso →</a></div>
-        <div class="case"><span class="who">AUTOMATIZACIONES</span><h3>Tareas repetitivas convertidas en procesos automáticos.</h3><p>Conectamos herramientas y hacemos automáticas las tareas repetitivas para reducir movimientos manuales de información.</p><a href="/servicios/#automatizacion-e-integraciones">Explorar automatizaciones →</a></div>
       </div>
     </div>
   </section>
@@ -202,7 +193,6 @@ const faqs = [
   .on-dark .eyebrow::before { background: var(--accent); }
   .on-dark .lead { color: #a8b0b8; }
   section { scroll-margin-top: 80px; padding: 128px 0; }
-  section[data-od-id='problema'] { background: var(--surface-gray); }
   section[data-od-id='diagnostico'] { background: var(--surface-blue); }
   .btn-p:hover { background: #1f49b4; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(16, 24, 40, 0.14); }
   .btn-s:hover { border-color: var(--accent); background: #dce6ff; }
@@ -220,20 +210,25 @@ const faqs = [
   /* problem */
   .prob-head { max-width: 900px; }
   .prob-head h2 { margin: 0 0 18px; }
-  .plist { margin-top: 56px; border-top: 1px solid var(--fg); }
-  .prow { display: grid; grid-template-columns: 1fr 1.4fr 120px; gap: 24px; align-items: baseline; padding: 32px 0; border-bottom: 1px solid var(--border); }
-  .prow h3 { font-family: var(--disp); font-size: clamp(21px, 2.2vw, 27px); letter-spacing: -0.02em; line-height: 1.2; color: var(--fg); }
-  .prow p { color: var(--ink-soft); font-size: 15.5px; max-width: 52ch; }
-  .prow .tag { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); text-align: right; }
+  .plist { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: 1px solid rgba(255, 255, 255, 0.28); }
+  .prow { display: flex; flex-direction: column; gap: 10px; padding: 28px 0 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .prow h3 { font-family: var(--disp); font-size: clamp(19px, 1.7vw, 22px); letter-spacing: -0.02em; line-height: 1.2; color: #fff; }
+  .prow p { color: #c9d4e8; font-size: 14.5px; max-width: 52ch; }
+  .prow .tag { font-family: var(--mono); font-size: 11px; color: #9dbcfb; order: -1; letter-spacing: 0.14em; }
   /* dark cost */
   .dark { background: #102654; color: #fff; }
   .dark .lead { color: #c9d4e8; }
+  .cost-grid { margin-top: 88px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: 'title flow' 'close flow'; column-gap: 72px; align-content: start; }
+  .cost-grid > div:first-child { grid-area: title; }
+  .cost-grid .cost-flow { grid-area: flow; margin-top: 0; }
+  .cost-grid .cost-close { grid-area: close; align-self: end; }
+  .cost-title { margin: 0; max-width: 20ch; font-family: var(--disp); font-size: var(--nw-text-h2); letter-spacing: -0.02em; line-height: 1.12; color: #fff; }
   .cost-flow { margin-top: 60px; border-top: 1px solid rgba(255, 255, 255, 0.28); }
-  .cf-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
-  .cf-row span { font-family: var(--disp); font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; color: #fff; letter-spacing: -0.02em; }
+  .cf-row { display: grid; grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
+  .cf-row span { font-family: var(--disp); font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; color: #fff; letter-spacing: -0.02em; }
   .cf-row i { font-style: normal; font-family: var(--disp); font-size: 24px; font-weight: 600; color: #9dbcfb; line-height: 1; }
-  .cf-row em { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 32px); color: #fff; }
-  .cost-close { margin-top: 40px; font-family: var(--disp); font-size: clamp(20px, 2.4vw, 30px); max-width: 24ch; line-height: 1.25; color: #fff; }
+  .cf-row em { font-family: var(--serif); font-size: clamp(18px, 1.8vw, 22px); color: #fff; }
+  .cost-close { margin-top: 32px; font-family: var(--disp); font-size: clamp(20px, 2.4vw, 30px); max-width: 24ch; line-height: 1.25; color: #fff; }
   .cost-close em { font-family: var(--serif); color: #9dbcfb; }
   /* better way */
   .bridge { background: var(--surface-blue); padding: 24px 0; }
@@ -312,10 +307,17 @@ const faqs = [
   .case h3 { font-family: var(--disp); font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
   .case p { color: var(--muted); font-size: 15px; }
   .case a { margin-top: auto; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
+  .work-more { margin-top: 112px; padding-top: 64px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  .work-h { max-width: 24ch; font-family: var(--disp); font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.02em; line-height: 1.2; color: #fff; }
+  .work-more .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .aion .case h3, .aion .case a { color: #fff; }
+  .aion .case p { color: #c9d4e8; }
+  .aion .case .who, .aion .case h3::before { color: #9dbcfb; }
   .note { font-size: 12.5px; color: var(--muted); }
   /* diagnosis */
-  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
-  .facts { margin-top: 30px; border-top: 1px solid var(--border); }
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }
+  .diag-grid > div:first-child { position: sticky; top: 112px; }
+  .facts { margin-top: 0; border-top: 1px solid var(--border); }
   .facts div { display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border); }
   .facts b { font-family: var(--disp); font-size: 19px; white-space: nowrap; min-width: 140px; }
   .facts span { font-size: 14px; color: var(--muted); }
@@ -347,11 +349,15 @@ const faqs = [
   @media (max-width: 960px) {
     section { padding: 72px 0; }
     .hero-grid, .aion-grid, .diag-grid { grid-template-columns: 1fr; }
+    .diag-grid > div:first-child { position: static; }
     .aion-product { margin: 48px 0 0; }
-    section[data-od-id='casos-mas'] { padding-top: 110px !important; padding-bottom: 60px !important; }
     .aion { padding-bottom: 110px; }
-    .prow { grid-template-columns: 1fr; row-gap: 6px; }
-    .prow .tag { display: none; }
+    .plist { grid-template-columns: 1fr; }
+    .prow { padding: 22px 0; }
+    .cost-grid { margin-top: 64px; grid-template-columns: 1fr; grid-template-areas: 'title' 'flow' 'close'; }
+    .cost-grid .cost-flow { margin-top: 28px; }
+    .work-more { margin-top: 72px; padding-top: 40px; }
+    .work-more .cases { grid-template-columns: 1fr; gap: 0; }
     .cf-row { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
     .cf-row i { transform: rotate(90deg); justify-self: start; }
     .ba { grid-template-columns: 1fr; }

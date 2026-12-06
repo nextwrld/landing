@@ -36,7 +36,7 @@ function hero(parallax: boolean): void {
 
 /* Scene 02 — each "more X" row lights up when it reaches reading position (and dims again going back). */
 function complexity(): void {
-  $$('[data-od-id="costo"] .cf-row').forEach((row) => {
+  $$('[data-od-id="problema"] .prow, [data-od-id="problema"] .cf-row').forEach((row) => {
     ScrollTrigger.create({ trigger: row, start: 'top 65%', toggleClass: 'is-on', end: 'max' });
   });
 }

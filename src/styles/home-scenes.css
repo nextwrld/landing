@@ -5,8 +5,8 @@
 .nw-motion:not(.nw-ready) [data-hero-stage] .hf-stage > * { opacity: 0; }
 
 /* Scene 02 — growth rows light up one by one as they reach reading position. */
-.nw-motion.nw-ready [data-od-id='costo'] .cf-row { opacity: 0.35; transition: opacity 0.6s ease; }
-.nw-motion.nw-ready [data-od-id='costo'] .cf-row.is-on { opacity: 1; }
+.nw-motion.nw-ready [data-od-id='problema'] :is(.prow, .cf-row) { opacity: 0.35; transition: opacity 0.6s ease; }
+.nw-motion.nw-ready [data-od-id='problema'] :is(.prow, .cf-row).is-on { opacity: 1; }
 
 
 /* Scene 03 — wires drawn between the before/after lists. */
